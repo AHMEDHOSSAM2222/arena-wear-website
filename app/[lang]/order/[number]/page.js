@@ -5,6 +5,7 @@ import { whatsappLink } from '@/lib/site.js'
 import { findOrder, publicOrder } from '@/lib/orders.js'
 import { OrderStatus, OrderLines, whatsappMessage } from '@/components/OrderSummary.js'
 import { ChatIcon } from '@/components/Icons.js'
+import { PurchaseEvent } from '@/components/MetaPixel.js'
 
 // The thank-you page after ordering, and the customer's order page later:
 // /en/order/W-10001?t=<the order's secret>. Without the secret, nothing.
@@ -35,6 +36,7 @@ export default async function OrderPage({ params, searchParams }) {
 
   return (
     <div className="container order-page">
+      {site.metaPixel && <PurchaseEvent order={order} />}
       <div className="order-hero">
         <p className="eyebrow">{fill(dict.order.keep, { number: order.number })}</p>
         <h1 className="page-title">{fill(dict.order.title, { name: firstName })}</h1>

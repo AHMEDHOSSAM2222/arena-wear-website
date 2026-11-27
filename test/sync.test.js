@@ -48,6 +48,18 @@ test('a good catalog is accepted and tidied', () => {
   assert.equal(site.socials.instagram, null)
   assert.equal(site.socials.facebook, 'https://facebook.com/arena')
   assert.deepEqual(media, ['a'.repeat(64) + '.jpg'])
+  assert.equal(site.open, false, 'hidden from Google until Arena opens it')
+  assert.equal(site.metaPixel, null)
+})
+
+test('opening the website and the Meta Pixel ID come from Arena', () => {
+  const body = payload()
+  Object.assign(body.site, { open: true, metaPixel: '1234567890123456' })
+  assert.equal(checkPayload(body).site.open, true)
+  assert.equal(checkPayload(body).site.metaPixel, '1234567890123456')
+  Object.assign(body.site, { open: 'yes', metaPixel: "1');alert(1);('" })
+  assert.equal(checkPayload(body).site.open, false, 'only true opens it')
+  assert.equal(checkPayload(body).site.metaPixel, null, 'digits only')
 })
 
 test('a broken catalog is refused with a reason', () => {

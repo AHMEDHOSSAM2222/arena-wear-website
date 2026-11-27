@@ -6,8 +6,10 @@
 # Run it as root, after cloning the website into /opt/arena-website (see
 # DEPLOY.md). It installs Node.js and Caddy (which gets the https://
 # certificate by itself), builds the website, runs it as a service that
-# restarts with the server, and prints the key to paste into Arena →
-# Website → Connection. Running it again is safe: it keeps the key.
+# restarts with the server, keeps the server safe (security updates
+# installed by themselves, password guessing blocked, only SSH and the
+# website open), and prints the key to paste into Arena → Website →
+# Connection. Running it again is safe: it keeps the key.
 set -euo pipefail
 
 DOMAIN="${1:-}"
@@ -29,7 +31,7 @@ DOMAIN="${DOMAIN#http://}"; DOMAIN="${DOMAIN#https://}"; DOMAIN="${DOMAIN%%/*}";
 say "Packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q curl git ca-certificates ufw caddy openssl sudo
+apt-get install -y -q curl git ca-certificates ufw caddy openssl sudo unattended-upgrades fail2ban python3-systemd
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 20 ]; then
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get install -y -q nodejs
@@ -57,8 +59,8 @@ if [ ! -f "$ENV_FILE" ]; then
 SITE_URL=https://$DOMAIN
 SYNC_KEY=$KEY
 STORAGE_DIR=$DATA_DIR
-# 1 = hidden from Google while the website is being set up.
-SITE_HIDDEN=1
+# The website is opened to Google from Arena (Website → Connection).
+# SITE_HIDDEN=1 here would keep it hidden whatever Arena says.
 NODE_ENV=production
 NEXT_TELEMETRY_DISABLED=1
 ENV
@@ -94,18 +96,8 @@ systemctl enable --now $SERVICE
 systemctl restart $SERVICE
 
 say "https:// with Caddy"
-cat > /etc/caddy/Caddyfile <<CADDY
-$DOMAIN {
-	encode zstd gzip
-	reverse_proxy 127.0.0.1:$PORT
-}
-
-www.$DOMAIN {
-	redir https://$DOMAIN{uri} permanent
-}
-CADDY
-systemctl enable caddy
-systemctl reload caddy || systemctl restart caddy
+install -m 755 "$APP_DIR/deploy/domain.sh" /usr/local/bin/arena-website-domain
+/usr/local/bin/arena-website-domain "$DOMAIN" --caddy-only
 
 say "Firewall: only SSH and the website"
 ufw allow OpenSSH >/dev/null
@@ -113,8 +105,34 @@ ufw allow 80/tcp >/dev/null
 ufw allow 443/tcp >/dev/null
 ufw --force enable >/dev/null
 
+say "Security updates by themselves, and password guessing blocked"
+# Ubuntu's security updates are installed every day. When one needs a
+# restart, the server restarts at 02:00 (4–5 in the morning in Egypt);
+# the website is back within a minute.
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<APT
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+APT
+cat > /etc/apt/apt.conf.d/52arena-website <<APT
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "02:00";
+APT
+systemctl enable --now unattended-upgrades >/dev/null 2>&1 || true
+# Anyone who gets the SSH password wrong 5 times in 10 minutes is shut out for an hour.
+cat > /etc/fail2ban/jail.d/arena-website.local <<JAIL
+[sshd]
+enabled = true
+backend = systemd
+maxretry = 5
+findtime = 10m
+bantime = 1h
+JAIL
+systemctl enable fail2ban >/dev/null 2>&1 || true
+systemctl restart fail2ban || printf '\n\033[33mfail2ban did not start: see  journalctl -u fail2ban -n 30\033[0m\n'
+
 install -m 755 "$APP_DIR/deploy/update.sh" /usr/local/bin/arena-website-update
-install -m 755 "$APP_DIR/deploy/visibility.sh" /usr/local/bin/arena-website-visibility
+rm -f /usr/local/bin/arena-website-visibility
 
 KEY="$(grep '^SYNC_KEY=' "$ENV_FILE" | cut -d= -f2)"
 for i in $(seq 1 30); do curl -fsS -o /dev/null "http://127.0.0.1:$PORT/en" && break; sleep 2; done
@@ -124,6 +142,7 @@ cat <<DONE
   The website:   https://$DOMAIN
                  (the https certificate can take a minute or two the first time,
                   and needs the domain's DNS pointing at this server)
+                 Hidden from Google until you open it in Arena → Website → Connection.
 
   In Arena → Website → Connection, enter:
      Website address:  https://$DOMAIN

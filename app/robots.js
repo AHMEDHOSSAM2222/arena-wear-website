@@ -1,6 +1,7 @@
-import { siteUrl, isHidden } from '@/lib/site.js'
+import { siteUrl } from '@/lib/site.js'
+import { isHidden } from '@/lib/source.js'
 
-// Read on every request, so turning SITE_HIDDEN off takes effect at the next start.
+// Read on every request: opening the website in Arena takes effect at the next sync.
 export const dynamic = 'force-dynamic'
 
 export default function robots() {

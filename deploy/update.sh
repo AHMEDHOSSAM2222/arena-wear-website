@@ -11,7 +11,8 @@ echo "== Getting the newest version"
 git pull --ff-only
 chown -R arena:arena "$APP_DIR"
 install -m 755 "$APP_DIR/deploy/update.sh" /usr/local/bin/arena-website-update
-install -m 755 "$APP_DIR/deploy/visibility.sh" /usr/local/bin/arena-website-visibility
+install -m 755 "$APP_DIR/deploy/domain.sh" /usr/local/bin/arena-website-domain
+rm -f /usr/local/bin/arena-website-visibility
 echo "== Building (a few minutes)"
 sudo -u arena -H npm ci --no-audit --no-fund
 sudo -u arena -H bash -c "set -a; . $ENV_FILE; set +a; npm run build"

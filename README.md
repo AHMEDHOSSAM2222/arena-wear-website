@@ -14,7 +14,7 @@ It will run on a small cloud server. The Arena system on the shop PC stays priva
 | 1 | Pages, using sample products | done |
 | 2 | "Website" section in the Arena system, and syncing products, prices, stock and photos | done |
 | 3 | Checkout (cash on delivery, InstaPay), with orders going into the Arena system | done |
-| 4 | Going live: domain, `https://`, backups (server set-up in [DEPLOY.md](DEPLOY.md)) | next |
+| 4 | Going live: the Shopify domain and its old links, opening it from Arena, Meta Pixel, nightly backups, down alerts, server safety ([DEPLOY.md](DEPLOY.md)) | done |
 
 ### What the Arena system sends
 
@@ -26,8 +26,10 @@ The Arena system on the shop PC connects to the website. The website never conne
 | `PUT /api/sync/media/<sha256>.<jpg\|png\|webp>` | Uploads one photo, named by its content. |
 | `POST /api/sync/catalog` `{ catalog, site }` | Sends the products and the shop's details. They are saved only when every photo they name is already there. |
 | `GET /api/sync/orders` | Answers `{ orders }`: the website orders the Arena system doesn't have yet, oldest first. |
-| `POST /api/sync/orders/received` `{ orders: [{ number, orderNumber, waiting }] }` | Tells the website which orders the Arena system has: in Orders (`orderNumber`), or waiting for a decision. |
+| `POST /api/sync/orders/received` `{ orders: [{ number, orderNumber, waiting }], highest }` | Tells the website which orders the Arena system has: in Orders (`orderNumber`), or waiting for a decision. `highest` is the last order number it has; new orders are numbered after it. |
 | `POST /api/sync/orders/status` `{ orders: [{ number, status, trackingNumber, orderNumber }] }` | Where each order stands in the Arena system, for the customer's tracking page. |
+| `GET /api/sync/backup` | Every order, for the nightly backup the Arena system keeps on the shop PC. |
+| `POST /api/sync/backup` (a backup) | Puts a backup back: adds the orders the website doesn't have, and continues the numbers after them. |
 
 `lib/sync.js` checks everything before it is saved.
 
@@ -56,7 +58,7 @@ Until the Arena system sends something, the samples in `data/` show, and the che
 | `SITE_URL` | The public address, used for shared links and the sitemap. |
 | `SYNC_KEY` | The key the Arena system sends; at least 24 characters. |
 | `STORAGE_DIR` | Where the Arena system's data is kept. |
-| `SITE_HIDDEN=1` | Keeps the website out of Google. |
+| `SITE_HIDDEN=1` | Keeps the website out of Google whatever the Arena system says. Normally it is opened and hidden from Arena → Website → Connection. |
 
 ## Pages
 
@@ -81,6 +83,8 @@ The site has these pages; every one exists under `/en/...` and `/ar/...`:
 - **Cart:** it is kept in the visitor's browser, and prices and stock are read fresh each time.
 - **Addresses without a language:** `/` and any address without `/en` or `/ar` go to the visitor's language. That is the language they chose before, else their browser's.
 - **Arabic pages** read right to left.
+- **Old Shopify addresses** (`/products/…`, `/collections/…`, `/pages/…`, `/policies/…`, `/search`, `/cart`, …) open the same page here (`lib/shopify.js`). A product address the website doesn't have goes to the closest product, or the shop.
+- **Meta Pixel:** when the Arena system sends its ID, the website tells Meta about page views, products viewed, add to cart, checkout started and purchases (in EGP).
 
 ## Run it
 
@@ -89,7 +93,7 @@ Needs Node.js 20.9 or newer.
 ```
 npm install
 npm run dev        # http://localhost:3000 while working on it
-npm test           # the rules: filters, cart, orders, sync, translations
+npm test           # the rules: filters, cart, orders, sync, old addresses, translations
 npm run build && npm start   # as it runs on the server
 ```
 
@@ -101,11 +105,14 @@ Set `SITE_URL` (see `.env.example`) to the website's public address. It is used 
 - `app/api/cart` — what the cart needs: names, prices and stock.
 - `app/api/orders` — placing an order, and tracking one.
 - `app/api/sync` — what the Arena system calls.
-- `proxy.js` — sends addresses without a language to `/en` or `/ar`.
+- `proxy.js` — sends addresses without a language to `/en` or `/ar`, and old Shopify addresses to the same page here.
 - `components/` — header, footer, product cards, the product page, filters and cart.
 - `lib/catalog.js` — the product rules (filters, sorting, stock), used by the pages and the tests.
 - `lib/cart.js` — the cart's rules.
 - `lib/orders.js` — the order rules (checking, pricing, shipping) and where orders are kept.
 - `lib/sync.js` — checks what the Arena system sends.
+- `lib/shopify.js` — the Shopify store's old addresses.
+- `lib/pixel.js` and `components/MetaPixel.js` — the Meta Pixel.
+- `deploy/` — setting up the server, updating it, and moving it to a domain (see DEPLOY.md).
 - `lib/i18n.js` and `lib/dictionaries/` — the English and Arabic words. A test checks that both have every word.
 - `data/` — the sample products and texts, used until phase 2.

@@ -1,12 +1,17 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { redirect } from 'next/navigation'
 import ProductView from '@/components/ProductView.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { getDictionary, pick, fill, LOCALES } from '@/lib/i18n.js'
 import { productBySlug, collectionBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
 import { getCatalog, getSite } from '@/lib/source.js'
+import { nearestPage } from '@/lib/shopify.js'
 import { siteUrl } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
+
+// A product Arena publishes after the website was built has its page made
+// on its first visit; an address that isn't one goes elsewhere (below).
+export const dynamicParams = true
 
 export function generateStaticParams() {
   return LOCALES.flatMap((lang) => getCatalog().products.map((p) => ({ lang, slug: p.slug })))
@@ -27,7 +32,9 @@ export default async function ProductPage({ params }) {
   const { lang, slug } = await params
   const catalog = getCatalog()
   const product = productBySlug(catalog, slug)
-  if (!product) notFound()
+  // An address that isn't a product here (an old Shopify one, or a product
+  // taken off the website): the closest product, else the shop.
+  if (!product) redirect(nearestPage(catalog, slug, lang))
   const dict = getDictionary(lang)
   const site = getSite()
   const collection = collectionBySlug(catalog, product.collection)

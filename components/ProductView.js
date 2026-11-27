@@ -8,6 +8,7 @@ import { RulerIcon, CloseIcon } from './Icons.js'
 import { pick, fill } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
 import { LOW_STOCK, sortSizes, photosFor, variantPrice, priceRange } from '../lib/catalog.js'
+import { track, CURRENCY } from '../lib/pixel.js'
 
 // The top of a product page: photos on one side; colour, size, quantity
 // and Add to cart on the other. Everything here follows the colour picked.
@@ -119,6 +120,11 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
   const canAdd = stock != null ? Math.max(0, stock - inCart) : null
   const oneSize = sizes.length === 1
 
+  // The Meta Pixel (when the website has one): this product was viewed.
+  useEffect(() => {
+    track('ViewContent', { content_type: 'product', content_ids: [product.slug], content_name: product.name.en, value: product.price, currency: CURRENCY })
+  }, [product.slug]) // eslint-disable-line react-hooks/exhaustive-deps
+
   function pickColor(c) {
     setColor(c)
     setQuantity(1)
@@ -131,6 +137,7 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
     if (!canAdd) return
     const q = Math.min(quantity, canAdd)
     cart.add(variant.sku, q, stock, { message: fill(dict.product.added, { name }), href: `/${lang}/cart`, cta: dict.product.viewCart })
+    track('AddToCart', { content_type: 'product', content_ids: [product.slug], contents: [{ id: product.slug, quantity: q, item_price: variantPrice(product, variant) }], value: variantPrice(product, variant) * q, currency: CURRENCY })
     setQuantity(1)
   }
 
