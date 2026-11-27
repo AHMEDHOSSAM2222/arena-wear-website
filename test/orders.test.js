@@ -125,3 +125,35 @@ test('a customer finds their order by number and phone, and sees no secrets', ()
   assert.equal(shown.customer.address, undefined)
   assert.equal(shown.status, 'SHIPPED')
 })
+
+test('a new server never reuses a number Arena already has', async () => {
+  assert.equal(await orders.raiseCounter('W-10500'), true)
+  assert.equal(await orders.raiseCounter('W-10100'), false, 'never lowered')
+  assert.equal(await orders.raiseCounter('nonsense'), false)
+  const next = await orders.placeOrder(orders.priceOrder(getCatalog(), site, good({ items: [{ sku: 'H-BLK-XXL', quantity: 1 }] })))
+  assert.equal(next.number, 'W-10501')
+})
+
+test('the nightly backup holds every order, and puts back only what is missing', async () => {
+  const backup = JSON.parse(JSON.stringify(orders.backupOf()))
+  assert.equal(backup.kind, 'arena-website-orders')
+  assert.equal(backup.last, 10501)
+  assert.deepEqual(backup.orders.map((o) => o.number), ['W-10001', 'W-10002', 'W-10003', 'W-10501'])
+  assert.match(backup.orders[0].token, /^[a-f0-9]{32}$/, 'with the secret, so customers\' links keep working')
+
+  // The server is lost: a new one starts empty.
+  fs.rmSync(path.join(dir, 'orders'), { recursive: true, force: true })
+  orders.resetOrderCache()
+  assert.equal(orders.findOrder('W-10001'), null)
+  const fresh = { ...backup.orders[0], number: 'W-10002', token: 'f'.repeat(32) }
+  await orders.restoreBackup({ ...backup, orders: [fresh], last: 0 })
+
+  const result = await orders.restoreBackup({ ...backup, orders: [...backup.orders, { number: '../x', token: 'no' }] })
+  assert.deepEqual(result, { added: 3, skipped: 2, last: 10501 }, 'W-10002 already there; a broken one is skipped')
+  assert.equal(orders.findOrder('W-10002').token, 'f'.repeat(32), 'an order it has is never replaced')
+  assert.equal(orders.findOrder('W-10001').trackingNumber, 'BOSTA-123')
+  assert.equal(orders.heldStock()['H-BLK-XXL'], 1, 'restored orders hold their pieces again')
+  const next = await orders.placeOrder({ items: [], customer: { name: 'Test' } })
+  assert.equal(next.number, 'W-10502', 'numbers continue after the backup')
+  await assert.rejects(orders.restoreBackup({ orders: [] }), (e) => e.status === 400)
+})

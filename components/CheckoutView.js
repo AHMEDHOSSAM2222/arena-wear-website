@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -9,6 +9,7 @@ import { useCart } from './CartProvider.js'
 import { fill, pick } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
 import { priceLines, subtotal as linesTotal } from '../lib/cart.js'
+import { track, contentsOf } from '../lib/pixel.js'
 
 // Checkout: the customer's details, the governorate (for shipping), and
 // cash on delivery or InstaPay. The website checks it all again when the
@@ -43,6 +44,17 @@ export default function CheckoutView({ lang, dict, governorates, instapay }) {
     } catch { setDetails({}) }
   }
   useEffect(() => { if (cart.ready) loadDetails() }, [cart.ready, skus]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The Meta Pixel (when the website has one): checkout started, once the
+  // cart's prices are known.
+  const started = useRef(false)
+  useEffect(() => {
+    if (started.current || !details || !cart.items.length) return
+    const known = priceLines(cart.items, details).filter((l) => l.available)
+    if (!known.length) return
+    started.current = true
+    track('InitiateCheckout', contentsOf(known, linesTotal(known)))
+  }, [details]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!cart.ready || details === null) return <p className="cart-loading">{dict.cart.loading}</p>
   if (!cart.items.length) {

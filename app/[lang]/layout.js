@@ -4,9 +4,11 @@ import '../globals.css'
 import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
 import { CartProvider } from '@/components/CartProvider.js'
+import MetaPixel from '@/components/MetaPixel.js'
+import { pixelLoader } from '@/lib/pixel.js'
 import { LOCALES, hasLocale, dirOf, getDictionary } from '@/lib/i18n.js'
-import { getCatalog, getSite } from '@/lib/source.js'
-import { siteUrl, isHidden } from '@/lib/site.js'
+import { getCatalog, getSite, isHidden } from '@/lib/source.js'
+import { siteUrl } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
 // The fonts of the Arena system: Bodoni Moda for the name and headings,
@@ -18,7 +20,6 @@ const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500'
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }))
 }
-export const dynamicParams = false
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
@@ -42,9 +43,13 @@ export default async function RootLayout({ children, params }) {
   if (!hasLocale(lang)) notFound()
   const site = getSite()
   const catalog = getCatalog()
+  // The Meta Pixel, when Arena sent its ID (Website → Connection).
+  const pixel = pixelLoader(site.metaPixel)
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${display.variable} ${body.variable} ${arabic.variable}`}>
       <body>
+        {pixel && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: pixel }} />}
+        {pixel && <MetaPixel />}
         <CartProvider>
           <Header lang={lang} site={site} catalog={catalog} />
           <main id="main">{children}</main>
