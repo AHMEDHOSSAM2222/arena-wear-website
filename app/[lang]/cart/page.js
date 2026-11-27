@@ -1,6 +1,10 @@
 import CartView from '@/components/CartView.js'
+import { canOrder } from '@/lib/source.js'
 import { getDictionary } from '@/lib/i18n.js'
 import { pageMeta } from '@/lib/seo.js'
+
+// Read on every visit: ordering opens once Arena has sent the products.
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
@@ -13,7 +17,7 @@ export default async function Cart({ params }) {
   return (
     <div className="container cart-page">
       <h1 className="page-title">{dict.cart.title}</h1>
-      <CartView lang={lang} dict={{ cart: dict.cart, product: dict.product }} />
+      <CartView lang={lang} dict={{ cart: dict.cart, product: dict.product }} canCheckout={canOrder()} />
     </div>
   )
 }

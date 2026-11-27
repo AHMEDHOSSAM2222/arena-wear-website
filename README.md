@@ -13,8 +13,8 @@ It will run on a small cloud server. The Arena system on the shop PC stays priva
 |---|---|---|
 | 1 | Pages, using sample products | done |
 | 2 | "Website" section in the Arena system, and syncing products, prices, stock and photos | done |
-| 3 | Checkout (cash on delivery, InstaPay), with orders going into the Arena system | next |
-| 4 | Going live: domain, `https://`, backups (server set-up in [DEPLOY.md](DEPLOY.md)) | |
+| 3 | Checkout (cash on delivery, InstaPay), with orders going into the Arena system | done |
+| 4 | Going live: domain, `https://`, backups (server set-up in [DEPLOY.md](DEPLOY.md)) | next |
 
 ### What the Arena system sends
 
@@ -25,15 +25,29 @@ The Arena system on the shop PC connects to the website. The website never conne
 | `POST /api/sync/media` `{ names }` | Answers `{ missing }`: the photos the website doesn't have yet. |
 | `PUT /api/sync/media/<sha256>.<jpg\|png\|webp>` | Uploads one photo, named by its content. |
 | `POST /api/sync/catalog` `{ catalog, site }` | Sends the products and the shop's details. They are saved only when every photo they name is already there. |
+| `GET /api/sync/orders` | Answers `{ orders }`: the website orders the Arena system doesn't have yet, oldest first. |
+| `POST /api/sync/orders/received` `{ orders: [{ number, orderNumber, waiting }] }` | Tells the website which orders the Arena system has: in Orders (`orderNumber`), or waiting for a decision. |
+| `POST /api/sync/orders/status` `{ orders: [{ number, status, trackingNumber, orderNumber }] }` | Where each order stands in the Arena system, for the customer's tracking page. |
 
 `lib/sync.js` checks everything before it is saved.
 
 What the website stores goes in `STORAGE_DIR` (default `./storage`):
 
 - `catalog.json` and `site.json`, the latest the Arena system sent;
-- `media/`, the photos, served at `/media/<name>`.
+- `media/`, the photos, served at `/media/<name>`;
+- `orders/`, one file per website order (`W-10001.json`, …).
 
-Until the Arena system sends something, the samples in `data/` show.
+Until the Arena system sends something, the samples in `data/` show, and the checkout is closed.
+
+### Orders
+
+- The checkout opens once the Arena system has sent the catalog and at least one shipping price. It offers cash on delivery, and InstaPay when an InstaPay address is set in Arena → Website → Texts.
+- Delivery only: the shipping price is the one for the customer's governorate.
+- Prices, stock and shipping are checked again on the server when the order is placed. If anything changed, the customer sees it and confirms again.
+- Each order is numbered `W-10001`, `W-10002`, … Its pieces are held on the website until the Arena system's next catalog counts them.
+- InstaPay customers transfer the total, shipping included, and type the transfer's reference number.
+- The thank-you page has the order's own private link, and a WhatsApp button with the order written out.
+- On every sync the Arena system collects the new orders into Orders and sends back where each one stands. The customer's tracking page (`/en/track`, order number and phone) shows it.
 
 ### Settings
 
@@ -58,6 +72,9 @@ The site has these pages; every one exists under `/en/...` and `/ar/...`:
 | About | `/en/about` |
 | Contact | `/en/contact` |
 | Policies | `/en/policies` |
+| Checkout | `/en/checkout` |
+| Thank you / one order | `/en/order/W-10001?t=…` |
+| Track an order | `/en/track` |
 
 - **Shop filters** (`/en/shop`) cover search, collection, size, colour, price, in stock only, and sort. They are kept in the address, so a filtered page can be shared.
 - **Product page:** photos, colours, sizes with their stock, size chart, quantity and Add to cart.
@@ -72,7 +89,7 @@ Needs Node.js 20.9 or newer.
 ```
 npm install
 npm run dev        # http://localhost:3000 while working on it
-npm test           # the rules: filters, cart, translations
+npm test           # the rules: filters, cart, orders, sync, translations
 npm run build && npm start   # as it runs on the server
 ```
 
@@ -82,9 +99,13 @@ Set `SITE_URL` (see `.env.example`) to the website's public address. It is used 
 
 - `app/[lang]/…` — the pages.
 - `app/api/cart` — what the cart needs: names, prices and stock.
+- `app/api/orders` — placing an order, and tracking one.
+- `app/api/sync` — what the Arena system calls.
 - `proxy.js` — sends addresses without a language to `/en` or `/ar`.
 - `components/` — header, footer, product cards, the product page, filters and cart.
 - `lib/catalog.js` — the product rules (filters, sorting, stock), used by the pages and the tests.
 - `lib/cart.js` — the cart's rules.
+- `lib/orders.js` — the order rules (checking, pricing, shipping) and where orders are kept.
+- `lib/sync.js` — checks what the Arena system sends.
 - `lib/i18n.js` and `lib/dictionaries/` — the English and Arabic words. A test checks that both have every word.
 - `data/` — the sample products and texts, used until phase 2.
