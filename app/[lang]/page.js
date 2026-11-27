@@ -1,17 +1,30 @@
 import Link from 'next/link'
 import GarmentArt from '@/components/GarmentArt.js'
+import Image from 'next/image'
+import BannerHero from '@/components/BannerHero.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { ArrowIcon, CashIcon, TruckIcon, SwapIcon, PhoneIcon } from '@/components/Icons.js'
 import { getDictionary, pick, fill } from '@/lib/i18n.js'
-import { newArrivals, onSale, colorOf } from '@/lib/catalog.js'
-import { getCatalog } from '@/lib/source.js'
-import { getSite } from '@/lib/site.js'
+import { newArrivals, onSale, colorOf, collectionPicture } from '@/lib/catalog.js'
+import { getCatalog, getSite } from '@/lib/source.js'
 import { pageMeta } from '@/lib/seo.js'
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const dict = getDictionary(lang)
   return pageMeta(lang, '', { title: { absolute: `Arena Wear — ${dict.home.heroTitle}` }, description: dict.meta.description })
+}
+
+function CollectionPicture({ catalog, collection }) {
+  const picture = collectionPicture(catalog, collection)
+  if (picture?.photo) {
+    return <div className="collection-art has-photo" aria-hidden="true"><Image src={picture.photo} alt="" fill sizes="(min-width: 768px) 20vw, 50vw" /></div>
+  }
+  return (
+    <div className="collection-art" aria-hidden="true">
+      {picture?.art && <GarmentArt kind={picture.art.kind} color={colorOf(catalog, picture.art.color).hex} print="mark" label="" />}
+    </div>
+  )
 }
 
 function SectionHead({ title, href, more }) {
@@ -39,6 +52,7 @@ export default async function Home({ params }) {
 
   return (
     <>
+      {site.banners?.length ? <BannerHero banners={site.banners} lang={lang} /> : (
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
@@ -54,11 +68,12 @@ export default async function Home({ params }) {
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <div className="hero-card hero-card-back"><GarmentArt kind="tee" color={colorOf(catalog, 'white').hex} print="wordmark" label="" /></div>
-            <div className="hero-card hero-card-front"><GarmentArt kind="hoodie" color={colorOf(catalog, 'sand').hex} print="mark" label="" /></div>
+            <div className="hero-card hero-card-back"><GarmentArt kind="tee" color="#F1EEE6" print="wordmark" label="" /></div>
+            <div className="hero-card hero-card-front"><GarmentArt kind="hoodie" color="#D5C3A1" print="mark" label="" /></div>
           </div>
         </div>
       </section>
+      )}
 
       <section className="perks">
         <div className="container perks-grid">
@@ -84,9 +99,7 @@ export default async function Home({ params }) {
         <div className="collection-grid">
           {catalog.collections.map((c) => (
             <Link key={c.slug} href={`/${lang}/collections/${c.slug}`} className="collection-tile">
-              <div className="collection-art" aria-hidden="true">
-                <GarmentArt kind={c.art.kind} color={colorOf(catalog, c.art.color).hex} print="mark" label="" />
-              </div>
+              <CollectionPicture catalog={catalog} collection={c} />
               <span className="collection-name">{pick(c.name, lang)} <ArrowIcon width={18} height={18} /></span>
             </Link>
           ))}

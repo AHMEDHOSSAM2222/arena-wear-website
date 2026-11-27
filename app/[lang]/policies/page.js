@@ -1,6 +1,7 @@
 import { getDictionary, pick } from '@/lib/i18n.js'
-import { getSite } from '@/lib/site.js'
+import { formatPrice } from '@/lib/format.js'
 import { pageMeta } from '@/lib/seo.js'
+import { getSite } from '@/lib/source.js'
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
@@ -22,6 +23,17 @@ export default async function Policies({ params }) {
         <section key={key} id={key} className="policy">
           <h2>{pick(p.title, lang)}</h2>
           {pick(p.body, lang).map((line) => <p key={line}>{line}</p>)}
+          {key === 'shipping' && site.shipping?.length > 0 && (
+            <table className="ship-table">
+              <caption>{dict.policies.shippingPrices}</caption>
+              <thead><tr><th scope="col">{dict.policies.governorate}</th><th scope="col">{dict.policies.price}</th></tr></thead>
+              <tbody>
+                {site.shipping.map((g) => (
+                  <tr key={g.name.en}><th scope="row">{pick(g.name, lang)}</th><td>{formatPrice(g.price, lang)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </section>
       ))}
     </div>

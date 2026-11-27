@@ -1,23 +1,30 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import GarmentArt from './GarmentArt.js'
 import { useCart } from './CartProvider.js'
 import { RulerIcon, CloseIcon } from './Icons.js'
 import { pick, fill } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
-import { LOW_STOCK, sortSizes } from '../lib/catalog.js'
+import { LOW_STOCK, sortSizes, photosFor, variantPrice, priceRange } from '../lib/catalog.js'
 
 // The top of a product page: photos on one side; colour, size, quantity
 // and Add to cart on the other. Everything here follows the colour picked.
 
 const VIEWS = ['front', 'back', 'detail']
 
-function Gallery({ product, colorHex, name, dict }) {
+// The chosen colour's photos, or the drawings when it has none.
+function Gallery({ product, color, colorHex, name, dict }) {
   const strip = useRef(null)
   const [active, setActive] = useState(0)
-  const photos = product.images?.length ? product.images : null
-  const slides = photos ? photos.map((src) => ({ src })) : VIEWS.map((view) => ({ view }))
+  const photos = photosFor(product, color)
+  const slides = photos.length ? photos.map((src) => ({ src })) : VIEWS.map((view) => ({ view }))
+  // A new colour starts at its first photo.
+  useEffect(() => {
+    setActive(0)
+    strip.current?.scrollTo({ left: 0 })
+  }, [color])
 
   function show(i) {
     // scrollIntoView also works right to left (Arabic pages).
@@ -37,7 +44,7 @@ function Gallery({ product, colorHex, name, dict }) {
           const label = s.view ? fill(dict.imageOf, { name, view: dict.views[s.view] }) : fill(dict.photoCount, { i: i + 1, n: slides.length })
           return (
             <div className="gallery-slide" key={i}>
-              {s.src ? <img src={s.src} alt={label} /> : <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={s.view} wide={product.wide} label={label} />}
+              {s.src ? <Image src={s.src} alt={label} fill sizes="(min-width: 900px) 55vw, 100vw" priority={i === 0} /> : <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={s.view} wide={product.wide} label={label} />}
             </div>
           )
         })}
@@ -52,7 +59,7 @@ function Gallery({ product, colorHex, name, dict }) {
             aria-current={i === active}
             onClick={() => show(i)}
           >
-            {s.src ? <img src={s.src} alt="" /> : <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={s.view} wide={product.wide} label="" />}
+            {s.src ? <Image src={s.src} alt="" fill sizes="80px" /> : <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={s.view} wide={product.wide} label="" />}
           </button>
         ))}
       </div>
@@ -60,7 +67,7 @@ function Gallery({ product, colorHex, name, dict }) {
   )
 }
 
-function SizeChart({ chart, sizes, dict, onClose }) {
+function SizeChart({ chart, sizes, dict, lang, onClose }) {
   const box = useRef(null)
   useEffect(() => {
     box.current?.focus()
@@ -79,7 +86,7 @@ function SizeChart({ chart, sizes, dict, onClose }) {
         <div className="table-scroll">
           <table className="size-table">
             <thead>
-              <tr><th scope="col">{dict.size}</th>{chart.columns.map((c) => <th scope="col" key={c}>{dict[c]}</th>)}</tr>
+              <tr><th scope="col">{dict.size}</th>{chart.columns.map((c, i) => <th scope="col" key={i}>{typeof c === 'string' ? (dict[c] ?? c) : pick(c, lang)}</th>)}</tr>
             </thead>
             <tbody>
               {sizes.filter((s) => chart.rows[s]).map((s) => (
@@ -128,15 +135,21 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
   }
 
   const colorName = pick(palette[color]?.name, lang)
+  // The chosen size's price; before a size is chosen, the lowest ("From")
+  // when sizes differ.
+  const range = priceRange(product)
+  const shownPrice = variant
+    ? formatPrice(variantPrice(product, variant), lang)
+    : range.max > range.min ? fill(dict.product.from, { price: formatPrice(range.min, lang) }) : formatPrice(product.price, lang)
 
   return (
     <div className="product-top">
-      <Gallery product={product} colorHex={palette[color]?.hex} name={name} dict={dict.product} />
+      <Gallery product={product} color={color} colorHex={palette[color]?.hex} name={name} dict={dict.product} />
 
       <div className="product-info">
         <h1 className="product-title">{name}</h1>
         <div className="product-price">
-          <span className={product.compareAtPrice > product.price ? 'price-now on-sale' : 'price-now'}>{formatPrice(product.price, lang)}</span>
+          <span className={product.compareAtPrice > product.price ? 'price-now on-sale' : 'price-now'}>{shownPrice}</span>
           {product.compareAtPrice > product.price && (
             <>
               <s className="price-was">{formatPrice(product.compareAtPrice, lang)}</s>
@@ -219,7 +232,7 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
         </ul>
       </div>
 
-      {chartOpen && sizeChart && <SizeChart chart={sizeChart} sizes={sizes} dict={dict.sizeChart} onClose={() => setChartOpen(false)} />}
+      {chartOpen && sizeChart && <SizeChart chart={sizeChart} sizes={sizes} dict={dict.sizeChart} lang={lang} onClose={() => setChartOpen(false)} />}
     </div>
   )
 }
