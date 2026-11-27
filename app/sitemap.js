@@ -7,7 +7,7 @@ export default function sitemap() {
   const base = siteUrl()
   const catalog = getCatalog()
   const paths = [
-    '', 'shop', 'about', 'contact', 'policies',
+    '', 'shop', 'about', 'contact', 'policies', 'track',
     ...catalog.collections.map((c) => `collections/${c.slug}`),
     ...catalog.products.map((p) => `products/${p.slug}`),
   ]

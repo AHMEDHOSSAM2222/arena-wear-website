@@ -8,5 +8,5 @@ coverage/
 !.env.example
 .DS_Store
 
-# What the Arena system sends (catalog, texts, photos)
+# What the Arena system sends (catalog, texts, photos) and the orders
 storage/

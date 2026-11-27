@@ -25,6 +25,7 @@ export default function Footer({ lang, site, catalog }) {
         <div>
           <h2 className="footer-title">{dict.footer.help}</h2>
           <ul>
+            <li><Link href={`/${lang}/track`}>{dict.footer.track}</Link></li>
             <li><Link href={`/${lang}/contact`}>{dict.footer.contact}</Link></li>
             {Object.entries(policies).map(([key, p]) => (
               <li key={key}><Link href={`/${lang}/policies#${key}`}>{pick(p.title, lang)}</Link></li>

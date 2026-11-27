@@ -12,7 +12,7 @@ import { priceLines, subtotal } from '../lib/cart.js'
 // The cart: each piece with its price now and its stock, and the total.
 // Prices are fetched fresh, so a changed price shows at once.
 
-export default function CartView({ lang, dict }) {
+export default function CartView({ lang, dict, canCheckout = false }) {
   const cart = useCart()
   const [details, setDetails] = useState(null)
   const skus = cart.items.map((l) => l.sku).sort().join(',')
@@ -89,8 +89,14 @@ export default function CartView({ lang, dict }) {
           <strong>{formatPrice(total, lang)}</strong>
         </div>
         <p className="hint">{dict.cart.shippingNote}</p>
-        <button type="button" className="btn btn-primary btn-block" disabled aria-describedby="checkout-soon">{dict.cart.checkout}</button>
-        <p id="checkout-soon" className="hint center">{dict.cart.checkoutSoon}</p>
+        {canCheckout ? (
+          <Link href={`/${lang}/checkout`} className={`btn btn-primary btn-block${lines.some((l) => l.available) ? '' : ' disabled'}`} aria-disabled={!lines.some((l) => l.available)}>{dict.cart.checkout}</Link>
+        ) : (
+          <>
+            <button type="button" className="btn btn-primary btn-block" disabled aria-describedby="checkout-soon">{dict.cart.checkout}</button>
+            <p id="checkout-soon" className="hint center">{dict.cart.checkoutSoon}</p>
+          </>
+        )}
         <Link href={`/${lang}/shop`} className="btn btn-outline btn-block">{dict.cart.continue}</Link>
       </aside>
     </div>

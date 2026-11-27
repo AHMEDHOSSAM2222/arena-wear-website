@@ -55,6 +55,7 @@ export function CartProvider({ children }) {
     },
     setQuantity: (sku, quantity, stock) => update((list) => setQuantity(list, sku, quantity, stock)),
     remove: (sku) => update((list) => removeItem(list, sku)),
+    clear: () => update(() => []),
   }
 
   return (
