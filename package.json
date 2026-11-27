@@ -1,0 +1,21 @@
+{
+  "name": "arena-wear-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arena Wear online store: the customer website, fed by the Arena system",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
