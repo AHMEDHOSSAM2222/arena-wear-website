@@ -1,5 +1,6 @@
 import { getDictionary, pick } from '@/lib/i18n.js'
-import { getSite, whatsappLink } from '@/lib/site.js'
+import { whatsappLink } from '@/lib/site.js'
+import { getSite } from '@/lib/source.js'
 import { pageMeta } from '@/lib/seo.js'
 import { ChatIcon, PhoneIcon, PinIcon, ClockIcon } from '@/components/Icons.js'
 

@@ -12,11 +12,37 @@ It will run on a small cloud server. The Arena system on the shop PC stays priva
 | Phase | What | State |
 |---|---|---|
 | 1 | Pages, using sample products | done |
-| 2 | "Website" section in the Arena system, plus syncing products and stock | next |
-| 3 | Checkout (cash on delivery, InstaPay), with orders going into the Arena system | |
-| 4 | Going live: server, domain, `https://`, backups | |
+| 2 | "Website" section in the Arena system, and syncing products, prices, stock and photos | done |
+| 3 | Checkout (cash on delivery, InstaPay), with orders going into the Arena system | next |
+| 4 | Going live: domain, `https://`, backups (server set-up in [DEPLOY.md](DEPLOY.md)) | |
 
-Until phase 2, the products come from `data/sample-catalog.js` and the shop's texts come from `data/sample-site.js`. Pieces without photos show a drawing of the garment in its colour (`components/GarmentArt.js`).
+### What the Arena system sends
+
+The Arena system on the shop PC connects to the website. The website never connects to the shop. Every request carries the key both share: `SYNC_KEY` on the website, and the same key in Arena → Website → Connection.
+
+| Request | What it does |
+|---|---|
+| `POST /api/sync/media` `{ names }` | Answers `{ missing }`: the photos the website doesn't have yet. |
+| `PUT /api/sync/media/<sha256>.<jpg\|png\|webp>` | Uploads one photo, named by its content. |
+| `POST /api/sync/catalog` `{ catalog, site }` | Sends the products and the shop's details. They are saved only when every photo they name is already there. |
+
+`lib/sync.js` checks everything before it is saved.
+
+What the website stores goes in `STORAGE_DIR` (default `./storage`):
+
+- `catalog.json` and `site.json`, the latest the Arena system sent;
+- `media/`, the photos, served at `/media/<name>`.
+
+Until the Arena system sends something, the samples in `data/` show.
+
+### Settings
+
+| Setting | What it is |
+|---|---|
+| `SITE_URL` | The public address, used for shared links and the sitemap. |
+| `SYNC_KEY` | The key the Arena system sends; at least 24 characters. |
+| `STORAGE_DIR` | Where the Arena system's data is kept. |
+| `SITE_HIDDEN=1` | Keeps the website out of Google. |
 
 ## Pages
 

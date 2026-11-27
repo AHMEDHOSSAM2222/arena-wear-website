@@ -470,3 +470,30 @@ a.contact-card:hover { border-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Photos from the Arena system ---------- */
+.tile-view.has-photo, .collection-art.has-photo { padding: 0; }
+.tile-view.has-photo img, .collection-art.has-photo img, .gallery-slide img, .gallery-thumb img, .cart-thumb img, .banner-photo { object-fit: cover; }
+.collection-art.has-photo, .gallery-slide, .gallery-thumb, .cart-thumb { position: relative; overflow: hidden; }
+.gallery-slide:has(img) { padding: 0; }
+.gallery-thumb:has(img), .cart-thumb:has(img) { padding: 0; }
+
+/* ---------- Home banners ---------- */
+.banners { position: relative; background: var(--ink); }
+.banners::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--foil); z-index: 2; }
+.banner-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.banner-strip::-webkit-scrollbar { display: none; }
+.banner { position: relative; flex: 0 0 100%; scroll-snap-align: start; min-height: min(78vh, 640px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.banner-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(21,19,15,.82) 0%, rgba(21,19,15,.35) 45%, rgba(21,19,15,0) 75%); }
+.banner-copy { position: relative; padding-block: 48px 44px; max-width: 1280px; }
+.banner-title { font-family: var(--font-display); font-size: clamp(32px, 7vw, 64px); font-weight: 600; line-height: 1.05; max-width: 16ch; margin-bottom: 12px; }
+.banner-text { font-size: 17px; color: rgba(255,255,255,.85); max-width: 46ch; margin-bottom: 22px; }
+@media (min-width: 768px) { .banner-copy { padding-block: 72px 64px; } }
+
+/* ---------- Shipping prices ---------- */
+.ship-table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 8px 0 20px; background: var(--surface); border: 1px solid var(--line); }
+.ship-table caption { text-align: start; font-weight: 600; padding: 0 0 10px; }
+.ship-table th, .ship-table td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: start; font-size: 15px; }
+.ship-table thead th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ship-table tbody th { font-weight: 500; }
+.ship-table td { white-space: nowrap; }

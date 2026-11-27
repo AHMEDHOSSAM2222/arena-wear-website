@@ -5,8 +5,8 @@ import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
 import { CartProvider } from '@/components/CartProvider.js'
 import { LOCALES, hasLocale, dirOf, getDictionary } from '@/lib/i18n.js'
-import { getCatalog } from '@/lib/source.js'
-import { getSite, siteUrl } from '@/lib/site.js'
+import { getCatalog, getSite } from '@/lib/source.js'
+import { siteUrl, isHidden } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
 // The fonts of the Arena system: Bodoni Moda for the name and headings,
@@ -28,6 +28,8 @@ export async function generateMetadata({ params }) {
     title: { default: 'Arena Wear', template: '%s · Arena Wear' },
     description: dict.meta.description,
     ...pageMeta(lang, '', { description: dict.meta.description }),
+    // While the website is being set up, search engines are asked to stay away.
+    ...(isHidden() ? { robots: { index: false, follow: false } } : {}),
   }
 }
 

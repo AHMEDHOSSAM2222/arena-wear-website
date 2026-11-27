@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import GarmentArt from './GarmentArt.js'
 import { useCart } from './CartProvider.js'
 import { fill } from '../lib/i18n.js'
@@ -47,7 +48,7 @@ export default function CartView({ lang, dict }) {
         {lines.map((line) => (
           <li key={line.sku} className={`cart-line${line.available ? '' : ' unavailable'}`}>
             <Link href={line.slug ? `/${lang}/products/${line.slug}` : `/${lang}/shop`} className="cart-thumb" tabIndex={-1} aria-hidden="true">
-              {line.image ? <img src={line.image} alt="" /> : line.kind && <GarmentArt kind={line.kind} color={line.colorHex} print={line.print} label="" />}
+              {line.image ? <Image src={line.image} alt="" fill sizes="120px" /> : line.kind && <GarmentArt kind={line.kind} color={line.colorHex} print={line.print} label="" />}
             </Link>
             <div className="cart-line-body">
               <div className="cart-line-top">

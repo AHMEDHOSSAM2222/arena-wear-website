@@ -2,8 +2,7 @@ import Link from 'next/link'
 import GarmentArt from '@/components/GarmentArt.js'
 import { getDictionary, pick } from '@/lib/i18n.js'
 import { colorOf } from '@/lib/catalog.js'
-import { getCatalog } from '@/lib/source.js'
-import { getSite } from '@/lib/site.js'
+import { getCatalog, getSite } from '@/lib/source.js'
 import { pageMeta } from '@/lib/seo.js'
 
 export async function generateMetadata({ params }) {

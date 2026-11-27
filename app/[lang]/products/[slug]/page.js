@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation'
 import ProductView from '@/components/ProductView.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { getDictionary, pick, fill, LOCALES } from '@/lib/i18n.js'
-import { productBySlug, collectionBySlug, relatedProducts, defaultColor, isInStock } from '@/lib/catalog.js'
-import { getCatalog } from '@/lib/source.js'
-import { getSite, siteUrl } from '@/lib/site.js'
+import { productBySlug, collectionBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
+import { getCatalog, getSite } from '@/lib/source.js'
+import { siteUrl } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
 export function generateStaticParams() {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   return pageMeta(lang, `products/${slug}`, {
     title: pick(product.name, lang),
     description: pick(product.description, lang),
-    image: product.images?.[0],
+    image: product.colors.map((c) => photosFor(product, c)[0]).find(Boolean),
   })
 }
 
@@ -33,7 +33,8 @@ export default async function ProductPage({ params }) {
   const collection = collectionBySlug(catalog, product.collection)
   const name = pick(product.name, lang)
   const palette = Object.fromEntries(product.colors.map((c) => [c, catalog.colors[c]]))
-  const sizeChart = catalog.sizeCharts?.[product.fit] || null
+  const sizeChart = sizeChartOf(catalog, product)
+  const photos = product.colors.flatMap((c) => photosFor(product, c))
   const details = pick(product.details, lang) || []
   const perks = [
     fill(dict.product.deliveryLines[0], { days: pick(site.delivery, lang) }),
@@ -49,7 +50,7 @@ export default async function ProductPage({ params }) {
     description: pick(product.description, lang),
     sku: product.variants[0]?.sku,
     brand: { '@type': 'Brand', name: 'Arena Wear' },
-    ...(product.images?.length ? { image: product.images } : {}),
+    ...(photos.length ? { image: photos.map((u) => `${siteUrl()}${u}`) } : {}),
     offers: {
       '@type': 'Offer',
       url: `${siteUrl()}/${lang}/products/${product.slug}`,
