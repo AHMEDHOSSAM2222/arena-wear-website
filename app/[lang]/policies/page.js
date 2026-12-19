@@ -22,6 +22,7 @@ export default async function Policies({ params }) {
       {entries.map(([key, p]) => (
         <section key={key} id={key} className="policy">
           <h2>{pick(p.title, lang)}</h2>
+          {p.image && <img src={p.image} alt={pick(p.title, lang)} style={{ maxWidth: "100%" }} />}
           {pick(p.body, lang).map((line) => <p key={line}>{line}</p>)}
           {key === 'shipping' && site.shipping?.length > 0 && (
             <table className="ship-table">

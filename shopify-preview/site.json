@@ -1,0 +1,79 @@
+{
+ "name": "Arena Wear",
+ "preview": true,
+ "open": false,
+ "shipping": [],
+ "logo": "/media/72699e7a772d98ebb9bcfa8c9fbd572f0d73182679f6c159743c1b5d8c5496ed.png",
+ "announcement": {
+  "en": "Catalog preview · Checkout disabled",
+  "ar": "معاينة الكتالوج · الطلبات متوقفة"
+ },
+ "tagline": {
+  "en": "No limits, just Arena",
+  "ar": "من غير حدود، أرينا وبس"
+ },
+ "phone": "",
+ "whatsapp": "",
+ "hours": {
+  "en": "",
+  "ar": ""
+ },
+ "store": {
+  "name": {
+   "en": "Arena Wear",
+   "ar": "Arena Wear"
+  },
+  "address": {
+   "en": "",
+   "ar": ""
+  }
+ },
+ "delivery": {
+  "en": "",
+  "ar": ""
+ },
+ "socials": {
+  "instagram": "https://www.instagram.com/arena.eg",
+  "facebook": "https://www.facebook.com/ArenaWears",
+  "tiktok": "https://www.tiktok.com/@arena.eg"
+ },
+ "about": {
+  "en": [
+   "No limits, just Arena. Your style, defined in our arena."
+  ],
+  "ar": [
+   "من غير حدود، أرينا وبس."
+  ]
+ },
+ "policies": {
+  "exchange": {
+   "title": {
+    "en": "Shipping & returns",
+    "ar": "الشحن والاسترجاع"
+   },
+   "body": {
+    "en": [],
+    "ar": []
+   },
+   "image": "/media/b58e7ee27fa4cb1125a4a43127e0b2eadb42ba0782572467253780cfc0d3fe0b.jpg"
+  }
+ },
+ "banners": [
+  {
+   "image": "/media/0edd460dd9e2c44e6380b6f12ba3ec741ba75cfa148f08f3d9b5800b2917d59a.jpg",
+   "title": {
+    "en": "Winter 27",
+    "ar": "شتاء ٢٧"
+   },
+   "text": {
+    "en": "",
+    "ar": ""
+   },
+   "button": {
+    "en": "Shop the collection",
+    "ar": "تسوّق المجموعة"
+   },
+   "link": "collections/winter-26"
+  }
+ ]
+}

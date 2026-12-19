@@ -13,7 +13,7 @@ export default function BannerHero({ banners, lang }) {
           const title = pick(b.title, lang)
           return (
             <div className="banner" key={i} aria-roledescription="slide" aria-label={`${i + 1} / ${banners.length}`}>
-              <Image src={b.image} alt="" fill sizes="100vw" priority={i === 0} className="banner-photo" />
+              <Image src={b.image} alt="" fill sizes="(max-width: 768px) 1150px, 100vw" priority={i === 0} className="banner-photo" />
               <div className="banner-shade" />
               <div className="container banner-copy">
                 {i === 0 ? <h1 className="banner-title">{title}</h1> : <h2 className="banner-title">{title}</h2>}

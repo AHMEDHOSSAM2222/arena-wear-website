@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { oldAddress, nearestPage } from '../lib/shopify.js'
-import { getCatalog } from '../lib/source.js'
+import catalog from '../data/sample-catalog.js'
 
 // The address a visitor lands on, written as proxy.js builds it.
 function landing(address, visitorLang = 'en') {
@@ -62,7 +62,6 @@ test('the website\'s own addresses without a language are left as they are', () 
 })
 
 test('an address that is not a product here goes to the closest product, else the shop', () => {
-  const catalog = getCatalog()
   const product = catalog.products[0]
   assert.equal(nearestPage(catalog, product.slug, 'ar'), `/ar/products/${product.slug}`)
   assert.equal(nearestPage(catalog, `${product.slug}-black-2024`, 'en'), `/en/products/${product.slug}`, 'Shopify handles often carry extra words')

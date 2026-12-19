@@ -43,7 +43,7 @@ export default async function ProductPage({ params }) {
   const sizeChart = sizeChartOf(catalog, product)
   const photos = product.colors.flatMap((c) => photosFor(product, c))
   const details = pick(product.details, lang) || []
-  const perks = [
+  const perks = site.preview ? [pick(site.announcement, lang)] : [
     fill(dict.product.deliveryLines[0], { days: pick(site.delivery, lang) }),
     dict.product.deliveryLines[1],
     fill(dict.product.deliveryLines[2], { n: site.exchangeDays }),

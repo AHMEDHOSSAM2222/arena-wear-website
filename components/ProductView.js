@@ -84,6 +84,7 @@ function SizeChart({ chart, sizes, dict, lang, onClose }) {
           <h2 id="size-chart-title">{dict.title}</h2>
           <button type="button" className="icon-button" aria-label={dict.close} onClick={onClose}><CloseIcon /></button>
         </div>
+        {chart.image ? <img src={chart.image} alt={dict.title} style={{ width: "100%" }} /> : <>
         <div className="table-scroll">
           <table className="size-table">
             <thead>
@@ -97,6 +98,7 @@ function SizeChart({ chart, sizes, dict, lang, onClose }) {
           </table>
         </div>
         <p className="hint">{dict.note}</p>
+        </>}
       </div>
     </div>
   )
@@ -220,10 +222,10 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
         )}
 
         <p className={`stock-note${stock != null && stock > 0 && stock <= LOW_STOCK ? ' low' : ''}`} aria-live="polite">
-          {stock == null ? ' ' : stock < 1 ? dict.product.soldOut : stock <= LOW_STOCK ? fill(dict.product.onlyLeft, { n: stock }) : dict.product.inStock}
+          {stock == null ? ' ' : stock < 1 ? dict.product.soldOut : !product.preview && stock <= LOW_STOCK ? fill(dict.product.onlyLeft, { n: stock }) : dict.product.inStock}
         </p>
 
-        <div className="buy-row">
+        {!product.preview && <div className="buy-row">
           <div className="stepper" role="group" aria-label={dict.product.quantity}>
             <button type="button" aria-label={dict.product.decrease} disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
             <output aria-live="polite">{quantity}</output>
@@ -232,7 +234,7 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
           <button type="button" className="btn btn-primary btn-block" onClick={add} disabled={stock != null && canAdd < 1}>
             {stock != null && stock < 1 ? dict.product.soldOut : dict.product.addToCart}
           </button>
-        </div>
+        </div>}
 
         <ul className="perk-lines">
           {perks.map((line, i) => <li key={i}>{line}</li>)}

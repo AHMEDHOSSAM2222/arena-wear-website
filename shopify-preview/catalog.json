@@ -1,0 +1,2855 @@
+{
+ "colors": {
+  "burgundy": {
+   "name": {
+    "en": "burgundy",
+    "ar": "burgundy"
+   },
+   "hex": "#681a2a"
+  },
+  "white": {
+   "name": {
+    "en": "White",
+    "ar": "White"
+   },
+   "hex": "#f7f5ed"
+  },
+  "black": {
+   "name": {
+    "en": "Black",
+    "ar": "Black"
+   },
+   "hex": "#151515"
+  },
+  "brown": {
+   "name": {
+    "en": "Brown",
+    "ar": "Brown"
+   },
+   "hex": "#633e31"
+  },
+  "pastel-yellow": {
+   "name": {
+    "en": "pastel yellow",
+    "ar": "pastel yellow"
+   },
+   "hex": "#fff1a2"
+  },
+  "smoke-olive": {
+   "name": {
+    "en": "Smoke Olive",
+    "ar": "Smoke Olive"
+   },
+   "hex": "#777b5c"
+  },
+  "gray": {
+   "name": {
+    "en": "Gray",
+    "ar": "Gray"
+   },
+   "hex": "#999999"
+  },
+  "beige": {
+   "name": {
+    "en": "Beige",
+    "ar": "Beige"
+   },
+   "hex": "#d7c4aa"
+  },
+  "black-black": {
+   "name": {
+    "en": "Black / Black",
+    "ar": "Black / Black"
+   },
+   "hex": "#151515"
+  },
+  "black-gray": {
+   "name": {
+    "en": "Black / Gray",
+    "ar": "Black / Gray"
+   },
+   "hex": "#151515"
+  },
+  "white-black": {
+   "name": {
+    "en": "White / Black",
+    "ar": "White / Black"
+   },
+   "hex": "#f7f5ed"
+  },
+  "white-gray": {
+   "name": {
+    "en": "White / Gray",
+    "ar": "White / Gray"
+   },
+   "hex": "#f7f5ed"
+  },
+  "mint-green": {
+   "name": {
+    "en": "mint green",
+    "ar": "mint green"
+   },
+   "hex": "#a6d3b4"
+  }
+ },
+ "collections": [
+  {
+   "slug": "winter-26",
+   "name": {
+    "en": "Winter 27",
+    "ar": "Winter 27"
+   },
+   "image": "/media/6081d7d3b9649f6a92ed28459892f8ed169aff432c1bdb88bed4431447cc6381.jpg"
+  },
+  {
+   "slug": "summer-26",
+   "name": {
+    "en": "Summer 26",
+    "ar": "Summer 26"
+   },
+   "image": "/media/b181271681fe2f66076e44dc860f830113822ad6558628a39eaf895fdc361148.jpg"
+  },
+  {
+   "slug": "most-wanted",
+   "name": {
+    "en": "Most Wanted",
+    "ar": "Most Wanted"
+   },
+   "image": "/media/277c81602f87ae84c417cf7b2b63d855ef98e90caf4a02a488b5ffd93b1e7ef3.jpg"
+  },
+  {
+   "slug": "men",
+   "name": {
+    "en": "Men",
+    "ar": "Men"
+   },
+   "image": "/media/878b794862aa6a8877c63078dc5478afa80633ad9afaec63ecc8b4cec0939935.jpg"
+  },
+  {
+   "slug": "woman",
+   "name": {
+    "en": "Women",
+    "ar": "Women"
+   },
+   "image": "/media/b181271681fe2f66076e44dc860f830113822ad6558628a39eaf895fdc361148.jpg"
+  },
+  {
+   "slug": "hoodies-zip-ups",
+   "name": {
+    "en": "Hoodies & Zip-Ups",
+    "ar": "Hoodies & Zip-Ups"
+   },
+   "image": "/media/6081d7d3b9649f6a92ed28459892f8ed169aff432c1bdb88bed4431447cc6381.jpg"
+  },
+  {
+   "slug": "polo-cardigan",
+   "name": {
+    "en": "Polo + Cardigan",
+    "ar": "Polo + Cardigan"
+   },
+   "image": "/media/277c81602f87ae84c417cf7b2b63d855ef98e90caf4a02a488b5ffd93b1e7ef3.jpg"
+  },
+  {
+   "slug": "hoodies",
+   "name": {
+    "en": "Round hoodies",
+    "ar": "Round hoodies"
+   },
+   "image": "/media/ff7ff56562e380741d061d01bbf45d7be0e64e1a0383c8e1368c7d9de443cc74.jpg"
+  },
+  {
+   "slug": "sweatpants",
+   "name": {
+    "en": "Sweatpants",
+    "ar": "Sweatpants"
+   },
+   "image": "/media/48e52f5cdbb81c256048043b93cc9b137dc4f006db2edffd2bee2d54be305373.jpg"
+  },
+  {
+   "slug": "t-shirts-polos",
+   "name": {
+    "en": "T-Shirts & Polos",
+    "ar": "T-Shirts & Polos"
+   },
+   "image": "/media/878b794862aa6a8877c63078dc5478afa80633ad9afaec63ecc8b4cec0939935.jpg"
+  },
+  {
+   "slug": "tops",
+   "name": {
+    "en": "Tops",
+    "ar": "Tops"
+   },
+   "image": "/media/b181271681fe2f66076e44dc860f830113822ad6558628a39eaf895fdc361148.jpg"
+  },
+  {
+   "slug": "winter",
+   "name": {
+    "en": "Winter",
+    "ar": "Winter"
+   },
+   "image": "/media/277c81602f87ae84c417cf7b2b63d855ef98e90caf4a02a488b5ffd93b1e7ef3.jpg"
+  },
+  {
+   "slug": "zipper",
+   "name": {
+    "en": "zipper",
+    "ar": "zipper"
+   },
+   "image": "/media/5f7dcd39b1452fee8586e4912cbc7b2d20dd3a5dd5148d55a8b232609143c83f.jpg"
+  }
+ ],
+ "products": [
+  {
+   "slug": "burgundy-quarter-zipper-sweatshirt",
+   "name": {
+    "en": "Burgundy Quarter Zipper Sweatshirt",
+    "ar": "Burgundy Quarter Zipper Sweatshirt"
+   },
+   "description": {
+    "en": "QUARTER ZIPPER SWEATSHIRT Premium Melton fabric with a relaxed fit, featuring a sleek quarter-zip design. Comfortable and versatile, perfect for winter.",
+    "ar": "QUARTER ZIPPER SWEATSHIRT Premium Melton fabric with a relaxed fit, featuring a sleek quarter-zip design. Comfortable and versatile, perfect for winter."
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "hoodies-zip-ups"
+   ],
+   "price": 720.0,
+   "compareAtPrice": 900.0,
+   "createdAt": "2026-10-29T23:21:29+03:00",
+   "isNew": true,
+   "kind": "tee",
+   "colors": [
+    "burgundy"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48392307376182",
+     "color": "burgundy",
+     "size": "S",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48392307376182",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48392307408950",
+     "color": "burgundy",
+     "size": "M",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48392307408950",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48392307441718",
+     "color": "burgundy",
+     "size": "L",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48392307441718",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48392307474486",
+     "color": "burgundy",
+     "size": "XL",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48392307474486",
+     "compareAtPrice": "900.00"
+    }
+   ],
+   "photos": {
+    "burgundy": [
+     "/media/6081d7d3b9649f6a92ed28459892f8ed169aff432c1bdb88bed4431447cc6381.jpg",
+     "/media/463f391ad2648e7fdcb97340a0c6dde3e86fd322e563b45f6977efe3e1df80db.jpg",
+     "/media/062d4a44b777f2dacd2c6001dec1ec444d6f74cd3b69067a87f9ffa39e722d18.jpg",
+     "/media/aa4836c68e1e0c0b93134c89cc09c4c467597c62a0170ae31e7b40bd6433b9b7.jpg",
+     "/media/2eabd700259514f4d37aaa3e2d48e4ff3e6f83016220c5285adc6cc5bc74310c.jpg",
+     "/media/e0490bdb8fca35350698d5ae440ee955ce6236b14ff9dcbcb7395b03dfec7e06.jpg",
+     "/media/1b0d2fbc855c0df3cbb23286e893ac69ed93c4f4891de7a0c471381691f8a27c.jpg",
+     "/media/440825c80374729666a2f61e0b6c03cc309268fc8fdde6f017e982e233eb6501.jpg",
+     "/media/c8d0a1761d0b268458060b775b79c53165e22f62e9cf4c7b2e196fcf30f92b2a.jpg",
+     "/media/df21af093df6a19f8e3a31d32153ad2cd4ecfd023eacd7d183d29f39d73db941.jpg"
+    ]
+   },
+   "sizeChart": "zipper",
+   "preview": true
+  },
+  {
+   "slug": "off-white-quarter-zipper",
+   "name": {
+    "en": "Off White Quarter Zipper Sweatshirt",
+    "ar": "Off White Quarter Zipper Sweatshirt"
+   },
+   "description": {
+    "en": "QUARTER ZIPPER SWEATSHIRT Premium Melton fabric with a relaxed fit, featuring a sleek quarter-zip design. Comfortable and versatile, perfect for winter.",
+    "ar": "QUARTER ZIPPER SWEATSHIRT Premium Melton fabric with a relaxed fit, featuring a sleek quarter-zip design. Comfortable and versatile, perfect for winter."
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "hoodies-zip-ups"
+   ],
+   "price": 720.0,
+   "compareAtPrice": 900.0,
+   "createdAt": "2026-10-29T23:12:20+03:00",
+   "isNew": true,
+   "kind": "tee",
+   "colors": [
+    "white"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48392243707958",
+     "color": "white",
+     "size": "S",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48392243707958",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48392243740726",
+     "color": "white",
+     "size": "M",
+     "price": 720.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48392243740726",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48392243773494",
+     "color": "white",
+     "size": "L",
+     "price": 720.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48392243773494",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48392243806262",
+     "color": "white",
+     "size": "XL",
+     "price": 720.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48392243806262",
+     "compareAtPrice": "900.00"
+    }
+   ],
+   "photos": {
+    "white": [
+     "/media/602a106b36cabb556afe4e5b950c5ac6fd37e76d6ea1582ec73ac547d283118c.jpg",
+     "/media/5f571666e5516d83266a458d7893a099ee684dae60247daebda8940a489418fd.jpg",
+     "/media/b049a84fdafe0ea9848c00383c5aabcd13951cec05171b83897695276e5d4951.jpg",
+     "/media/51059f9bc22a10a7692b052e63410458b12a9f8ea422aa6e1b8de981db478012.jpg",
+     "/media/8c1d5d8ce6930e1ca93cb102a8b96a22463f255cc1f49d2435f957ae76ad02aa.jpg",
+     "/media/bc8a567626a56e67271b7d0a4f033cc89c07bdcbb2512f41940283463f1fcf7c.jpg",
+     "/media/6692ee7b497cb5c519aa7256ccfbbd51191e24d00bf45260d864aaa1accb332d.jpg",
+     "/media/5f11896e3cfe962d45c52339db97ce0fc295a00fe67951f27183f31c08d666bd.jpg",
+     "/media/d6fdfba14afd06e8938558499088da167a3ef99912b16bdcf4089eab9e0727fc.jpg",
+     "/media/be861fa9eb73689fe9a4803218ac699187048afd35ba038e7794f85f951f6456.jpg",
+     "/media/e94a8c74dccd1907f58cd643ca2c049bc01dc5bbbe1307bad67e48a3fea09f69.jpg"
+    ]
+   },
+   "sizeChart": "zipper",
+   "preview": true
+  },
+  {
+   "slug": "off-white-round-hoodie",
+   "name": {
+    "en": "Off White Round Sweatshirt",
+    "ar": "Off White Round Sweatshirt"
+   },
+   "description": {
+    "en": "Premium-quality Melton fabric hoodie with a soft, comfortable feel and a modern streetwear look. Featuring a bold black *“No Limits”* print for a clean, stylish statement. Designed with an unfinished raw hem at the bottom for a unique oversized aesthetic. Fabric: Melton Color: White with black print Design: Hoodie with raw, unfinished bottom hem Fit: Oversized streetwear style",
+    "ar": "Premium-quality Melton fabric hoodie with a soft, comfortable feel and a modern streetwear look. Featuring a bold black *“No Limits”* print for a clean, stylish statement. Designed with an unfinished raw hem at the bottom for a unique oversized aesthetic. Fabric: Melton Color: White with black print Design: Hoodie with raw, unfinished bottom hem Fit: Oversized streetwear style"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26"
+   ],
+   "price": 760.0,
+   "compareAtPrice": 950.0,
+   "createdAt": "2026-10-29T18:27:56+03:00",
+   "isNew": true,
+   "kind": "tee",
+   "colors": [
+    "white"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48385528594486",
+     "color": "white",
+     "size": "S",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48385528594486",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48385528627254",
+     "color": "white",
+     "size": "M",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48385528627254",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48385528660022",
+     "color": "white",
+     "size": "L",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48385528660022",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48385528692790",
+     "color": "white",
+     "size": "XL",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48385528692790",
+     "compareAtPrice": "950.00"
+    }
+   ],
+   "photos": {
+    "white": [
+     "/media/6ea05231af065afb4de4c4ab1736889d3cb863e47d0e85703ce7718c4ee5bcce.jpg",
+     "/media/2fce0edd2f057b352bdfc445833ae76d335079010041d9ab83bc93902c99e49f.jpg",
+     "/media/4b17939eff58d7519c1eccae0212ffb991f0eb1362d1d7e4b4abf6c7e8414789.jpg",
+     "/media/b8437beb93cc9177ed20dcea787a62ce345910889500ed031f0c225e073fefa6.jpg",
+     "/media/988f4be06cbf8b31bf4b01ac6b028dc483b16718a9d8d6590cde60bf6ea8634d.jpg",
+     "/media/51f72af296c8b6a07e338dd323a283bbfee7ed6cde596fbb77e669b7b97239c5.jpg",
+     "/media/d24bf629423bac35a032f077968d51ef817bab0664481c8710b70474a7c61d97.jpg",
+     "/media/63dbb1b886575068c793d4abfa5adb896e281ad186d05c04839ef7ab43c8d5a4.jpg",
+     "/media/584649f8b1013c9a951622ca5f69a41448321f328ab492a34f06c58bcbd1e422.jpg",
+     "/media/6bf78d14205b9833eaac78a59360a43e44169cca17f104c902fe83c3db82cf1a.jpg"
+    ]
+   },
+   "sizeChart": "round",
+   "preview": true
+  },
+  {
+   "slug": "burgundy-round-hoodie",
+   "name": {
+    "en": "Burgundy Round Sweatshirt",
+    "ar": "Burgundy Round Sweatshirt"
+   },
+   "description": {
+    "en": "Premium-quality Melton fabric hoodie with a soft, comfortable feel and a modern streetwear look. Featuring a bold black *“No Limits”* print for a clean, stylish statement. Designed with an unfinished raw hem at the bottom for a unique oversized aesthetic. Fabric: Melton Color: White with black print Design: Hoodie with raw, unfinished bottom hem Fit: Oversized streetwear style",
+    "ar": "Premium-quality Melton fabric hoodie with a soft, comfortable feel and a modern streetwear look. Featuring a bold black *“No Limits”* print for a clean, stylish statement. Designed with an unfinished raw hem at the bottom for a unique oversized aesthetic. Fabric: Melton Color: White with black print Design: Hoodie with raw, unfinished bottom hem Fit: Oversized streetwear style"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26"
+   ],
+   "price": 760.0,
+   "compareAtPrice": 950.0,
+   "createdAt": "2026-10-29T18:22:39+03:00",
+   "isNew": true,
+   "kind": "tee",
+   "colors": [
+    "burgundy"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48385183416374",
+     "color": "burgundy",
+     "size": "S",
+     "price": 760.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48385183416374",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48385183449142",
+     "color": "burgundy",
+     "size": "M",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48385183449142",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48385183481910",
+     "color": "burgundy",
+     "size": "L",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48385183481910",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48385183514678",
+     "color": "burgundy",
+     "size": "XL",
+     "price": 760.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48385183514678",
+     "compareAtPrice": "950.00"
+    }
+   ],
+   "photos": {
+    "burgundy": [
+     "/media/3b7c571325174b0faf2d6ce9ce76659e8c35b50a427acba01a6f89689a8715eb.jpg",
+     "/media/1e81009911a16a0f7372f49256ad5b180fb4015f1d4a56065a7662343a42bae8.jpg",
+     "/media/a48df664f482ef49b03b6ee680ed728453e75cf0fba129d3952903d34b21489b.jpg",
+     "/media/f188694e5a6a549120159af5597c8a53abf7a4e86f58c80a7ef09202b9370376.jpg",
+     "/media/56811e0929f0c4a163c7700ea7784b20df6706f6e1b2bc609c2779e239f04887.jpg",
+     "/media/28fc5549b9ca5d19df6fcb681c01005adc98f4e9b251336384b32d8982d37d06.jpg",
+     "/media/deccead1739979d9d53a429d4ebbafa3de886710982cc9d6367e845de74e9062.jpg",
+     "/media/944f588dc7a1c47815d396b4edf3ca1d6b31b176608358eea7b8767f91a89426.jpg",
+     "/media/abef5ee63eca9969469b164dad945ea48de847c7083726861004fa9a072a17bf.jpg",
+     "/media/5ad0c35fb6ea776f529bc27c55790278bc642e49ddc314c714510253e102e179.jpg"
+    ]
+   },
+   "sizeChart": "round",
+   "preview": true
+  },
+  {
+   "slug": "cardijen-blazer",
+   "name": {
+    "en": "Cardigan Blazer",
+    "ar": "Cardigan Blazer"
+   },
+   "description": {
+    "en": "WEAR THEM TOGETHER Cardigan + V Neck Polo LE 1,200 LE 1,250 Discount applies automatically in your cart. Fine-ribbed Drape Cotton with a classic collar, full button front and long sleeves. Soft feel, comfortable fit. Cash on delivery 7-day exchange & refund · unworn items Shipping LE 65 Cairo & Giza · LE 85–120 other cities",
+    "ar": "WEAR THEM TOGETHER Cardigan + V Neck Polo LE 1,200 LE 1,250 Discount applies automatically in your cart. Fine-ribbed Drape Cotton with a classic collar, full button front and long sleeves. Soft feel, comfortable fit. Cash on delivery 7-day exchange & refund · unworn items Shipping LE 65 Cairo & Giza · LE 85–120 other cities"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "most-wanted",
+    "polo-cardigan",
+    "winter"
+   ],
+   "price": 650.0,
+   "compareAtPrice": 750.0,
+   "createdAt": "2026-10-16T02:22:23+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "brown"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48233915809846",
+     "color": "black",
+     "size": "S",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233915809846",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233915842614",
+     "color": "black",
+     "size": "M",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233915842614",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233915875382",
+     "color": "black",
+     "size": "L",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233915875382",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233915908150",
+     "color": "brown",
+     "size": "S",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233915908150",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233915940918",
+     "color": "brown",
+     "size": "M",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233915940918",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233915973686",
+     "color": "brown",
+     "size": "L",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233915973686",
+     "compareAtPrice": "750.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/277c81602f87ae84c417cf7b2b63d855ef98e90caf4a02a488b5ffd93b1e7ef3.jpg",
+     "/media/ef995676b625d744a32e213776ec3ca4937a6130db71ddaa0d7773c2aaf771e2.jpg",
+     "/media/b96d3ba6795211adcc85e5b89f3c6e2f1e51b4eeaae5c822d78bd1b5293f2932.jpg",
+     "/media/03e307e041469f8e7f64125de6d4ba688cbb1d44069e39b8d5b6c355e8bd60c6.jpg"
+    ],
+    "brown": [
+     "/media/4104238b63b8fd8b742d2900bfaff6bb07da72ad9275a85bf8fc3948444b6611.jpg",
+     "/media/d96627039ee6d09af1f0649d16f4bc1fb443f6c30cc3d6696314888d24a4d8c4.jpg",
+     "/media/ecf23d2e29b94f2b01a0cfad278f2a9cb1527afde127e9cdebe00cfbf2e7b560.jpg",
+     "/media/423e754e40bce23eae0744d1ce7f9331eeb93c5336f9c04d90c22eea4b7fd170.jpg",
+     "/media/ade1a3acbe8b9c546468e46e6f15b5fce061a92f8a577f19c10f574026296d49.jpg",
+     "/media/8472c2650d49110dd5770630078bd3050c7c2189e083d2711ef70c7ea84f543a.jpg"
+    ]
+   },
+   "sizeChart": "blazer",
+   "preview": true
+  },
+  {
+   "slug": "cardijen-polo",
+   "name": {
+    "en": "V Neck Polo",
+    "ar": "V Neck Polo"
+   },
+   "description": {
+    "en": "WEAR THEM TOGETHER V Neck Polo + Cardigan LE 1,200 LE 1,250 Discount applies automatically in your cart. Soft ribbed cotton with an open V-neckline and a classic collar. Sleek, fitted silhouette. Cash on delivery 7-day exchange & refund · unworn items Shipping LE 65 Cairo & Giza · LE 85–120 other cities",
+    "ar": "WEAR THEM TOGETHER V Neck Polo + Cardigan LE 1,200 LE 1,250 Discount applies automatically in your cart. Soft ribbed cotton with an open V-neckline and a classic collar. Sleek, fitted silhouette. Cash on delivery 7-day exchange & refund · unworn items Shipping LE 65 Cairo & Giza · LE 85–120 other cities"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "most-wanted",
+    "polo-cardigan",
+    "winter"
+   ],
+   "price": 600.0,
+   "compareAtPrice": 750.0,
+   "createdAt": "2026-10-16T02:20:56+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "brown"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48233916137526",
+     "color": "black",
+     "size": "S",
+     "price": 600.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233916137526",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233916170294",
+     "color": "black",
+     "size": "M",
+     "price": 600.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233916170294",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233916203062",
+     "color": "black",
+     "size": "L",
+     "price": 600.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233916203062",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233916235830",
+     "color": "brown",
+     "size": "S",
+     "price": 600.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233916235830",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233916268598",
+     "color": "brown",
+     "size": "M",
+     "price": 600.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233916268598",
+     "compareAtPrice": "750.00"
+    },
+    {
+     "sku": "shopify-48233916301366",
+     "color": "brown",
+     "size": "L",
+     "price": 600.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48233916301366",
+     "compareAtPrice": "750.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/8d255b2be6ae9f0bc97bc7e5c54ed3698239d58f9ac87b4eaab68f7b8ee002fa.jpg",
+     "/media/c9ca7b540e58baa6b0a8cb3831b7d2ded5fc598a0a523755221b23c835eb1ea8.jpg",
+     "/media/05558bb31b4df27c066c24cfa3a0d15d260f4970a63b9974c23a1886c3515918.jpg",
+     "/media/4df750a496bc23befe81fe7ea93f32000ad91541c319e1917480b5292f082136.jpg",
+     "/media/4a15e3a7f66a0332dd3a0ef8fcf3d9a91020a97417e0fde3970f16ec6188d421.jpg"
+    ],
+    "brown": [
+     "/media/ee6385968d4f88be3dd44982c8a6a4e769f93d0df3bc578d719730d61a3994b6.jpg",
+     "/media/166da3751aa9c8e7feb3bc4f476d6f1a1a742e3ef8b28db736b19c4a91862369.jpg",
+     "/media/0ca1ca7a3fa8ecd306f9f083cefe35ab14d0cc492e0c3a401bbc854cac9c1a4e.jpg",
+     "/media/b4211f9adbbc6d25135b392cd1836e6879f3488e12f7a842e2adaa62e775d32c.jpg",
+     "/media/072902a1990f70d3b6ad4152a7ea7ab906a260237ab7ccddf5ae0182a338998e.jpg"
+    ]
+   },
+   "sizeChart": "polo-and-blazer",
+   "preview": true
+  },
+  {
+   "slug": "balloon-fit-sweatpants",
+   "name": {
+    "en": "Balloon Fit Sweatpants",
+    "ar": "Balloon Fit Sweatpants"
+   },
+   "description": {
+    "en": "BALLOON FIT SWEATPANTS Premium Melton fabric with a relaxed balloon fit, designed for everyday comfort and effortless streetwear. Suitable for summer and winter. Fit: Balloon Fit | Fabric: Melton Cotton",
+    "ar": "BALLOON FIT SWEATPANTS Premium Melton fabric with a relaxed balloon fit, designed for everyday comfort and effortless streetwear. Suitable for summer and winter. Fit: Balloon Fit | Fabric: Melton Cotton"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "most-wanted",
+    "sweatpants",
+    "winter"
+   ],
+   "price": 765.0,
+   "compareAtPrice": 850.0,
+   "createdAt": "2026-10-16T02:16:29+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48152150507574",
+     "color": "black",
+     "size": "S",
+     "price": 765.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152150507574",
+     "compareAtPrice": "850.00"
+    },
+    {
+     "sku": "shopify-48152157847606",
+     "color": "black",
+     "size": "M",
+     "price": 765.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152157847606",
+     "compareAtPrice": "850.00"
+    },
+    {
+     "sku": "shopify-48152157880374",
+     "color": "black",
+     "size": "L",
+     "price": 765.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152157880374",
+     "compareAtPrice": "850.00"
+    },
+    {
+     "sku": "shopify-48152157913142",
+     "color": "black",
+     "size": "XL",
+     "price": 765.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152157913142",
+     "compareAtPrice": "850.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/48e52f5cdbb81c256048043b93cc9b137dc4f006db2edffd2bee2d54be305373.jpg",
+     "/media/b48ea247ad48da516ed1c1cf56d9446a36336310821eab166b0e73305fc80fc9.jpg",
+     "/media/09ba356386fe1d7decc60334d9e0a0b9254cc48a8b1a32590a6e9169c4efd592.jpg",
+     "/media/6888114b5c1fcba43053841e3fe79dbbfb86eaac0a81e7ae37029c3614b29db7.jpg",
+     "/media/1241f5b470863cf5cddf068e510e9b79848e899b2cda498fd4c85066940579b0.jpg",
+     "/media/e2046b3f3f93e838b4c53a7f0d14699e6901b0166bf2ddab15a1d7d3be3f5b7f.jpg",
+     "/media/25fad1127500c7c5d9768b68db07d509db147af6ae14ea2b253eadadbd32a0d0.jpg",
+     "/media/ee39adda9bfbcbf38dee169037061a386bc50f43defe48b5899ecf06338e8334.jpg",
+     "/media/e70fa64c015aa7e06c1c6ff2f3cbefe6f3dbd92fae0ae116fb1b3c189cf9caac.jpg",
+     "/media/66fe2b2b59f81b15e4732522106cf05880b232aa163cf05c19a7827a4aec6c89.jpg"
+    ]
+   },
+   "sizeChart": "balloon-fit",
+   "preview": true
+  },
+  {
+   "slug": "half-zipper-hoodie",
+   "name": {
+    "en": "Black Quarter Zipper Sweatshirt",
+    "ar": "Black Quarter Zipper Sweatshirt"
+   },
+   "description": {
+    "en": "QUARTER ZIPPER SWEATSHIRT Premium Melton fabric with a relaxed fit, featuring a sleek quarter-zip design. Comfortable and versatile, perfect for winter.",
+    "ar": "QUARTER ZIPPER SWEATSHIRT Premium Melton fabric with a relaxed fit, featuring a sleek quarter-zip design. Comfortable and versatile, perfect for winter."
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "most-wanted",
+    "hoodies-zip-ups",
+    "winter"
+   ],
+   "price": 720.0,
+   "compareAtPrice": 900.0,
+   "createdAt": "2026-10-16T02:15:32+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48152084447286",
+     "color": "black",
+     "size": "S",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152084447286",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48152084480054",
+     "color": "black",
+     "size": "M",
+     "price": 720.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48152084480054",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48152084512822",
+     "color": "black",
+     "size": "L",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152084512822",
+     "compareAtPrice": "900.00"
+    },
+    {
+     "sku": "shopify-48152084545590",
+     "color": "black",
+     "size": "XL",
+     "price": 720.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152084545590",
+     "compareAtPrice": "900.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/59e662a4ab9aba3d83af15f5e2d796dfd6d56e0347362a3ebb4a1eb6d0fb3f08.jpg",
+     "/media/f30a34ec6479293512d2dbb04436a2a251c6a2991475fa937b33dbe95c557fe3.jpg",
+     "/media/ceceadc6b5ce49c6cd27bc0996f37e6de7c09310c78eaf3eb759abec08481c0e.jpg",
+     "/media/eb2b80eb842f329dc109870278191cd03f5d5bfa39fe0f9c7150e5cbe042e20d.jpg",
+     "/media/496850b6ec7b55b21fd1566c08b0ab1431f8640c2d300b9b104a3bf3290443a9.jpg",
+     "/media/e0faa062872ece5eb0858cb584d9ea76f1b6a73d85aeb015a558465c75be8763.jpg",
+     "/media/ffa335098eb84405257f3cc5e6816c3cb1f9960c65a89a3d4529bf727b8e44b4.jpg",
+     "/media/93cf39a8768bf742e94398c4cae9a09bb23c3084697df2a70e5b2a6e0b89b2c1.jpg",
+     "/media/683bff8c6c63300332163d999388c15e841b6c23fc2357c974dd5a173494a4e9.jpg",
+     "/media/261fb4d752e8746f0b9e03bab1438751776fe4c2ae114162ef18d56f1c202e07.jpg"
+    ]
+   },
+   "sizeChart": "zipper",
+   "preview": true
+  },
+  {
+   "slug": "round-hoodie",
+   "name": {
+    "en": "Black Round Sweatshirt",
+    "ar": "Black Round Sweatshirt"
+   },
+   "description": {
+    "en": "Premium-quality Melton fabric hoodie with a soft, comfortable feel and a modern streetwear look. Featuring a bold black *“No Limits”* print for a clean, stylish statement. Designed with an unfinished raw hem at the bottom for a unique oversized aesthetic. Fabric: Melton Color: White with black print Design: Hoodie with raw, unfinished bottom hem Fit: Oversized streetwear style",
+    "ar": "Premium-quality Melton fabric hoodie with a soft, comfortable feel and a modern streetwear look. Featuring a bold black *“No Limits”* print for a clean, stylish statement. Designed with an unfinished raw hem at the bottom for a unique oversized aesthetic. Fabric: Melton Color: White with black print Design: Hoodie with raw, unfinished bottom hem Fit: Oversized streetwear style"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "most-wanted",
+    "winter"
+   ],
+   "price": 760.0,
+   "compareAtPrice": 950.0,
+   "createdAt": "2026-10-16T02:14:31+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-48152148574262",
+     "color": "black",
+     "size": "S",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152148574262",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48152148607030",
+     "color": "black",
+     "size": "M",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152148607030",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48152148639798",
+     "color": "black",
+     "size": "L",
+     "price": 760.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48152148639798",
+     "compareAtPrice": "950.00"
+    },
+    {
+     "sku": "shopify-48152148672566",
+     "color": "black",
+     "size": "XL",
+     "price": 760.0,
+     "stock": 0,
+     "sourceSku": null,
+     "shopifyId": "48152148672566",
+     "compareAtPrice": "950.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/09949136fb74e1a0a17be1e10e4c6718bd1614d362356e2a70dfbf260778d518.jpg",
+     "/media/437a454b87c79c67a6ea89bdca4dd9b99263d400548601a3aa1844cd79b9c1b1.jpg",
+     "/media/86c402c7e42db8fc6b8a1be7e1f310762cecfe8b5ac16bef24f51de242d25fa9.jpg",
+     "/media/be7e92a6d5f2b3519c88b5fcc910fb356b87ec04a6f5eb05f175e96f730de473.jpg",
+     "/media/850a9ab2767cc59f92c92692880174a8e0311401396b5bf2333e553b78820f01.jpg",
+     "/media/3d2a6d89939a4408debd2d20476adafb21df976a5c3ff967e553ea5d69e96c96.jpg",
+     "/media/573c08752f85b522982dccf0ab80d0d7c3ea34cbafc742572973934375343328.jpg",
+     "/media/172b534a9079cbb3ab0e99d3df6389136caa77d008af55b2a738fd83e4b3a587.jpg",
+     "/media/4f675360012943587bfd7ee6682f2ad7d250f8f510d2ec53f1894e331e59e47c.jpg",
+     "/media/efbba7c1e8ae387ea3bc316b0ae1ac54ba60518a979f5b5b82f5b598f7f4edbc.jpg"
+    ]
+   },
+   "sizeChart": "round",
+   "preview": true
+  },
+  {
+   "slug": "woman-top-v-neck-short-sleeve",
+   "name": {
+    "en": "Women Top V Neck Short Sleeve",
+    "ar": "Women Top V Neck Short Sleeve"
+   },
+   "description": {
+    "en": "Pastel cotton short sleeve top with a modern V-notch collar and relaxed fit for effortless everyday style. Key Features: * Soft breathable cotton fabric * Stylish V-notch collar design * Comfortable short sleeves * Relaxed everyday fit * Lightweight & easy to style * Perfect for casual and daily wear",
+    "ar": "Pastel cotton short sleeve top with a modern V-notch collar and relaxed fit for effortless everyday style. Key Features: * Soft breathable cotton fabric * Stylish V-notch collar design * Comfortable short sleeves * Relaxed everyday fit * Lightweight & easy to style * Perfect for casual and daily wear"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "woman",
+    "tops"
+   ],
+   "price": 330.0,
+   "compareAtPrice": 450.0,
+   "createdAt": "2026-06-14T18:46:26+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "white",
+    "pastel-yellow"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46581639610422",
+     "color": "black",
+     "size": "S",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0102-WOM-S",
+     "shopifyId": "46581639610422",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639643190",
+     "color": "white",
+     "size": "S",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0103-WOM-S",
+     "shopifyId": "46581639643190",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639675958",
+     "color": "pastel-yellow",
+     "size": "S",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0104-WOM-S",
+     "shopifyId": "46581639675958",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639708726",
+     "color": "black",
+     "size": "M",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0105-WOM-M",
+     "shopifyId": "46581639708726",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639741494",
+     "color": "white",
+     "size": "M",
+     "price": 330.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0106-WOM-M",
+     "shopifyId": "46581639741494",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639774262",
+     "color": "pastel-yellow",
+     "size": "M",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0107-WOM-M",
+     "shopifyId": "46581639774262",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639807030",
+     "color": "black",
+     "size": "L",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0108-WOM-L",
+     "shopifyId": "46581639807030",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639839798",
+     "color": "white",
+     "size": "L",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0109-WOM-L",
+     "shopifyId": "46581639839798",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46581639872566",
+     "color": "pastel-yellow",
+     "size": "L",
+     "price": 330.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0110-WOM-L",
+     "shopifyId": "46581639872566",
+     "compareAtPrice": "450.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/b181271681fe2f66076e44dc860f830113822ad6558628a39eaf895fdc361148.jpg",
+     "/media/c3997f65c1e6283a2f98c91d6d6eb236305a4047567a2e77ca43d01aa6cd4041.jpg",
+     "/media/7383c9d291823f30f9ba048cf286467289cd0d10717ae1a85108000f1ddedd78.jpg"
+    ],
+    "white": [
+     "/media/996a4603c87ff02c03149416a846f8d024b0b243d5e1a6dea8ae666ff29ec060.jpg",
+     "/media/ece822fb61aacde80f45aae5e352cf8b27fb82fc7c164bb45fa1194b98adb2b6.jpg",
+     "/media/365f89b98b6bc97b4f35afcb09bd38b82e19463f9ba17fd6dcfb2c6b41247048.jpg"
+    ],
+    "pastel-yellow": [
+     "/media/66752b52e4a0cc500692a752d40952a3ea33f6c25bc4f59684814ca5835d16ef.jpg",
+     "/media/de08087365f459e5a97af54dc6b3f4f06090eda4c82fa3ad7c1cbb24b0c6dca2.jpg",
+     "/media/18431b5ceaf4da6d5174c1d49afe44c390b2a48854d20ff171219808444eec11.jpg",
+     "/media/c7710b7f9c5082cf2707616f067d52fc8436786d245d4d56d5540c37a58abc1a.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-v-neck-cut",
+   "preview": true
+  },
+  {
+   "slug": "woman-top-v-neck-long-sleeve",
+   "name": {
+    "en": "Women Top V Neck Long Sleeve",
+    "ar": "Women Top V Neck Long Sleeve"
+   },
+   "description": {
+    "en": "Pastel long sleeve cotton top featuring a modern V-notch collar and relaxed fit for a soft, stylish everyday look. Fabric : 95% cotton and 5% licara The material is durable, doesn't shrink, doesn't stick to the body, and its color doesn't fade.",
+    "ar": "Pastel long sleeve cotton top featuring a modern V-notch collar and relaxed fit for a soft, stylish everyday look. Fabric : 95% cotton and 5% licara The material is durable, doesn't shrink, doesn't stick to the body, and its color doesn't fade."
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "woman",
+    "tops"
+   ],
+   "price": 380.0,
+   "compareAtPrice": 500.0,
+   "createdAt": "2026-06-14T18:36:12+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "white",
+    "pastel-yellow"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46581632630838",
+     "color": "black",
+     "size": "S",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0093-WOM-S",
+     "shopifyId": "46581632630838",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46581632663606",
+     "color": "white",
+     "size": "S",
+     "price": 380.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0094-WOM-S",
+     "shopifyId": "46581632663606",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46593922891830",
+     "color": "pastel-yellow",
+     "size": "S",
+     "price": 380.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0099-WOM-S",
+     "shopifyId": "46593922891830",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46581632729142",
+     "color": "black",
+     "size": "M",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0095-WOM-M",
+     "shopifyId": "46581632729142",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46581632761910",
+     "color": "white",
+     "size": "M",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0096-WOM-M",
+     "shopifyId": "46581632761910",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46593922924598",
+     "color": "pastel-yellow",
+     "size": "M",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0100-WOM-M",
+     "shopifyId": "46593922924598",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46581632827446",
+     "color": "black",
+     "size": "L",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0097-WOM-L",
+     "shopifyId": "46581632827446",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46581632860214",
+     "color": "white",
+     "size": "L",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0098-WOM-L",
+     "shopifyId": "46581632860214",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46593922957366",
+     "color": "pastel-yellow",
+     "size": "L",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0101-WOM-L",
+     "shopifyId": "46593922957366",
+     "compareAtPrice": "500.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/9a59cbdcb413a86b42995b2c284ec094bcad8ac943df63c16978f95d1e062ef6.jpg",
+     "/media/63fd42e1f7720707283f166c85ff2812fdf5a8879e1d841f5b42bda01a790d3b.jpg",
+     "/media/e67fdbb896b7c199a0e3f3861f3294e14775abcc7b8e34c28ecce38b4ef91f17.jpg",
+     "/media/2998cacc9a9716295cf9554eaf23a0f6577d45a65d01fdf4acfec8d4bbcdbea3.jpg",
+     "/media/928f63a9637cae0a3a0f1e0b91bd116265175cc8702c43950ea8dfdac3b137a9.jpg"
+    ],
+    "white": [
+     "/media/2f8c743b2093f9154efc95dc24012b7778e1a716e5d1b77ae3d329eec10bad13.jpg",
+     "/media/65634edc87598aad3c18516d6e89ab4363daaed062a7861846a093d0e09f6e50.jpg",
+     "/media/18e0795cf2ce075d853bbe794ad732af3eaa558407a1436bac695e0c11a389d3.jpg",
+     "/media/8b5149a2ea2598baedc8c96fcff18c9ef1fa6a667ce42822b47745b82833aa59.jpg",
+     "/media/734cfa6995ee831487bea54e9b3c66c5d66d822c54dd107757f72d51d32eb116.jpg",
+     "/media/ec4fc9378b1193a9daab782a4ee5f4f3bf8f80e0cf3fef8f7275ad78a703dced.jpg"
+    ],
+    "pastel-yellow": [
+     "/media/3197eeaa511a8cb43b06cadc98c1e327f0bddf4b973e1e25b55bc7671dac5fd1.jpg",
+     "/media/4258a2888d13df201936c904673d94d661c5ceda3ca7fe64f7477b43fc2d8ff0.jpg",
+     "/media/3f91915ad813fbd8deb8f2d6c2ce3026fd62c447cac40169390dec2ce60b3cda.jpg",
+     "/media/8238833849191e5e085b4f431274b3877980b03ae2e0185172361ceed0214489.jpg",
+     "/media/b2f31bc8b9c3b6fef9ab56d5bb94576bdb3a82bfd970242ae8fe09c455f6d923.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-v-neck-long",
+   "preview": true
+  },
+  {
+   "slug": "pique-polo-t-shirt",
+   "name": {
+    "en": "Pique Polo T-shirt",
+    "ar": "Pique Polo T-shirt"
+   },
+   "description": {
+    "en": "Minimal design. Maximum presence. The  Polo delivers a clean oversized fit with premium comfort and an effortless luxury vibe. Crafted for everyday wear, styled for confidence — whether you’re out in the city or keeping it casual. * Oversized fit * Clean structured collar * Everyday essential * Timeless all-black look",
+    "ar": "Minimal design. Maximum presence. The  Polo delivers a clean oversized fit with premium comfort and an effortless luxury vibe. Crafted for everyday wear, styled for confidence — whether you’re out in the city or keeping it casual. * Oversized fit * Clean structured collar * Everyday essential * Timeless all-black look"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "men",
+    "t-shirts-polos"
+   ],
+   "price": 550.0,
+   "compareAtPrice": 700.0,
+   "createdAt": "2026-06-14T18:18:03+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "white",
+    "black",
+    "smoke-olive"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46581618016310",
+     "color": "white",
+     "size": "M",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0084-PIQ-M",
+     "shopifyId": "46581618016310",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618049078",
+     "color": "black",
+     "size": "M",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0085-PIQ-M",
+     "shopifyId": "46581618049078",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618081846",
+     "color": "smoke-olive",
+     "size": "M",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0086-PIQ-M",
+     "shopifyId": "46581618081846",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618114614",
+     "color": "white",
+     "size": "L",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0087-PIQ-L",
+     "shopifyId": "46581618114614",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618147382",
+     "color": "black",
+     "size": "L",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0088-PIQ-L",
+     "shopifyId": "46581618147382",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618180150",
+     "color": "smoke-olive",
+     "size": "L",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0089-PIQ-L",
+     "shopifyId": "46581618180150",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618212918",
+     "color": "white",
+     "size": "XL",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0090-PIQ-XL",
+     "shopifyId": "46581618212918",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618245686",
+     "color": "black",
+     "size": "XL",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0091-PIQ-XL",
+     "shopifyId": "46581618245686",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46581618278454",
+     "color": "smoke-olive",
+     "size": "XL",
+     "price": 550.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0092-PIQ-XL",
+     "shopifyId": "46581618278454",
+     "compareAtPrice": "700.00"
+    }
+   ],
+   "photos": {
+    "white": [
+     "/media/878b794862aa6a8877c63078dc5478afa80633ad9afaec63ecc8b4cec0939935.jpg",
+     "/media/17324ea18dfccbfcb8f2d642755b2115c9900beaeb9631ad932d348de5f44095.jpg",
+     "/media/66b7db6be9acf1e82553f4d8df2fb4689adc2627c792fe1edcf67cf9176e282e.jpg",
+     "/media/59ca63d9e68a920dbff937a53055b45532f766788b545d29ea14e45b36efb353.jpg"
+    ],
+    "black": [
+     "/media/0963503442c35232a8b7f9833d5828d42e2b7076da0ec3ac76276f098ffc16a4.jpg",
+     "/media/7acefb75feca54ad42aeb7a867eb0a5e04c291bba543998107b220ebcf8c842a.jpg",
+     "/media/fc050af3126cff82594e5866d0dd934f8c9c45feb0bff468e865f81dbdf3c3d9.jpg",
+     "/media/b8cf33b194ab53765aad5717ac7edd255c534f68883aa6717f233491f64f8942.jpg",
+     "/media/dfa774a17e7b2b145b5a32f61474190d85896472d821830507be941bb7b24936.jpg"
+    ],
+    "smoke-olive": [
+     "/media/3ba2443a7d5a769bbf57c604e3064b99cb02b775071abe7e40ad81448bfaae81.jpg",
+     "/media/e7aa641b7a36a468cc4a59fac0d8d8fc3cc24f9aa3b7a9e917452a637c54ed97.jpg",
+     "/media/da1c76e658b45b34c9509bdeba4a3f59ab60153bdd2af06f48d003f89b4de468.jpg",
+     "/media/7b1c5c2089a6e2641c9e0fe3ffb02e5bff9dcd9d622aec00f646e9f6e1de56a9.jpg",
+     "/media/d34b6c49dd0f22a80eefa9ca2a5733b1bc7ec26c54b11802d25b88d26bd717b1.jpg",
+     "/media/dbd620afd19e2348a7cbe5af9f1c5eb7c2cd0c406b42a36261ab086317e29a62.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-pique-polo",
+   "preview": true
+  },
+  {
+   "slug": "basic-relaxed-fit-t-shirt",
+   "name": {
+    "en": "Basic Relaxed Fit T-shirt",
+    "ar": "Basic Relaxed Fit T-shirt"
+   },
+   "description": {
+    "en": "Basic Relaxed Fit T-Shirt Keep it clean and effortless with our Basic Relaxed Fit T-Shirt, crafted from premium polo fabric for a soft texture and comfortable feel. Designed with a relaxed silhouette and minimal detailing, this essential piece delivers everyday comfort with a refined casual look. Perfect for daily wear, layering, and easy styling. Features: * Premium polo fabric * Relaxed fit for maximum comfort * Soft, breathable & durable material * Minimal embroidered logo detail * Classic crew neck design * Perfect for casual everyday outfits",
+    "ar": "Basic Relaxed Fit T-Shirt Keep it clean and effortless with our Basic Relaxed Fit T-Shirt, crafted from premium polo fabric for a soft texture and comfortable feel. Designed with a relaxed silhouette and minimal detailing, this essential piece delivers everyday comfort with a refined casual look. Perfect for daily wear, layering, and easy styling. Features: * Premium polo fabric * Relaxed fit for maximum comfort * Soft, breathable & durable material * Minimal embroidered logo detail * Classic crew neck design * Perfect for casual everyday outfits"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "men",
+    "t-shirts-polos"
+   ],
+   "price": 450.0,
+   "compareAtPrice": 600.0,
+   "createdAt": "2026-06-14T17:54:58+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "white",
+    "smoke-olive"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46581439430710",
+     "color": "black",
+     "size": "M",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0075-BAS-M",
+     "shopifyId": "46581439430710",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439463478",
+     "color": "white",
+     "size": "M",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0076-BAS-M",
+     "shopifyId": "46581439463478",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439496246",
+     "color": "smoke-olive",
+     "size": "M",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0077-BAS-M",
+     "shopifyId": "46581439496246",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439529014",
+     "color": "black",
+     "size": "L",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0078-BAS-L",
+     "shopifyId": "46581439529014",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439561782",
+     "color": "white",
+     "size": "L",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0079-BAS-L",
+     "shopifyId": "46581439561782",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439594550",
+     "color": "smoke-olive",
+     "size": "L",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0080-BAS-L",
+     "shopifyId": "46581439594550",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439627318",
+     "color": "black",
+     "size": "XL",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0081-BAS-XL",
+     "shopifyId": "46581439627318",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439660086",
+     "color": "white",
+     "size": "XL",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0082-BAS-XL",
+     "shopifyId": "46581439660086",
+     "compareAtPrice": "600.00"
+    },
+    {
+     "sku": "shopify-46581439692854",
+     "color": "smoke-olive",
+     "size": "XL",
+     "price": 450.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0083-BAS-XL",
+     "shopifyId": "46581439692854",
+     "compareAtPrice": "600.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/324cebee8468558e6245fc39da55ba33878589bf454eb9c93e132961c1ae38f1.jpg",
+     "/media/f5e4b7f6547c89ab01818ec269247bbc8f82b6efadaee440e967882fc6e504ba.jpg",
+     "/media/75df87711e193a0e6374d483a8f652052a75da97ab9ef05bab442e69549ec343.jpg",
+     "/media/3f29852069214821e599d7be43524ca3f20ff07f3459e313864ba05010d1f127.jpg"
+    ],
+    "white": [
+     "/media/9de9b7f06b35df112436f77c89d33eb65412b66fa4a2274c8074a0006d76e7cc.jpg",
+     "/media/3ef1a2b264d02c2fc9898978b7825883d2f551a683b1d2870789341dbff52920.jpg",
+     "/media/707722faee0a3bda4919e6609e9f18633ba17758dbd59d9aab5ed56a48a2b4b3.jpg"
+    ],
+    "smoke-olive": [
+     "/media/da508708255d76f866e4d3f6da77bff5748bed7ee3db008619a5cf3ab21e0ffa.jpg",
+     "/media/0b2f12008174dccd9303ca3712f261c5783dabdc8f5adbe57d8a289af6c7db09.jpg",
+     "/media/3b5815e876fc88b7d3bd163f1e488087435070cd642786f56101d0eca6c844d9.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-polo-relexed",
+   "preview": true
+  },
+  {
+   "slug": "woman-top-square-neck-short-sleeve-1",
+   "name": {
+    "en": "Women Top Square Neck Short Sleeve",
+    "ar": "Women Top Square Neck Short Sleeve"
+   },
+   "description": {
+    "en": "Keep it effortlessly stylish with this black fitted short sleeve top, made from soft breathable cotton fabric for everyday comfort. Featuring a modern square neckline and a flattering slim-fit silhouette, this versatile essential is perfect for casual outings, layering, or everyday wear. Key Features: * Soft premium cotton fabric * Modern square neckline * Short fitted sleeves * Breathable &amp; comfortable feel * Flattering slim fit * Easy everyday styling",
+    "ar": "Keep it effortlessly stylish with this black fitted short sleeve top, made from soft breathable cotton fabric for everyday comfort. Featuring a modern square neckline and a flattering slim-fit silhouette, this versatile essential is perfect for casual outings, layering, or everyday wear. Key Features: * Soft premium cotton fabric * Modern square neckline * Short fitted sleeves * Breathable &amp; comfortable feel * Flattering slim fit * Easy everyday styling"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "woman",
+    "tops"
+   ],
+   "price": 320.0,
+   "compareAtPrice": 450.0,
+   "createdAt": "2026-06-14T06:26:06+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "white",
+    "pastel-yellow"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46579032260662",
+     "color": "black",
+     "size": "S",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0066-WOM-S",
+     "shopifyId": "46579032260662",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032293430",
+     "color": "white",
+     "size": "S",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0067-WOM-S",
+     "shopifyId": "46579032293430",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032326198",
+     "color": "pastel-yellow",
+     "size": "S",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0068-WOM-S",
+     "shopifyId": "46579032326198",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032358966",
+     "color": "black",
+     "size": "M",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0069-WOM-M",
+     "shopifyId": "46579032358966",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032391734",
+     "color": "white",
+     "size": "M",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0070-WOM-M",
+     "shopifyId": "46579032391734",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032424502",
+     "color": "pastel-yellow",
+     "size": "M",
+     "price": 320.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0071-WOM-M",
+     "shopifyId": "46579032424502",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032457270",
+     "color": "black",
+     "size": "L",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0072-WOM-L",
+     "shopifyId": "46579032457270",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032490038",
+     "color": "white",
+     "size": "L",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0073-WOM-L",
+     "shopifyId": "46579032490038",
+     "compareAtPrice": "450.00"
+    },
+    {
+     "sku": "shopify-46579032522806",
+     "color": "pastel-yellow",
+     "size": "L",
+     "price": 320.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0074-WOM-L",
+     "shopifyId": "46579032522806",
+     "compareAtPrice": "450.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/6a6d7af6a83f39a00df0b4fbc7a70043ad9248fa811c799dd494dfa47163d19c.jpg",
+     "/media/260a81aa4066828cd99f050c9a9409ac43715a7200a9e301853342639cfc55c0.jpg",
+     "/media/f1f9bd4bfbfc6acf597b10fd4982f7369adb6ee224670c3be6536129b78e1077.jpg"
+    ],
+    "white": [
+     "/media/f56a68971b0faf07e168d0f92f82afb5fa438ad2a02899f2a536ef81415f4bed.jpg",
+     "/media/9b2aac9d9c2481750720d4fe73de7ba9cf2ea912f1ba09ea09c8e3427e4f0e40.jpg",
+     "/media/ef640b21f1187eb98b38e6a4b5a668fac4821997469636efc21174074fc175a2.jpg"
+    ],
+    "pastel-yellow": [
+     "/media/bb27e416a34bfae8eeb87889cea1c5bb0a449674fcbced368f868b37bc8eef94.jpg",
+     "/media/cbefc8c4e9fb9a5059298e52cda4ea63cc9c2e5704674f6a326e91ac5e41026a.jpg",
+     "/media/67be6f88407e7cea9a4f40d91e1df11f496a548908e1db593c0a041cb2218701.jpg",
+     "/media/e66f4b9042cf52db968551099a303e62cba345b526aac3eeea54f0f7a6084757.jpg",
+     "/media/004cb66300125eb2c624810ed235ac9aaf039565b8dd603523e12fa8cceca5ac.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-square-neck-short",
+   "preview": true
+  },
+  {
+   "slug": "woman-top-square-neck-long-sleeve-1",
+   "name": {
+    "en": "Women Top square neck long sleeve",
+    "ar": "Women Top square neck long sleeve"
+   },
+   "description": {
+    "en": "Long sleeve square neck cotton top with a soft breathable feel and flattering fitted silhouette for effortless everyday styling Key Features: * Premium soft cotton fabric * Modern square neckline * Full-length fitted Lsleeves * Comfortable stretch fit * Breathable &amp; lightweight feel * Everyday essential styling",
+    "ar": "Long sleeve square neck cotton top with a soft breathable feel and flattering fitted silhouette for effortless everyday styling Key Features: * Premium soft cotton fabric * Modern square neckline * Full-length fitted Lsleeves * Comfortable stretch fit * Breathable &amp; lightweight feel * Everyday essential styling"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "woman",
+    "tops"
+   ],
+   "price": 380.0,
+   "compareAtPrice": 500.0,
+   "createdAt": "2026-06-14T06:01:39+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "pastel-yellow",
+    "white"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46578889883702",
+     "color": "black",
+     "size": "S",
+     "price": 380.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0057-WOM-S",
+     "shopifyId": "46578889883702",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578889916470",
+     "color": "pastel-yellow",
+     "size": "S",
+     "price": 380.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0058-WOM-S",
+     "shopifyId": "46578889916470",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578889949238",
+     "color": "white",
+     "size": "S",
+     "price": 380.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0059-WOM-S",
+     "shopifyId": "46578889949238",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578889982006",
+     "color": "black",
+     "size": "M",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0060-WOM-M",
+     "shopifyId": "46578889982006",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578890014774",
+     "color": "pastel-yellow",
+     "size": "M",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0061-WOM-M",
+     "shopifyId": "46578890014774",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578890047542",
+     "color": "white",
+     "size": "M",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0062-WOM-M",
+     "shopifyId": "46578890047542",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578890080310",
+     "color": "black",
+     "size": "L",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0063-WOM-L",
+     "shopifyId": "46578890080310",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578890113078",
+     "color": "pastel-yellow",
+     "size": "L",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0064-WOM-L",
+     "shopifyId": "46578890113078",
+     "compareAtPrice": "500.00"
+    },
+    {
+     "sku": "shopify-46578890145846",
+     "color": "white",
+     "size": "L",
+     "price": 380.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0065-WOM-L",
+     "shopifyId": "46578890145846",
+     "compareAtPrice": "500.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/93724f2dd2788c1a2d6743e60b0021e3c01ece5bb391332506aef2bc47dc9bc6.jpg",
+     "/media/37fcf0ed1b59647dbd94e6e3c262bb78d6cdd6ad5f21e81a72dfdb9f44aea7a2.jpg",
+     "/media/6ad3bb53114004c04e34ab9d93af4df0817a9b94ed0bfd74f314301e8b610ebe.jpg",
+     "/media/7b5584bc1fd3759fd12db6d2b059e11a7a2b1f135a02ca19445958ad76fe8ae3.jpg",
+     "/media/af40ce1f1ad146e5e3005fafa2c39b24c31e1e775762855deb209a9046291049.jpg"
+    ],
+    "pastel-yellow": [
+     "/media/234fb24f724317f5692f693bbb0cf4e2a5e66883cba3fffa6c232663d9ce84b0.jpg",
+     "/media/d2dbea9f5fddaa271c9077610a2358d9486d405af6485ab1b030140e334a5860.jpg",
+     "/media/d5663085cdbcacac8d3521f7dece66b693e6aa916691ca278172581f1171c43f.jpg",
+     "/media/c112dd69406428e09b7475ad747a1d948a8e411a4fec32de297d6502bdc8c9d7.jpg"
+    ],
+    "white": [
+     "/media/89a1ca9d471abc493eb5a501fd2c29ba51dca935a85996e1384042a14b9d2b59.jpg",
+     "/media/7ff38147dd2663a739af4f7760817f32edd21e161e7fe191b2b57ea9525b23c7.jpg",
+     "/media/6d76146732ee715730cfd2113a3821ae63ac31d7370780f9c126ae20a3e514ea.jpg",
+     "/media/9c09bff5e5a72c78587e431422ea6f202568265a96982b3028ccfe042a5c8189.jpg",
+     "/media/dad46a86875690ab445c7b1229baa991c67bf7994d20d44810b6e0e74dba5eb5.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-square-neck-long",
+   "preview": true
+  },
+  {
+   "slug": "woman-wide-leg-sweat-pants",
+   "name": {
+    "en": "Women wide leg sweatpants",
+    "ar": "Women wide leg sweatpants"
+   },
+   "description": {
+    "en": "Light Melton Pants – Heavy Feel, Clean Look Built from thick Melton fabric for maximum warmth and structure. These pants bring a bold, premium feel with a relaxed yet sharp fit. Designed for cold days, late nights, and effortless street style. Why you’ll love it: Light Melton fabric for Winter comfort Form olibitix Premium texture & long-lasting quality Relaxed fit with a clean silhouette",
+    "ar": "Light Melton Pants – Heavy Feel, Clean Look Built from thick Melton fabric for maximum warmth and structure. These pants bring a bold, premium feel with a relaxed yet sharp fit. Designed for cold days, late nights, and effortless street style. Why you’ll love it: Light Melton fabric for Winter comfort Form olibitix Premium texture & long-lasting quality Relaxed fit with a clean silhouette"
+   },
+   "collection": "winter-26",
+   "collections": [
+    "winter-26",
+    "most-wanted",
+    "woman",
+    "sweatpants",
+    "winter"
+   ],
+   "price": 702.0,
+   "compareAtPrice": 780.0,
+   "createdAt": "2026-06-14T05:02:41+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "gray",
+    "beige"
+   ],
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-47264949862454",
+     "color": "black",
+     "size": "XS",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0055-WOM-XS",
+     "shopifyId": "47264949862454",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-48151965302838",
+     "color": "gray",
+     "size": "XS",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48151965302838",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-46578688753718",
+     "color": "black",
+     "size": "S",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0049-WOM-S",
+     "shopifyId": "46578688753718",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-48151965335606",
+     "color": "gray",
+     "size": "S",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48151965335606",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-46578688819254",
+     "color": "black",
+     "size": "M",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0051-WOM-M",
+     "shopifyId": "46578688819254",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-48151965368374",
+     "color": "gray",
+     "size": "M",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48151965368374",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-46578688884790",
+     "color": "black",
+     "size": "L",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0053-WOM-L",
+     "shopifyId": "46578688884790",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-48151965401142",
+     "color": "gray",
+     "size": "L",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": null,
+     "shopifyId": "48151965401142",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-49347206152246",
+     "color": "beige",
+     "size": "XS",
+     "price": 702.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0055-WOM-XS-1",
+     "shopifyId": "49347206152246",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-49347206185014",
+     "color": "beige",
+     "size": "S",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0055-WOM-XS-2",
+     "shopifyId": "49347206185014",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-49347206217782",
+     "color": "beige",
+     "size": "M",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0055-WOM-XS-3",
+     "shopifyId": "49347206217782",
+     "compareAtPrice": "780.00"
+    },
+    {
+     "sku": "shopify-49347206250550",
+     "color": "beige",
+     "size": "L",
+     "price": 702.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0055-WOM-XS-4",
+     "shopifyId": "49347206250550",
+     "compareAtPrice": "780.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/65ccb1bb628a341cc5e3579620b1e6ace0d21a5b65014cd3d1a94c4930fca3f2.jpg",
+     "/media/6a4b71403c48cdae3bebca1266fedc0a03b45b43ec65094a8150690a038aa909.jpg",
+     "/media/7aa7657507156a79bcad167a458aa0414c530ab5c892c14613d6a0f95c6ca968.jpg",
+     "/media/ea93ddb451637c3788b942b7c88a7b9d0b7dc9ebef9cd8b2c29e541f55ba34d4.jpg"
+    ],
+    "gray": [
+     "/media/bfd41252eb70d08a998b1eefaec36eda9f7532c58923e5285ef221b2b7c79b87.jpg",
+     "/media/65ccb1bb628a341cc5e3579620b1e6ace0d21a5b65014cd3d1a94c4930fca3f2.jpg",
+     "/media/8e015f92e8f57ea2b85e65be236af6503a8728a508b8e90bd1f6a1f1c4c149d2.jpg",
+     "/media/01a79c535f09773d311325c5c0b36c1dc055b1e2ffa7f8cb3eff93969e404103.jpg",
+     "/media/ca57a059a63d3bbea126f1c95e67f53330a585a8e0e285274805f1ac633d39ca.jpg",
+     "/media/fc61c4a33f5cddb3e9cb73614fc5f70539fc4a4bc1c950154be776ad5bed12f5.jpg"
+    ],
+    "beige": [
+     "/media/65ccb1bb628a341cc5e3579620b1e6ace0d21a5b65014cd3d1a94c4930fca3f2.jpg",
+     "/media/bfd41252eb70d08a998b1eefaec36eda9f7532c58923e5285ef221b2b7c79b87.jpg",
+     "/media/8e015f92e8f57ea2b85e65be236af6503a8728a508b8e90bd1f6a1f1c4c149d2.jpg",
+     "/media/01a79c535f09773d311325c5c0b36c1dc055b1e2ffa7f8cb3eff93969e404103.jpg",
+     "/media/ca57a059a63d3bbea126f1c95e67f53330a585a8e0e285274805f1ac633d39ca.jpg",
+     "/media/fc61c4a33f5cddb3e9cb73614fc5f70539fc4a4bc1c950154be776ad5bed12f5.jpg",
+     "/media/6a4b71403c48cdae3bebca1266fedc0a03b45b43ec65094a8150690a038aa909.jpg",
+     "/media/7aa7657507156a79bcad167a458aa0414c530ab5c892c14613d6a0f95c6ca968.jpg",
+     "/media/ea93ddb451637c3788b942b7c88a7b9d0b7dc9ebef9cd8b2c29e541f55ba34d4.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-sweat-pants-woman",
+   "preview": true
+  },
+  {
+   "slug": "outfit",
+   "name": {
+    "en": "Arena Bundle (oversized interlock + wide leg pants )",
+    "ar": "Arena Bundle (oversized interlock + wide leg pants )"
+   },
+   "description": {
+    "en": "",
+    "ar": ""
+   },
+   "collection": null,
+   "collections": [],
+   "price": 1050.0,
+   "compareAtPrice": 1100.0,
+   "createdAt": "2026-06-02T02:24:16+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black-black",
+    "black-gray",
+    "white-black",
+    "white-gray"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46477126697014",
+     "color": "black-black",
+     "size": "M",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0037-ARE-BLA",
+     "shopifyId": "46477126697014",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126729782",
+     "color": "black-black",
+     "size": "L",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0038-ARE-BLA",
+     "shopifyId": "46477126729782",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126762550",
+     "color": "black-black",
+     "size": "XL",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0039-ARE-BLA",
+     "shopifyId": "46477126762550",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126795318",
+     "color": "black-gray",
+     "size": "M",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0040-ARE-BLA",
+     "shopifyId": "46477126795318",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126828086",
+     "color": "black-gray",
+     "size": "L",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0041-ARE-BLA",
+     "shopifyId": "46477126828086",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126860854",
+     "color": "black-gray",
+     "size": "XL",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0042-ARE-BLA",
+     "shopifyId": "46477126860854",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126893622",
+     "color": "white-black",
+     "size": "M",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0043-ARE-WHI",
+     "shopifyId": "46477126893622",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126926390",
+     "color": "white-black",
+     "size": "L",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0044-ARE-WHI",
+     "shopifyId": "46477126926390",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126959158",
+     "color": "white-black",
+     "size": "XL",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0045-ARE-WHI",
+     "shopifyId": "46477126959158",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477126991926",
+     "color": "white-gray",
+     "size": "M",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0046-ARE-WHI",
+     "shopifyId": "46477126991926",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477127024694",
+     "color": "white-gray",
+     "size": "L",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0047-ARE-WHI",
+     "shopifyId": "46477127024694",
+     "compareAtPrice": "1100.00"
+    },
+    {
+     "sku": "shopify-46477127057462",
+     "color": "white-gray",
+     "size": "XL",
+     "price": 1050.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0048-ARE-WHI",
+     "shopifyId": "46477127057462",
+     "compareAtPrice": "1100.00"
+    }
+   ],
+   "photos": {
+    "black-black": [
+     "/media/f9af91a7fe6751dfc7ba4a972c6163230483a2327e0737a20baad2e6634d43eb.jpg",
+     "/media/a46a818decef1bbe7e6e0e3dc176d0166a308c9efd69046b5a473746dde1592f.jpg",
+     "/media/86b9170eea23af9f7d5292a7d212cbbd16022a0017536178f5ec3192cf979e5e.jpg",
+     "/media/f1593c3449fe7c609d435520f9d24173cd854de3df6dc476354d624493c5b9db.jpg",
+     "/media/2062c255e5e2af68d52adf2a029bee58796039878e1f019ca89bf7167056ee19.jpg",
+     "/media/f9e6b6b1f14352760d0845c47b74a696a063cacb5cf1e6d697fd12b096f0e343.jpg",
+     "/media/67de07d7d9194ebbc5368184cb94136c499c7fc89ec5029a4c2b5afe24960e21.jpg",
+     "/media/4c703399092f301a5bd20ad651898e2a7931eebb3c1ea12e3337bb8d7c65b5ce.jpg"
+    ],
+    "black-gray": [
+     "/media/2062c255e5e2af68d52adf2a029bee58796039878e1f019ca89bf7167056ee19.jpg",
+     "/media/a46a818decef1bbe7e6e0e3dc176d0166a308c9efd69046b5a473746dde1592f.jpg",
+     "/media/f9af91a7fe6751dfc7ba4a972c6163230483a2327e0737a20baad2e6634d43eb.jpg",
+     "/media/86b9170eea23af9f7d5292a7d212cbbd16022a0017536178f5ec3192cf979e5e.jpg",
+     "/media/f1593c3449fe7c609d435520f9d24173cd854de3df6dc476354d624493c5b9db.jpg",
+     "/media/f9e6b6b1f14352760d0845c47b74a696a063cacb5cf1e6d697fd12b096f0e343.jpg",
+     "/media/67de07d7d9194ebbc5368184cb94136c499c7fc89ec5029a4c2b5afe24960e21.jpg",
+     "/media/4c703399092f301a5bd20ad651898e2a7931eebb3c1ea12e3337bb8d7c65b5ce.jpg"
+    ],
+    "white-black": [
+     "/media/a46a818decef1bbe7e6e0e3dc176d0166a308c9efd69046b5a473746dde1592f.jpg",
+     "/media/f9af91a7fe6751dfc7ba4a972c6163230483a2327e0737a20baad2e6634d43eb.jpg",
+     "/media/86b9170eea23af9f7d5292a7d212cbbd16022a0017536178f5ec3192cf979e5e.jpg",
+     "/media/f1593c3449fe7c609d435520f9d24173cd854de3df6dc476354d624493c5b9db.jpg",
+     "/media/2062c255e5e2af68d52adf2a029bee58796039878e1f019ca89bf7167056ee19.jpg",
+     "/media/f9e6b6b1f14352760d0845c47b74a696a063cacb5cf1e6d697fd12b096f0e343.jpg",
+     "/media/67de07d7d9194ebbc5368184cb94136c499c7fc89ec5029a4c2b5afe24960e21.jpg",
+     "/media/4c703399092f301a5bd20ad651898e2a7931eebb3c1ea12e3337bb8d7c65b5ce.jpg"
+    ],
+    "white-gray": [
+     "/media/67de07d7d9194ebbc5368184cb94136c499c7fc89ec5029a4c2b5afe24960e21.jpg",
+     "/media/a46a818decef1bbe7e6e0e3dc176d0166a308c9efd69046b5a473746dde1592f.jpg",
+     "/media/f9af91a7fe6751dfc7ba4a972c6163230483a2327e0737a20baad2e6634d43eb.jpg",
+     "/media/86b9170eea23af9f7d5292a7d212cbbd16022a0017536178f5ec3192cf979e5e.jpg",
+     "/media/f1593c3449fe7c609d435520f9d24173cd854de3df6dc476354d624493c5b9db.jpg",
+     "/media/2062c255e5e2af68d52adf2a029bee58796039878e1f019ca89bf7167056ee19.jpg",
+     "/media/f9e6b6b1f14352760d0845c47b74a696a063cacb5cf1e6d697fd12b096f0e343.jpg",
+     "/media/4c703399092f301a5bd20ad651898e2a7931eebb3c1ea12e3337bb8d7c65b5ce.jpg"
+    ]
+   },
+   "sizeChart": "-",
+   "preview": true
+  },
+  {
+   "slug": "zipper-hoodie",
+   "name": {
+    "en": "Boxy Zipper Hoodie",
+    "ar": "Boxy Zipper Hoodie"
+   },
+   "description": {
+    "en": "Premium Zipped Hoodie Elevate your look with this premium hoodie featuring a smooth zipper fastening and refined embroidery on both the front and back. Designed to combine comfort and modern style, it includes a spacious pouch pocket and long sleeves for a relaxed yet confident fit. Perfect for layering or making a statement on its own.",
+    "ar": "Premium Zipped Hoodie Elevate your look with this premium hoodie featuring a smooth zipper fastening and refined embroidery on both the front and back. Designed to combine comfort and modern style, it includes a spacious pouch pocket and long sleeves for a relaxed yet confident fit. Perfect for layering or making a statement on its own."
+   },
+   "collection": "hoodies-zip-ups",
+   "collections": [
+    "hoodies-zip-ups",
+    "zipper"
+   ],
+   "price": 850.0,
+   "compareAtPrice": 1200.0,
+   "createdAt": "2025-09-12T06:48:32+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "beige",
+    "burgundy"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-44105833775158",
+     "color": "black",
+     "size": "M",
+     "price": 850.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0001-BOX-M",
+     "shopifyId": "44105833775158",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44611129475126",
+     "color": "beige",
+     "size": "M",
+     "price": 850.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0004-BOX-M",
+     "shopifyId": "44611129475126",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44764774793270",
+     "color": "burgundy",
+     "size": "M",
+     "price": 850.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0007-BOX-M",
+     "shopifyId": "44764774793270",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44105833807926",
+     "color": "black",
+     "size": "L",
+     "price": 850.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0002-BOX-L",
+     "shopifyId": "44105833807926",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44611129507894",
+     "color": "beige",
+     "size": "L",
+     "price": 850.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0005-BOX-L",
+     "shopifyId": "44611129507894",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44764774826038",
+     "color": "burgundy",
+     "size": "L",
+     "price": 850.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0008-BOX-L",
+     "shopifyId": "44764774826038",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44105833840694",
+     "color": "black",
+     "size": "XL",
+     "price": 850.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0003-BOX-XL",
+     "shopifyId": "44105833840694",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44611129540662",
+     "color": "beige",
+     "size": "XL",
+     "price": 850.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0006-BOX-XL",
+     "shopifyId": "44611129540662",
+     "compareAtPrice": "1200.00"
+    },
+    {
+     "sku": "shopify-44764774858806",
+     "color": "burgundy",
+     "size": "XL",
+     "price": 850.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0009-BOX-XL",
+     "shopifyId": "44764774858806",
+     "compareAtPrice": "1200.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/5f7dcd39b1452fee8586e4912cbc7b2d20dd3a5dd5148d55a8b232609143c83f.jpg",
+     "/media/5f268b03b2fae8256e50f5fb7e39d9b055cd734c0680afc4ff65dbedd738004d.jpg",
+     "/media/d1a32b9da18c44ab259617bed6e5e182eeb58b18708022bb11c6d4416759671d.jpg",
+     "/media/c02c9dd882b34cad17d52152a1004cfbfee00b8b30fbb6e689a5a798ad059b7d.jpg"
+    ],
+    "beige": [
+     "/media/da2558396d53d2505b6532a317dc7b4d0454ce5ed8a29e253534553362798cd7.jpg",
+     "/media/6d410a4996e9a4dfd6e56acbc925f983745f560a0addc0580169a1675ed4a777.jpg",
+     "/media/2df83d25edcfc245cf6dbf7834b468e4612040c17af07eaf702cd284e234e7c6.jpg",
+     "/media/cdacef0357d5afdd07dc1ad51a1a2dae99d947c951e3727998d904edd4d1116d.jpg"
+    ],
+    "burgundy": [
+     "/media/559d4a4c2e3d4b6fc0ef78d088447cdfb1b1f92314788454898c2dc0672f413e.jpg",
+     "/media/5efc6cbe5023006b1cd598d1a8acd6d9f4a1427fce12aac73c51ea60e4c16724.jpg",
+     "/media/2cd2343264e9926ae9f599f74ab9e36fecac07937956a2ffde29df30b79a75d6.jpg",
+     "/media/41d87ad53ef136db3f99580585a5c97f55604a668225f50c34e32b0813b9b699.jpg"
+    ]
+   },
+   "sizeChart": "-",
+   "preview": true
+  },
+  {
+   "slug": "oversize-t-shirt",
+   "name": {
+    "en": "Oversized Interlock T-shirt",
+    "ar": "Oversized Interlock T-shirt"
+   },
+   "description": {
+    "en": "Oversized Interlock T-Shirt Elevate your everyday style with our premium Oversized Interlock T-Shirt. Made from high-quality interlock cotton fabric, this tee delivers a soft touch, breathable comfort, and a clean structured fit. Designed with a modern oversized silhouette, it offers the perfect balance between comfort and streetwear fashion. Ideal for daily wear, casual outings, and effortless styling. Features: * Premium interlock cotton fabric * Soft, breathable & durable material * Trendy oversized fit * Comfortable for all-day wear * Minimal & versatile design * Perfect for casual and streetwear outfits",
+    "ar": "Oversized Interlock T-Shirt Elevate your everyday style with our premium Oversized Interlock T-Shirt. Made from high-quality interlock cotton fabric, this tee delivers a soft touch, breathable comfort, and a clean structured fit. Designed with a modern oversized silhouette, it offers the perfect balance between comfort and streetwear fashion. Ideal for daily wear, casual outings, and effortless styling. Features: * Premium interlock cotton fabric * Soft, breathable & durable material * Trendy oversized fit * Comfortable for all-day wear * Minimal & versatile design * Perfect for casual and streetwear outfits"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "men",
+    "t-shirts-polos"
+   ],
+   "price": 500.0,
+   "compareAtPrice": 700.0,
+   "createdAt": "2026-05-21T18:45:11+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "white"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-46389766750262",
+     "color": "black",
+     "size": "M",
+     "price": 500.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0031-OVE-M",
+     "shopifyId": "46389766750262",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46389766783030",
+     "color": "white",
+     "size": "M",
+     "price": 500.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0032-OVE-M",
+     "shopifyId": "46389766783030",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46389766815798",
+     "color": "black",
+     "size": "L",
+     "price": 500.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0033-OVE-L",
+     "shopifyId": "46389766815798",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46389766848566",
+     "color": "white",
+     "size": "L",
+     "price": 500.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0034-OVE-L",
+     "shopifyId": "46389766848566",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46389766881334",
+     "color": "black",
+     "size": "XL",
+     "price": 500.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0035-OVE-XL",
+     "shopifyId": "46389766881334",
+     "compareAtPrice": "700.00"
+    },
+    {
+     "sku": "shopify-46389766914102",
+     "color": "white",
+     "size": "XL",
+     "price": 500.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0036-OVE-XL",
+     "shopifyId": "46389766914102",
+     "compareAtPrice": "700.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/f9e6b6b1f14352760d0845c47b74a696a063cacb5cf1e6d697fd12b096f0e343.jpg",
+     "/media/2062c255e5e2af68d52adf2a029bee58796039878e1f019ca89bf7167056ee19.jpg",
+     "/media/76fa77122663fd9c3201f0b0ec1bd43ff01499f2f38def2fde8f76ba0d6ea243.jpg"
+    ],
+    "white": [
+     "/media/04ee017b02d5b994bf13d10fce5532ffb0bdf819512f072235616bd99ac921e3.jpg",
+     "/media/67de07d7d9194ebbc5368184cb94136c499c7fc89ec5029a4c2b5afe24960e21.jpg",
+     "/media/4c703399092f301a5bd20ad651898e2a7931eebb3c1ea12e3337bb8d7c65b5ce.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-oversize-t-shirt",
+   "preview": true
+  },
+  {
+   "slug": "retro-football-print-polo-shirt",
+   "name": {
+    "en": "Mint Green Round Hoodie",
+    "ar": "Mint Green Round Hoodie"
+   },
+   "description": {
+    "en": "Round Oversized Hoodie Stay comfortable and stylish with our Round Oversized Hoodie, designed for a relaxed fit and everyday wear. Made from soft, high-quality fabric, it offers warmth without feeling heavy. The round neckline and oversized cut give it a modern, effortless look, perfect for layering or wearing on its own. Ideal for casual outings, lounging, or streetwear styling.",
+    "ar": "Round Oversized Hoodie Stay comfortable and stylish with our Round Oversized Hoodie, designed for a relaxed fit and everyday wear. Made from soft, high-quality fabric, it offers warmth without feeling heavy. The round neckline and oversized cut give it a modern, effortless look, perfect for layering or wearing on its own. Ideal for casual outings, lounging, or streetwear styling."
+   },
+   "collection": "hoodies-zip-ups",
+   "collections": [
+    "hoodies-zip-ups",
+    "hoodies"
+   ],
+   "price": 650.0,
+   "compareAtPrice": 0.0,
+   "createdAt": "2025-09-06T04:18:18+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "mint-green"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-44213545074742",
+     "color": "mint-green",
+     "size": "M",
+     "price": 650.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0010-MIN-MIN",
+     "shopifyId": "44213545074742",
+     "compareAtPrice": null
+    },
+    {
+     "sku": "shopify-44213545107510",
+     "color": "mint-green",
+     "size": "L",
+     "price": 650.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0011-MIN-MIN",
+     "shopifyId": "44213545107510",
+     "compareAtPrice": null
+    },
+    {
+     "sku": "shopify-44213545173046",
+     "color": "mint-green",
+     "size": "XL",
+     "price": 650.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0012-MIN-MIN",
+     "shopifyId": "44213545173046",
+     "compareAtPrice": null
+    }
+   ],
+   "photos": {
+    "mint-green": [
+     "/media/ff7ff56562e380741d061d01bbf45d7be0e64e1a0383c8e1368c7d9de443cc74.jpg",
+     "/media/9ca8dc2891037aa8d67978b95fbbd6c9e88d11144cb190b39c4770325e2ddddf.jpg",
+     "/media/76e91fdf68378ba9c97804ef8d6e66f3891184a01024c59b0a5d28c015d33a0f.jpg",
+     "/media/38047bf2d5e56445e4ccf0443bc4073f0f443f20e63f73e9611b29d6cf12d37e.jpg",
+     "/media/2d3820891431ef032329db407cd72cb409ff2a7fdaa37cff2bb40b39a8d06728.jpg",
+     "/media/511f1f52f3715c13194fb61f75c48e5c825926d17f9f97643522d493db466ec3.jpg",
+     "/media/bb1e1da0d2ee4357dd87b9e5b07c8e1deec446fe5b1554f608ff0668f2aebc50.jpg",
+     "/media/ccabc2817c20cf405206142f537ede02c8df39804a700244a0b90b94fbe050eb.jpg"
+    ]
+   },
+   "sizeChart": "-",
+   "preview": true
+  },
+  {
+   "slug": "wide-leg-sweat-pants",
+   "name": {
+    "en": "Wide Leg Sweatpants",
+    "ar": "Wide Leg Sweatpants"
+   },
+   "description": {
+    "en": "Light Melton Pants – Heavy Feel, Clean Look Built from thick Melton fabric for maximum warmth and structure. These pants bring a bold, premium feel with a relaxed yet sharp fit. Designed for cold days, late nights, and effortless street style. Why you’ll love it: Light Melton fabric for Summer comfort Form olibitix Premium texture & long-lasting quality Relaxed fit with a clean silhouette",
+    "ar": "Light Melton Pants – Heavy Feel, Clean Look Built from thick Melton fabric for maximum warmth and structure. These pants bring a bold, premium feel with a relaxed yet sharp fit. Designed for cold days, late nights, and effortless street style. Why you’ll love it: Light Melton fabric for Summer comfort Form olibitix Premium texture & long-lasting quality Relaxed fit with a clean silhouette"
+   },
+   "collection": "summer-26",
+   "collections": [
+    "summer-26",
+    "men",
+    "sweatpants"
+   ],
+   "price": 600.0,
+   "compareAtPrice": 800.0,
+   "createdAt": "2026-01-25T19:56:42+02:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black",
+    "gray"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-44750501609526",
+     "color": "black",
+     "size": "M",
+     "price": 600.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0019-WID-M",
+     "shopifyId": "44750501609526",
+     "compareAtPrice": "800.00"
+    },
+    {
+     "sku": "shopify-46440347107382",
+     "color": "gray",
+     "size": "M",
+     "price": 620.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0022-WID-M",
+     "shopifyId": "46440347107382",
+     "compareAtPrice": "800.00"
+    },
+    {
+     "sku": "shopify-44750501642294",
+     "color": "black",
+     "size": "L",
+     "price": 600.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0020-WID-L",
+     "shopifyId": "44750501642294",
+     "compareAtPrice": "800.00"
+    },
+    {
+     "sku": "shopify-46440347140150",
+     "color": "gray",
+     "size": "L",
+     "price": 620.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0023-WID-L",
+     "shopifyId": "46440347140150",
+     "compareAtPrice": "800.00"
+    },
+    {
+     "sku": "shopify-44750501675062",
+     "color": "black",
+     "size": "XL",
+     "price": 600.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0021-WID-XL",
+     "shopifyId": "44750501675062",
+     "compareAtPrice": "800.00"
+    },
+    {
+     "sku": "shopify-46440347172918",
+     "color": "gray",
+     "size": "XL",
+     "price": 620.0,
+     "stock": 1,
+     "sourceSku": "ARENA-0024-WID-XL",
+     "shopifyId": "46440347172918",
+     "compareAtPrice": "800.00"
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/f9af91a7fe6751dfc7ba4a972c6163230483a2327e0737a20baad2e6634d43eb.jpg",
+     "/media/a46a818decef1bbe7e6e0e3dc176d0166a308c9efd69046b5a473746dde1592f.jpg"
+    ],
+    "gray": [
+     "/media/f1593c3449fe7c609d435520f9d24173cd854de3df6dc476354d624493c5b9db.jpg",
+     "/media/b1ddacffeef2415f695dec9226c2c55a297b57debb44eee855d6f6b7ad3dfee6.jpg"
+    ]
+   },
+   "sizeChart": "size-chart-pants",
+   "preview": true
+  },
+  {
+   "slug": "b-green-round-oversized-hoodie-copy",
+   "name": {
+    "en": "Black Round Hoodie",
+    "ar": "Black Round Hoodie"
+   },
+   "description": {
+    "en": "Round Oversized Hoodie Stay comfortable and stylish with our Round Oversized Hoodie, designed for a relaxed fit and everyday wear. Made from soft, high-quality fabric, it offers warmth without feeling heavy. The round neckline and oversized cut give it a modern, effortless look, perfect for layering or wearing on its own. Ideal for casual outings, lounging, or streetwear styling.",
+    "ar": "Round Oversized Hoodie Stay comfortable and stylish with our Round Oversized Hoodie, designed for a relaxed fit and everyday wear. Made from soft, high-quality fabric, it offers warmth without feeling heavy. The round neckline and oversized cut give it a modern, effortless look, perfect for layering or wearing on its own. Ideal for casual outings, lounging, or streetwear styling."
+   },
+   "collection": "hoodies-zip-ups",
+   "collections": [
+    "hoodies-zip-ups",
+    "hoodies"
+   ],
+   "price": 650.0,
+   "compareAtPrice": 0.0,
+   "createdAt": "2025-10-18T23:10:27+03:00",
+   "isNew": false,
+   "kind": "tee",
+   "colors": [
+    "black"
+   ],
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "variants": [
+    {
+     "sku": "shopify-44233852583990",
+     "color": "black",
+     "size": "M",
+     "price": 650.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0016-BLA-BLA",
+     "shopifyId": "44233852583990",
+     "compareAtPrice": null
+    },
+    {
+     "sku": "shopify-44233877487670",
+     "color": "black",
+     "size": "L",
+     "price": 650.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0017-BLA-BLA",
+     "shopifyId": "44233877487670",
+     "compareAtPrice": null
+    },
+    {
+     "sku": "shopify-44233877520438",
+     "color": "black",
+     "size": "XL",
+     "price": 650.0,
+     "stock": 0,
+     "sourceSku": "ARENA-0018-BLA-BLA",
+     "shopifyId": "44233877520438",
+     "compareAtPrice": null
+    }
+   ],
+   "photos": {
+    "black": [
+     "/media/03f210565a7e40b922e0d1e9104529f2622a07329af6ecd86ca46744d451f92c.jpg",
+     "/media/2248c8d47dd02351e6ff2e1030b32bfffc91687cf595bd4d3b7ee2ecbda2af56.jpg",
+     "/media/0547a5e01969f410290e6a1dda50e93ee53b44b77574162ea8909eae213c154c.jpg",
+     "/media/c19d5520bf8e605ff6624f1cd820b26eafb881fbeb74da3ea260bf1f67940c65.jpg"
+    ]
+   },
+   "sizeChart": "-",
+   "preview": true
+  }
+ ],
+ "sizeCharts": {
+  "zipper": {
+   "image": "/media/7423a4706af49af19b425197d05e89b58f6ae836443f3dc15d81a7900f6b1fc8.jpg"
+  },
+  "round": {
+   "image": "/media/49b2f412095c8585e792266aee7c033c439fd3e54f862a23b9bf9fc0ffc846b7.jpg"
+  },
+  "blazer": {
+   "image": "/media/ca21acf9e843f990d480a791fe81acb336aa01fedb8ef3a8f4cc388f7955504f.jpg"
+  },
+  "polo-and-blazer": {
+   "image": "/media/ec9dba11dbaa6c22712842bd4d3549746a48de406a85e8e3bdd48633da5f75a2.jpg"
+  },
+  "balloon-fit": {
+   "image": "/media/68fd459c621317bba854b1a6c3cd0407bda0b0b864bba895e59bcaaddc8d1671.jpg"
+  },
+  "size-chart-v-neck-cut": {
+   "image": "/media/65abdb3b23ddba1fd71a4a60413d8f94c62f76ebe7fb34a4c2615579ae047a3e.jpg"
+  },
+  "size-chart-v-neck-long": {
+   "image": "/media/50ef70cb55129ecf1b126bcbc297bd3df9916b3fea8fffd993af6b3d1d486c07.jpg"
+  },
+  "size-chart-pique-polo": {
+   "image": "/media/c7481e9d603ed364b9e219ecddd9240e81edfb076b548f1f4dc5efbbf6e5be62.jpg"
+  },
+  "size-chart-polo-relexed": {
+   "image": "/media/bb7107b17cafadfbc59b208d7d259c67d19339c6313d3e42c4f7f50b7999a67a.jpg"
+  },
+  "size-chart-square-neck-short": {
+   "image": "/media/7831b6b93836208d2fd3fd1c3be9fb2d0e4fd64cdacc95e4ca47d2c2bc47dcc2.jpg"
+  },
+  "size-chart-square-neck-long": {
+   "image": "/media/80cf2c90bf8d81c7e199b5d31621c370ac230ccc27ae2039ef0c7c720785a08f.jpg"
+  },
+  "size-chart-sweat-pants-woman": {
+   "image": "/media/33df9fcff63b82c5d1c55ef0caf8948ac5eb137e9cdf4ad6658710a57248df8e.jpg"
+  },
+  "size-chart-oversize-t-shirt": {
+   "image": "/media/876beb139119d7f398ae477d51e44137e0378e29595f4bf261f7103112c08993.jpg"
+  },
+  "size-chart-pants": {
+   "image": "/media/4a4d173cf2d45d172324a872651e7a24f9ddc333d5f36eaebfc14a256b976fcb.jpg"
+  }
+ }
+}

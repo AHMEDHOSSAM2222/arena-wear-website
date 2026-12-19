@@ -1,12 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { getCatalog } from '../lib/source.js'
+import catalog from '../data/sample-catalog.js'
 import {
   parseFilters, filtersToQuery, filterProducts, sortProducts, facetsOf, sortSizes,
   productBySlug, stockOf, isInStock, defaultColor, discountPercent, relatedProducts, cartDetails, newArrivals,
 } from '../lib/catalog.js'
 
-const catalog = getCatalog()
 const slugs = (list) => list.map((p) => p.slug)
 
 test('the sample catalog is well formed: unique slugs and SKUs, every variant a listed colour and size', () => {

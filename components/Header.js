@@ -37,7 +37,7 @@ export default function Header({ lang, site, catalog }) {
           </nav>
         </div>
         <Link href={`/${lang}`} className="header-logo" aria-label={`${site.name} — ${dict.nav.home}`}>
-          <Wordmark />
+          {site.logo ? <img src={site.logo} alt={site.name} width="54" height="54" style={{ transform: "scale(1.65)" }} /> : <Wordmark />}
         </Link>
         <div className="header-end">
           <nav className="main-nav end" aria-label={dict.nav.about}>

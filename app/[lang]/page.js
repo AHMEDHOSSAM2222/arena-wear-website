@@ -75,7 +75,7 @@ export default async function Home({ params }) {
       </section>
       )}
 
-      <section className="perks">
+      {!site.preview && <section className="perks">
         <div className="container perks-grid">
           {perks.map(({ icon: Icon, title, text }) => (
             <div className="perk" key={title}>
@@ -87,7 +87,7 @@ export default async function Home({ params }) {
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
       <section className="section container">
         <SectionHead title={dict.home.newTitle} href={`/${lang}/shop?sort=new`} more={dict.home.viewAll} />
@@ -113,7 +113,7 @@ export default async function Home({ params }) {
         </section>
       )}
 
-      <section className="store-band">
+      {!site.preview && <section className="store-band">
         <div className="container store-inner">
           <div>
             <p className="eyebrow on-dark">{pick(site.store.name, lang)}</p>
@@ -122,7 +122,7 @@ export default async function Home({ params }) {
           </div>
           <Link href={`/${lang}/contact`} className="btn btn-gold">{dict.home.storeCta}</Link>
         </div>
-      </section>
+      </section>}
     </>
   )
 }
