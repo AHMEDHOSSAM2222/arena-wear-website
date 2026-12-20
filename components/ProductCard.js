@@ -1,3 +1,4 @@
+import QuickAdd from './QuickAdd.js'
 import Link from 'next/link'
 import Image from 'next/image'
 import GarmentArt from './GarmentArt.js'
@@ -69,6 +70,13 @@ export default function ProductCard({ product, catalog, lang }) {
           </div>
         </div>
       </Link>
+      {available && <QuickAdd lang={lang} name={name} slug={product.slug}
+        options={product.colors.map(id => ({
+          id, name: colorOf(catalog, id).name, photo: photosFor(product, id)[0],
+          sizes: product.variants.filter(v => v.color === id && v.stock > 0).map(v => ({
+            sku: v.sku, stock: v.stock, size: v.size, price: v.price ?? product.price,
+          })),
+        }))} />}
     </article>
   )
 }

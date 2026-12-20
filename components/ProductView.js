@@ -218,14 +218,14 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
             {needSize && <p className="field-error" role="alert">{dict.product.chooseSize}</p>}
           </fieldset>
         ) : (
-          <p className="option-note">{dict.product.size}: <strong>{dict.product.oneSize}</strong></p>
+          <p className="option-note">{dict.product.size}: <strong>{sizes[0] || dict.product.oneSize}</strong></p>
         )}
 
         <p className={`stock-note${stock != null && stock > 0 && stock <= LOW_STOCK ? ' low' : ''}`} aria-live="polite">
           {stock == null ? ' ' : stock < 1 ? dict.product.soldOut : !product.preview && stock <= LOW_STOCK ? fill(dict.product.onlyLeft, { n: stock }) : dict.product.inStock}
         </p>
 
-        {!product.preview && <div className="buy-row">
+        <div className="buy-row">
           <div className="stepper" role="group" aria-label={dict.product.quantity}>
             <button type="button" aria-label={dict.product.decrease} disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
             <output aria-live="polite">{quantity}</output>
@@ -234,7 +234,7 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
           <button type="button" className="btn btn-primary btn-block" onClick={add} disabled={stock != null && canAdd < 1}>
             {stock != null && stock < 1 ? dict.product.soldOut : dict.product.addToCart}
           </button>
-        </div>}
+        </div>
 
         <ul className="perk-lines">
           {perks.map((line, i) => <li key={i}>{line}</li>)}

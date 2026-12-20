@@ -1,3 +1,4 @@
+import Drop from '@/components/Drop.js'
 import MobileIntro from '@/components/MobileIntro.js'
 import Link from 'next/link'
 import GarmentArt from '@/components/GarmentArt.js'
@@ -43,7 +44,21 @@ export default async function Home({ params }) {
   const catalog = getCatalog()
   const site = getSite()
   const fresh = newArrivals(catalog, 4)
-  const sale = onSale(catalog, 4)
+  const sale = onSale(catalog, catalog.products.length).filter(p => !fresh.includes(p)).slice(0, 4)
+  const photo = (slug, n) => {
+    const p = catalog.products.find(item => item.slug === slug)
+    return p?.photos?.[p.colors[0]]?.[n]
+  }
+  const slides = [
+    ['winter-26', 'WINTER ’27', 'NEW COLLECTION', 'burgundy-quarter-zipper-sweatshirt', 1, 6],
+    ['hoodies-zip-ups', 'ZIP UPS', 'THE EDIT', 'half-zipper-hoodie', 1, 8],
+    ['most-wanted', 'MOST WANTED', 'THE EDIT', 'round-hoodie', 3, 9],
+  ].map(([slug, title, label, product, a, b]) => ({
+    slug, title, label, images: [photo(product, a), photo(product, b)],
+  })).filter(s => s.images.every(Boolean) && catalog.collections.some(c => c.slug === s.slug))
+  const featured = ['hoodies-zip-ups', 'polo-cardigan', 'sweatpants', 'tops']
+  const collections = [...catalog.collections].sort((a, b) =>
+    (featured.includes(a.slug) ? featured.indexOf(a.slug) : 99) - (featured.includes(b.slug) ? featured.indexOf(b.slug) : 99))
   const perks = [
     { icon: CashIcon, ...dict.home.perks.cod },
     { icon: TruckIcon, title: dict.home.perks.delivery.title, text: fill(dict.home.perks.delivery.text, { days: pick(site.delivery, lang) }) },
@@ -54,7 +69,7 @@ export default async function Home({ params }) {
   return (
     <>
       <MobileIntro lang={lang} />
-      {site.banners?.length ? <BannerHero banners={site.banners} lang={lang} /> : (
+      {slides.length ? <Drop slides={slides} lang={lang} /> : site.banners?.length ? <BannerHero banners={site.banners} lang={lang} /> : (
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
@@ -78,9 +93,9 @@ export default async function Home({ params }) {
       )}
 
       <section id="collections" tabIndex={-1} className="section container">
-        <SectionHead title={dict.home.collectionsTitle} />
+        <SectionHead title={lang === 'ar' ? 'تسوّق حسب الفئة' : 'Shop by category'} href={`/${lang}/shop`} more={dict.home.viewAll} />
         <div className="collection-grid">
-          {catalog.collections.map((c) => (
+          {collections.slice(0, 4).map((c) => (
             <Link key={c.slug} href={`/${lang}/collections/${c.slug}`} className="collection-tile">
               <CollectionPicture catalog={catalog} collection={c} />
               <span className="collection-name">{pick(c.name, lang)} <ArrowIcon width={18} height={18} /></span>
@@ -89,6 +104,9 @@ export default async function Home({ params }) {
         </div>
       </section>
 
+      {collections.length > 4 && <nav className="container edits" aria-label={dict.home.collectionsTitle}>
+        {collections.slice(4).map(c => <Link key={c.slug} href={`/${lang}/collections/${c.slug}`}>{pick(c.name, lang)}</Link>)}
+      </nav>}
       {!site.preview && <section className="perks">
         <div className="container perks-grid">
           {perks.map(({ icon: Icon, title, text }) => (

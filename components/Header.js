@@ -32,7 +32,7 @@ export default function Header({ lang, site, catalog }) {
           <nav className="main-nav" aria-label={dict.nav.menu}>
             <ul>
               {links.slice(0, 2).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
-              {collections.slice(0, 3).map((c) => <li key={c.href} className="wide-only"><Link href={c.href}>{c.label}</Link></li>)}
+              {collections.slice(0, 2).map((c) => <li key={c.href} className="wide-only"><Link href={c.href}>{c.label}</Link></li>)}
             </ul>
           </nav>
         </div>
@@ -42,7 +42,7 @@ export default function Header({ lang, site, catalog }) {
         <div className="header-end">
           <nav className="main-nav end" aria-label={dict.nav.about}>
             <ul>
-              {links.slice(2).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
+              {links.slice(3).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
             </ul>
           </nav>
           <Link href={`/${lang}/shop#search`} className="icon-button search-link" aria-label={dict.nav.search}><SearchIcon /></Link>
