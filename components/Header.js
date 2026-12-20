@@ -3,12 +3,10 @@ import { pick, otherLocale, getDictionary } from '../lib/i18n.js'
 import { CartButton, LangSwitch, MobileMenu } from './HeaderParts.js'
 import { SearchIcon } from './Icons.js'
 
+// The ARENA logo for the black website: the shop's own logo with its
+// yellow mark and white letters (public/arena-logo-light.png).
 export function Wordmark({ className = '' }) {
-  return (
-    <span className={`wordmark ${className}`} lang="en">
-      ARENA<span className="wordmark-gap" aria-hidden="true"> </span>WEAR
-    </span>
-  )
+  return <img src="/arena-logo-light.png" alt="Arena" width="1534" height="339" className={`logo ${className}`} />
 }
 
 export default function Header({ lang, site, catalog }) {
@@ -37,7 +35,7 @@ export default function Header({ lang, site, catalog }) {
           </nav>
         </div>
         <Link href={`/${lang}`} className="header-logo" aria-label={`${site.name} — ${dict.nav.home}`}>
-          {site.logo ? <img src={site.logo} alt={site.name} width="54" height="54" style={{ transform: "scale(1.65)" }} /> : <Wordmark />}
+          <Wordmark />
         </Link>
         <div className="header-end">
           <nav className="main-nav end" aria-label={dict.nav.about}>

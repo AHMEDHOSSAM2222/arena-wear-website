@@ -678,3 +678,180 @@ body:has(.picker[open]) { overflow:hidden; }
 .gallery-thumb { flex: none; }
 .product-info { min-width: 0; }
 @media (max-width: 899px) { .product-top { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   ARENA identity — black, the logo's yellow, tall condensed headlines.
+   The product photos are shot on light backgrounds, so each one stands on
+   a light "stage" (--tile): lit frames on a black page. Everything above
+   reads these tokens; the rules below fix what used fixed colours.
+   ========================================================================== */
+:root {
+  --pitch: #080808;      /* the page */
+  --char: #181818;       /* panels, inputs */
+  --rule: #2C2B29;       /* lines on black */
+  --bone: #F3F1EC;       /* text */
+  --smoke: #A29F98;      /* quiet text */
+  --volt: #F4EA00;       /* the logo's yellow */
+  --wine: #570F21;       /* the discount tag, nothing else */
+
+  --paper: var(--pitch);
+  --surface: var(--char);
+  --tile: #ECEBE7;
+  --tile-deep: #E2E1DC;
+  --ink: var(--bone);
+  --ink-soft: #D9D6CF;
+  --muted: var(--smoke);
+  --faint: #75726C;
+  --line: var(--rule);
+  --line-strong: #3B3A37;
+  --gold: var(--volt);
+  --gold-ink: var(--volt);
+  --gold-light: var(--volt);
+  --gold-soft: rgba(244, 234, 0, .14);
+  --foil: var(--volt);
+  --danger: #FF7A6E;
+  --warn: #F4B400;
+  --shadow: 0 18px 44px rgba(0, 0, 0, .6);
+  --font-display: var(--campaign), var(--font-plex-ar), Impact, 'Arial Narrow', sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--pitch); color: var(--bone); }
+::selection { background: var(--volt); color: var(--pitch); }
+:focus-visible { outline-color: var(--volt); }
+
+/* Headlines: Anton, upper case, tight. Arabic falls back to Plex Arabic, bold. */
+.page-title, .section-title, .product-title, .drawer-title, .modal-head h2, .policy h2,
+.co-section h2, .checkout-summary h2, .order-card-title, .store-title, .banner-title, .collection-name {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .98;
+}
+:is(.page-title, .section-title, .product-title, .drawer-title, .modal-head h2, .policy h2, .co-section h2,
+  .checkout-summary h2, .order-card-title, .store-title, .banner-title, .collection-name):lang(ar) { font-weight: 700; line-height: 1.35; font-synthesis: none; }
+.page-title { font-size: clamp(40px, 6vw, 72px); }
+.section-title { font: 400 clamp(34px, 4.6vw, 68px)/.95 var(--font-display); letter-spacing: .01em; }
+.section-title:lang(ar) { font-weight: 700; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.3; font-synthesis: none; }
+
+/* Buttons: yellow for the action, white outline for the alternative. */
+.btn-primary, .btn-gold { background: var(--volt); color: var(--pitch); border-color: var(--volt); }
+.btn-primary:hover:not(:disabled), .btn-gold:hover { background: var(--bone); border-color: var(--bone); }
+.btn-outline { border-color: var(--bone); color: var(--bone); }
+.btn-outline:hover:not(:disabled) { background: var(--bone); color: var(--pitch); }
+.link-button { color: var(--bone); }
+.link-button:hover, .text-link:hover, .more-link:hover { color: var(--volt); }
+.icon-button:hover, .lang-switch:hover { background: rgba(255, 255, 255, .08); }
+
+/* Header */
+.skip-link { background: var(--volt); color: var(--pitch); }
+.site-header { background: var(--pitch); border-bottom-color: var(--rule); }
+.announcement { background: var(--char); color: var(--bone); letter-spacing: .06em; }
+.header-logo img.logo { width: auto; height: 22px; object-fit: contain; }
+@media (min-width: 768px) { .header-logo img.logo { height: 27px; } }
+.main-nav a { color: var(--bone); }
+.main-nav a:hover { border-color: var(--volt); }
+.cart-count { background: var(--volt); color: var(--pitch); }
+.drawer-backdrop, .modal-backdrop { background: rgba(0, 0, 0, .7); }
+.drawer, .modal { background: var(--char); }
+.drawer-links a:hover { background: rgba(255, 255, 255, .05); }
+.drawer-section-title { color: var(--smoke); }
+
+/* The campaign at the top: the title on black, the photos on a lit stage. */
+.drop { background: var(--pitch); color: var(--bone); }
+.campaign { inset: 0; inset-inline-start: 46%; mix-blend-mode: normal; overflow: hidden; background: linear-gradient(105deg, #efefeb, #dedeD9); }
+.campaign img { inset-inline-end: 40%; }
+.campaign img + img { inset-inline-end: -6%; }
+.drop-copy { max-width: 42%; }
+.drop h1 { color: var(--bone); max-width: 40vw; line-height: .92; }
+.edition { color: var(--smoke); }
+.edition::before { background: var(--volt); border-radius: 0; width: 12px; height: 3px; }
+.drop-link { background: var(--volt); color: var(--pitch); }
+.drop-link:hover { background: var(--bone); color: var(--pitch); }
+.slider-tools button { border-color: rgba(255, 255, 255, .35); color: var(--bone); background: transparent; }
+.slider-tools button:hover { background: var(--bone); color: var(--pitch); }
+.slider-tools i { background: rgba(255, 255, 255, .18); }
+.slider-tools b { background: var(--volt); }
+@media (max-width: 1000px) {
+  .campaign img { width: 30vw; inset-inline-end: 44%; }
+  .campaign img + img { inset-inline-end: -2%; }
+}
+@media (max-width: 767px) {
+  .campaign { inset: 0 0 26% 0; mask-image: linear-gradient(#000 72%, transparent); }
+  .campaign img { width: 63%; inset-inline-end: 40%; mask-image: none; }
+  .campaign img + img { inset-inline-end: -8%; }
+  .drop-copy { max-width: none; }
+  .drop h1, .drop h1.long-title { max-width: 92vw; }
+}
+
+/* Older hero and banner, for a site without campaign photos. */
+.hero, .banners { background: var(--pitch); }
+.foil { font-family: var(--campaign), Impact, sans-serif; font-weight: 400; letter-spacing: .01em; background: none; color: var(--volt); -webkit-background-clip: initial; background-clip: initial; }
+.store-band { background: var(--char); color: var(--bone); }
+.perks { background: var(--char); border-bottom-color: var(--rule); }
+
+/* Categories and the edits */
+.collection-tile { background: transparent; }
+.collection-tile:hover { background: transparent; }
+.collection-art { background: var(--tile); }
+.collection-name { background: transparent; color: var(--bone); font-size: clamp(20px, 1.8vw, 28px); padding-block: 14px 0; }
+.collection-tile:hover .collection-name svg { color: var(--volt); }
+.edits a { border-color: var(--line-strong); color: var(--bone); }
+.edits a:hover, .options button[aria-pressed=true] { background: var(--volt); color: var(--pitch); border-color: var(--volt); }
+
+/* Product cards */
+.product-card-name { color: var(--bone); }
+.price-now.on-sale { color: var(--volt); }
+.price-was { color: var(--faint); }
+.badge { background: var(--volt); color: var(--pitch); border-radius: 0; }
+.badge-gold { background: var(--wine); color: var(--bone); }
+.badge-muted { background: var(--pitch); color: var(--smoke); }
+.swatch-dot { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
+.quick { background: var(--pitch); color: var(--bone); box-shadow: none; }
+.quick:hover { background: var(--volt); color: var(--pitch); }
+.picker { background: var(--char); color: var(--bone); }
+.options button { border-color: var(--line-strong); }
+.options button:hover { border-color: var(--bone); }
+
+/* Shop */
+.search-field input, .sort-field select { background-color: var(--char); color: var(--bone); }
+.search-field input:focus { border-color: var(--volt); }
+.check input, .pay-option input { accent-color: var(--volt); }
+.chip { background: var(--char); }
+.chip:hover { border-color: var(--bone); }
+.chip.selected { background: var(--volt); border-color: var(--volt); color: var(--pitch); }
+
+/* Product page */
+.product-title { font-size: clamp(40px, 4.8vw, 72px); margin-bottom: 14px; }
+.product-price { font-size: 22px; }
+.gallery-thumb.active { border-color: var(--volt); }
+.swatch { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 0 0 3px var(--pitch), 0 0 0 4px transparent; }
+.swatch:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 0 0 3px var(--pitch), 0 0 0 4px var(--line-strong); }
+.swatch.selected { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 0 0 3px var(--pitch), 0 0 0 5px var(--volt); }
+.size { background: var(--char); color: var(--bone); }
+.size:hover:not(:disabled) { border-color: var(--bone); }
+.size.selected { background: var(--volt); color: var(--pitch); border-color: var(--volt); }
+.stepper { background: var(--char); }
+
+/* Cart, checkout, order */
+.input:focus { border-color: var(--volt); box-shadow: 0 0 0 1px var(--volt); }
+.pay-option.selected { border-color: var(--volt); box-shadow: 0 0 0 1px var(--volt); }
+.co-qty { background: var(--volt); color: var(--pitch); }
+.form-message { background: rgba(255, 122, 110, .12); }
+.steps li.current .step-dot { background: var(--volt); border-color: var(--volt); box-shadow: 0 0 0 4px var(--gold-soft); }
+.toast { background: var(--char); color: var(--bone); border: 1px solid var(--line-strong); }
+
+/* Footer: the slogan in the logo's yellow, then the links on black. */
+.site-footer { background: var(--pitch); color: var(--smoke); border-top: 1px solid var(--rule); }
+.slogan-band { background: var(--volt); color: var(--pitch); overflow: hidden; }
+.slogan-band p {
+  margin: 0; padding-block: clamp(26px, 3.4vw, 54px) clamp(22px, 2.8vw, 46px); font: 400 clamp(64px, 15.5vw, 236px)/.96 var(--campaign), Impact, sans-serif;
+  letter-spacing: -.005em; text-transform: uppercase;
+}
+.slogan-band span { display: block; white-space: nowrap; }
+.footer-logo .logo { height: 30px; width: auto; }
+.footer-title { color: var(--bone); }
+.footer-pay { color: var(--bone); }
+.site-footer a:hover { color: var(--volt); }
+.footer-bottom { border-top-color: var(--rule); color: var(--faint); }
+
+/* Mobile intro */
+@media (max-width: 767px) {
+  .mobile-intro .intro-enter { background: var(--volt); color: var(--pitch); border-color: var(--volt); backdrop-filter: none; }
+}

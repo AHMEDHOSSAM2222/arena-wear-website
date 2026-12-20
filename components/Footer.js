@@ -7,9 +7,12 @@ export default function Footer({ lang, site, catalog }) {
   const policies = site.policies
   return (
     <footer className="site-footer">
+      <div className="slogan-band" lang="en" dir="ltr">
+        <p className="container"><span>No limits.</span> <span>Just Arena.</span></p>
+      </div>
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Link href={`/${lang}`} aria-label={site.name}><Wordmark className="on-dark" /></Link>
+          <Link href={`/${lang}`} aria-label={site.name} className="footer-logo"><Wordmark /></Link>
           <p>{pick(site.tagline, lang)}</p>
           <p className="footer-pay">{dict.footer.payments}</p>
         </div>

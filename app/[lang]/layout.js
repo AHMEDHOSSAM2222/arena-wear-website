@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { Anton, Bodoni_Moda, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Anton, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import '../globals.css'
 import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
@@ -11,10 +11,9 @@ import { getCatalog, getSite, isHidden } from '@/lib/source.js'
 import { siteUrl } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
-// The fonts of the Arena system: Bodoni Moda for the name and headings,
-// IBM Plex Sans for text, and IBM Plex Sans Arabic for Arabic.
+// The ARENA fonts: Anton (tall, condensed) for headlines, IBM Plex Sans
+// for text, and IBM Plex Sans Arabic for Arabic.
 const campaign = Anton({ subsets: ['latin'], weight: '400', variable: '--campaign', display: 'swap' })
-const display = Bodoni_Moda({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-bodoni', display: 'swap' })
 const body = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex', display: 'swap' })
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], variable: '--font-plex-ar', display: 'swap' })
 
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }) {
 }
 
 export const viewport = {
-  themeColor: '#15130F',
+  themeColor: '#080808',
 }
 
 export default async function RootLayout({ children, params }) {
@@ -47,7 +46,7 @@ export default async function RootLayout({ children, params }) {
   // The Meta Pixel, when Arena sent its ID (Website → Connection).
   const pixel = pixelLoader(site.metaPixel)
   return (
-    <html lang={lang} dir={dirOf(lang)} className={`${campaign.variable} ${display.variable} ${body.variable} ${arabic.variable}`}>
+    <html lang={lang} dir={dirOf(lang)} className={`${campaign.variable} ${body.variable} ${arabic.variable}`}>
       <body>
         {pixel && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: pixel }} />}
         {pixel && <MetaPixel />}
