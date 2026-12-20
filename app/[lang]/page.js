@@ -1,3 +1,4 @@
+import MobileIntro from '@/components/MobileIntro.js'
 import Link from 'next/link'
 import GarmentArt from '@/components/GarmentArt.js'
 import Image from 'next/image'
@@ -52,6 +53,7 @@ export default async function Home({ params }) {
 
   return (
     <>
+      <MobileIntro lang={lang} />
       {site.banners?.length ? <BannerHero banners={site.banners} lang={lang} /> : (
       <section className="hero">
         <div className="container hero-inner">
@@ -75,6 +77,18 @@ export default async function Home({ params }) {
       </section>
       )}
 
+      <section id="collections" className="section container">
+        <SectionHead title={dict.home.collectionsTitle} />
+        <div className="collection-grid">
+          {catalog.collections.map((c) => (
+            <Link key={c.slug} href={`/${lang}/collections/${c.slug}`} className="collection-tile">
+              <CollectionPicture catalog={catalog} collection={c} />
+              <span className="collection-name">{pick(c.name, lang)} <ArrowIcon width={18} height={18} /></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {!site.preview && <section className="perks">
         <div className="container perks-grid">
           {perks.map(({ icon: Icon, title, text }) => (
@@ -92,18 +106,6 @@ export default async function Home({ params }) {
       <section className="section container">
         <SectionHead title={dict.home.newTitle} href={`/${lang}/shop?sort=new`} more={dict.home.viewAll} />
         <ProductGrid products={fresh} catalog={catalog} lang={lang} />
-      </section>
-
-      <section className="section container">
-        <SectionHead title={dict.home.collectionsTitle} />
-        <div className="collection-grid">
-          {catalog.collections.map((c) => (
-            <Link key={c.slug} href={`/${lang}/collections/${c.slug}`} className="collection-tile">
-              <CollectionPicture catalog={catalog} collection={c} />
-              <span className="collection-name">{pick(c.name, lang)} <ArrowIcon width={18} height={18} /></span>
-            </Link>
-          ))}
-        </div>
       </section>
 
       {sale.length > 0 && (

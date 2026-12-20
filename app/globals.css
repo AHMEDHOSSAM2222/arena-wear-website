@@ -572,3 +572,15 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .track-form { display: grid; gap: 4px; max-width: 520px; margin-top: 12px; }
 @media (min-width: 640px) { .track-form { grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; } .track-form .btn { margin-bottom: 14px; } }
 .mt-24 { margin-top: 24px; }
+
+.mobile-intro { display: none; }
+#collections { scroll-margin-top: 76px; }
+@media (max-width: 767px) {
+  .mobile-intro + .banners, .mobile-intro + .hero { display: none; }
+  .mobile-intro { display: grid; position: relative; place-items: center; background: #111; color: white; height: min(178vw, 76svh); }
+  .mobile-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mobile-intro a, .mobile-intro button { position: absolute; bottom: 24px; border: 1px solid #fff9; color: white; background: #0006; backdrop-filter: blur(6px); }
+  .mobile-intro a { padding: 12px 36px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  .mobile-intro button { inset-inline-end: 16px; width: 44px; height: 44px; border-radius: 50%; }
+  #collections { padding-top: 24px; }
+}
