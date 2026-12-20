@@ -40,7 +40,8 @@ export default async function OrderPage({ params, searchParams }) {
       <div className="order-hero">
         <p className="eyebrow">{fill(dict.order.keep, { number: order.number })}</p>
         <h1 className="page-title">{fill(dict.order.title, { name: firstName })}</h1>
-        <p className="lead">{fill(dict.order.placed, { number: order.number })} {fill(dict.order.next, { days: pick(site.delivery, lang) })}</p>
+        <p className="lead">{lang==='ar'?'طلب تجريبي فقط. مفيش دفع أو شحن حقيقي.':'Test order only. No charge or shipment.'}</p>
+        <Link className="btn btn-primary" href={`/${lang}/trial?number=${order.number}`}>{lang==='ar'?'شوف الطلب في السيستم التجريبي':'View in test system'}</Link>
         {order.payment.method === 'INSTAPAY' && <p className="lead">{fill(dict.order.instapayCheck, { reference: order.payment.reference })}</p>}
         <div className="order-actions">
           {chat && (

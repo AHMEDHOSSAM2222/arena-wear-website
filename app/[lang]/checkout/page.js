@@ -19,6 +19,7 @@ export default async function Checkout({ params }) {
   return (
     <div className="container checkout-page">
       <h1 className="page-title">{dict.checkout.title}</h1>
+      <p>{lang==='ar'?'استخدم بيانات وهمية فقط. الشحن التجريبي ٦٠ جنيه، ومفيش تحصيل أو توصيل.':'Use dummy details. Simulated shipping is EGP 60. No payment or shipment.'}</p>
       {canOrder() ? (
         <CheckoutView
           lang={lang}
