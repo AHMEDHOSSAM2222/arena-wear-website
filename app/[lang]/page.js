@@ -77,7 +77,7 @@ export default async function Home({ params }) {
       </section>
       )}
 
-      <section id="collections" className="section container">
+      <section id="collections" tabIndex={-1} className="section container">
         <SectionHead title={dict.home.collectionsTitle} />
         <div className="collection-grid">
           {catalog.collections.map((c) => (

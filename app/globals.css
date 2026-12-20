@@ -577,10 +577,19 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 #collections { scroll-margin-top: 76px; }
 @media (max-width: 767px) {
   .mobile-intro + .banners, .mobile-intro + .hero { display: none; }
-  .mobile-intro { display: grid; position: relative; place-items: center; background: #111; color: white; height: min(178vw, 76svh); }
+  html:has(.mobile-intro[data-entered="false"]) { overflow: hidden; }
+  .mobile-intro {
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+    height: 100vh; height: 100dvh; background: #111; color: #fff;
+    touch-action: pinch-zoom; transition: transform .55s cubic-bezier(.65,0,.25,1), visibility .55s;
+    --bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .mobile-intro[data-entered="true"] { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
   .mobile-intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .mobile-intro a, .mobile-intro button { position: absolute; bottom: 24px; border: 1px solid #fff9; color: white; background: #0006; backdrop-filter: blur(6px); }
-  .mobile-intro a { padding: 12px 36px; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
-  .mobile-intro button { inset-inline-end: 16px; width: 44px; height: 44px; border-radius: 50%; }
+  .mobile-intro button { position: absolute; border: 1px solid #fffc; color: white; background: #0006; backdrop-filter: blur(6px); }
+  .intro-enter { bottom: calc(var(--bottom) + 38px); padding: 14px 40px; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
+  .intro-hint { position: absolute; bottom: var(--bottom); font-size: 14px; text-shadow: 0 1px 4px black; }
+  .intro-play { inset-inline-end: 16px; bottom: calc(var(--bottom) + 40px); width: 44px; height: 44px; border-radius: 50%; }
   #collections { padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { .mobile-intro { transition: none; } }
 }
