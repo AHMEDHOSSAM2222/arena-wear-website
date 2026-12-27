@@ -1,55 +1,44 @@
-import { SavedLink } from './Saved.js'
 import Link from 'next/link'
-import { pick, otherLocale, getDictionary } from '../lib/i18n.js'
-import { CartButton, LangSwitch, MobileMenu } from './HeaderParts.js'
-import { SearchIcon } from './Icons.js'
+import { pick, fill, otherLocale, getDictionary } from '../lib/i18n.js'
+import { formatPrice } from '../lib/format.js'
+import { Announcements, HeaderShell, CartButton, Menu } from './HeaderParts.js'
+import { UserIcon } from './Icons.js'
 
-// The ARENA logo for the black website: the shop's own logo with its
-// yellow mark and white letters (public/arena-logo-light.png).
-export function Wordmark({ className = '' }) {
-  return <img src="/arena-logo-light.png" alt="Arena" width="1534" height="339" className={`logo ${className}`} />
+// The ARENA logo: dark letters on white, white letters on dark.
+export function Logo({ light = false, className = '' }) {
+  return <img src={light ? '/arena-logo-light.png' : '/arena-logo.png'} alt="Arena" width="640" height="134" className={`logo ${light ? 'logo-light' : 'logo-dark'} ${className}`} />
 }
 
 export default function Header({ lang, site, catalog }) {
   const dict = getDictionary(lang)
-  const other = otherLocale(lang)
-  const links = [
-    { href: `/${lang}/shop`, label: dict.nav.shop },
-    { href: `/${lang}/shop?sort=new`, label: dict.nav.newArrivals },
+  const collections = catalog.collections.map((c) => ({ href: `/${lang}/collections/${c.slug}`, label: pick(c.name, lang) }))
+  const more = [
+    { href: `/${lang}/shop`, label: dict.shop.allProducts },
+    { href: `/${lang}/shop#search`, label: dict.nav.search },
+    { href: `/${lang}/wishlist`, label: dict.nav.wishlist },
+    { href: `/${lang}/track`, label: dict.footer.track },
     { href: `/${lang}/about`, label: dict.nav.about },
     { href: `/${lang}/contact`, label: dict.nav.contact },
   ]
-  const collections = catalog.collections.map((c) => ({ href: `/${lang}/collections/${c.slug}`, label: pick(c.name, lang) }))
+  // The line from Arena takes turns: "Cash on delivery · Pay by InstaPay".
+  const messages = [
+    ...String(pick(site.announcement, lang) || '').split(/\s*[·|\n]\s*/),
+    site.freeShippingAt > 0 ? fill(dict.freeShippingAbove, { price: formatPrice(site.freeShippingAt, lang) }) : '',
+  ].filter(Boolean)
 
   return (
-    <header className="site-header">
+    <>
       <a href="#main" className="skip-link">{dict.skipToContent}</a>
-      {site.announcement && <div className="announcement">{pick(site.announcement, lang)}</div>}
-      <div className="header-bar container">
-        <div className="header-start">
-          <MobileMenu dict={dict.nav} links={[{ href: `/${lang}`, label: dict.nav.home }, ...links, { href: `/${lang}/shop#search`, label: dict.nav.search }]} collections={collections} />
-          <nav className="main-nav" aria-label={dict.nav.menu}>
-            <ul>
-              {links.slice(0, 2).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
-              {collections.slice(0, 2).map((c) => <li key={c.href} className="wide-only"><Link href={c.href}>{c.label}</Link></li>)}
-            </ul>
-          </nav>
-        </div>
-        <Link href={`/${lang}`} className="header-logo" aria-label={`${site.name} — ${dict.nav.home}`}>
-          <Wordmark />
-        </Link>
+      {messages.length > 0 && <Announcements messages={messages} />}
+      <HeaderShell home={`/${lang}`}>
+        <Menu dict={dict.nav} home={`/${lang}`} collections={collections} more={more}
+          language={{ to: otherLocale(lang), text: dict.switchTo, label: dict.switchToLabel }} />
+        <Link href={`/${lang}`} className="header-logo" aria-label={`${site.name} — ${dict.nav.home}`}><Logo /><Logo light /></Link>
         <div className="header-end">
-          <nav className="main-nav end" aria-label={dict.nav.about}>
-            <ul>
-              {links.slice(3).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
-            </ul>
-          </nav>
-          <Link href={`/${lang}/shop#search`} className="icon-button search-link" aria-label={dict.nav.search}><SearchIcon /></Link>
-          <LangSwitch to={other} text={dict.switchTo} short={dict.switchToShort} label={dict.switchToLabel} />
-          <SavedLink lang={lang}/>
+          <Link href={`/${lang}/track`} className="icon-button" aria-label={dict.footer.track}><UserIcon /></Link>
           <CartButton lang={lang} label={dict.nav.cart} labelWithCount={dict.nav.cartWithCount} />
         </div>
-      </div>
-    </header>
+      </HeaderShell>
+    </>
   )
 }
