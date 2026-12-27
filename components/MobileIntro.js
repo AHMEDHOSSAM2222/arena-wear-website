@@ -11,7 +11,7 @@ export default function MobileIntro({ lang }) {
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem('arena-entered') || location.hash === '#collections') setEntered(true)
+      if (sessionStorage.getItem('arena-entered') || location.hash === '#collections' || new URLSearchParams(location.search).get('spin') === 'burgundy') setEntered(true)
     } catch {}
   }, [])
 

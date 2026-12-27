@@ -29,6 +29,7 @@ export default async function Home({ params }) {
     ['most-wanted', 'MOST', 'WANTED', 'round-hoodie', 8, 'The edit'],
   ].map(([slug, title, accent, item, n, label]) => ({
     slug, title, accent, item, label,
+    spin: item==='burgundy-quarter-zipper-sweatshirt' && product(item) && defaultColor(product(item))==='burgundy' ? '/arena-burgundy-360.mp4' : null,
     frames: product(item)?.spinFrames || (item==='burgundy-quarter-zipper-sweatshirt' && product(item) ? [8,6,7].map(i=>photosFor(product(item), defaultColor(product(item)))[i]).filter(Boolean) : []),
     src: photo(product(item), n),
   })).filter(s => s.src && catalog.collections.some(c => c.slug === s.slug))

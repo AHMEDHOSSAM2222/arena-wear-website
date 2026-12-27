@@ -20,16 +20,15 @@
 .cover-meter .lit{background:var(--volt)}
 .hotspot{position:absolute;top:39%;left:62%;font:26px Arial;box-shadow:0 0 0 7px #fff3}
 .orbit-open{position:absolute;top:20px;right:var(--g);background:#111;color:white;border-radius:30px;padding:0 16px;height:44px;font-weight:700;display:flex;align-items:center;gap:8px}
-.orbit-open span{color:var(--volt);font:26px Arial}
+.orbit-open span{color:var(--volt);font:700 17px Arial}
 body:has(.orbit[open]){overflow:hidden}
 .orbit{width:min(100%,510px);max-width:100%;max-height:100dvh;margin:auto;background:#eeeef0;color:#111;padding:18px;border:none}
 .orbit::backdrop{background:#000b}
 .orbit-top,.orbit-controls,.studio-head,.studio-head a{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .orbit-top button,.orbit-controls button{background:black;font-size:20px}
-.orbit-stage{position:relative;height:min(62dvh,620px);touch-action:none;cursor:grab;user-select:none}
+.orbit-stage{position:relative;touch-action:none;cursor:grab;user-select:none}
 .orbit-stage img{object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
 .orbit-controls input{flex:1;accent-color:black;min-width:0;height:44px}
-.orbit p{text-align:center;margin:12px;font-size:14px}
 .studio-block{padding:36px var(--g)}
 .studio-head{margin-bottom:20px}
 .studio-head h2,.look h2{font-size:clamp(27px,4vw,56px);margin:0}
@@ -70,9 +69,20 @@ body:has(.buy-row){padding-bottom:90px}
 .sizes{scroll-margin:130px}
 }
 .look-sizes button{background:transparent}
-.orbit-stage{isolation:isolate;overflow:hidden}
-.orbit-stage:before{content:'ARENA';position:absolute;top:0;left:50%;transform:translateX(-50%) skew(-6deg);font:400 min(24vw,120px)/1.2 var(--campaign);color:#ceced2;letter-spacing:-.02em}
-.orbit-stage:after{content:'';position:absolute;bottom:18%;left:3%;width:94%;height:12%;border-radius:50%;border:2px solid transparent;border-bottom-color:var(--volt);border-inline-color:var(--volt);transform:rotate(-9deg);pointer-events:none}
-.orbit-stage{background:#eeeef0}
+.orbit-stage{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 10%,#eeeef0 73%)}
+.orbit-stage:after{z-index:1;content:'';position:absolute;bottom:18%;left:3%;width:94%;height:12%;border-radius:50%;border:2px solid transparent;border-bottom-color:var(--volt);border-inline-color:var(--volt);transform:rotate(-9deg);pointer-events:none}
 .orbit-top button,.orbit-open,.studio-cta{border:none}
 .cover-copy small{text-transform:uppercase;letter-spacing:2px}
+.orbit-stage{height:min(63dvh,610px,calc(100dvh - 240px));min-height:190px}
+.orbit-stage video{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+.orbit-stage:active{cursor:grabbing}
+.orbit-controls{margin-top:10px}
+.orbit-controls b{min-width:48px;font:700 18px Arial;text-align:right}
+.orbit-loading{position:absolute;inset:42% 0 auto;text-align:center}
+.orbit-info{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:46px;font-size:13px;color:#353539}
+.orbit-info button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:black;min-height:44px;padding:0}
+
+.orbit-top b{display:flex;align-items:center;gap:10px;font-size:12px}
+.orbit-top b:before{content:'';width:16px;height:14px;transform:skew(-20deg);background:linear-gradient(90deg,#111 28%,transparent 28% 36%,#111 36% 64%,transparent 64% 72%,#111 72%)}
+.orbit-tip{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#111e;color:white;display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 13px;border-radius:30px;pointer-events:none;white-space:nowrap}
+.orbit-tip svg{color:var(--volt)}
