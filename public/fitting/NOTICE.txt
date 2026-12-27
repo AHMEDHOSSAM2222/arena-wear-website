@@ -1,4 +1,0 @@
-MediaPipe Tasks Vision 0.10.32 and Pose Landmarker Lite (float16/1)
-Copyright Google LLC and MediaPipe contributors. Apache License 2.0.
-https://github.com/google-ai-edge/mediapipe
-https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task

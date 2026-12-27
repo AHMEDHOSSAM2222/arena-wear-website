@@ -149,5 +149,3 @@ html[lang=ar] .collection-cover.shop-head img{right:auto!important;left:0!import
 html[lang=ar] .collection-cover.shop-head h1{font:700 clamp(22px,5.6vw,58px)/1.35 var(--font-body);max-width:45%}
 html[lang=ar] .category-reel span{line-height:1.35}
 .product-card-name:dir(rtl){line-height:1.5}
-.try-link{display:flex;gap:8px;justify-content:space-between;align-items:center;border:1px solid #66675c;border-radius:8px;padding:10px 14px;min-height:46px;font-size:14px;margin-block:12px}
-.try-link span{font:700 12px var(--font-plex);color:var(--volt);letter-spacing:.06em}

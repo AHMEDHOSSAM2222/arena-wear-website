@@ -10,5 +10,3 @@ coverage/
 
 # What the Arena system sends (catalog, texts, photos) and the orders
 storage/
-
-/public/fitting/wasm/

@@ -168,7 +168,6 @@ export default function Runway({lang,piece}) {
         <h2 dir="auto">{piece.name}</h2>
         <b>{formatPrice(price,lang)}</b>
       </div>
-      <Link className="try-link" href={`/${lang}/fit`} prefetch={false}><span lang="en" dir="ltr">✦ ARENA FIT AI</span>{ar?"جرّبها على صورتك":"Virtual try-on"}</Link>
       <div className="runway-meta">
         <span>{ar?'نبيتي · قصّة مريحة':'Burgundy · Relaxed fit'}</span>
         <Link href={href}>{ar?'الصور الأصلية والتفاصيل':'Original photos & details'}</Link>
