@@ -1,8 +1,9 @@
+import { collectionOrder } from '@/lib/store-copy.js'
 import Link from 'next/link'
 import Intro from '@/components/Intro.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { pick, getDictionary } from '@/lib/i18n.js'
-import { isInStock, parseFilters, filterProducts, sortProducts } from '@/lib/catalog.js'
+import { parseFilters, filterProducts, sortProducts } from '@/lib/catalog.js'
 import { getCatalog, getSite } from '@/lib/source.js'
 import { nearestPage } from '@/lib/shopify.js'
 import { pageMeta } from '@/lib/seo.js'
@@ -32,8 +33,8 @@ export default async function Home({ params }) {
   const season = catalog.collections.find((c) => c.slug === 'winter-26')
     || catalog.collections.find((c) => /winter/i.test(`${c.slug} ${c.name.en}`)) || catalog.collections[0]
   const seasonPage = season ? `/${lang}/collections/${season.slug}` : `/${lang}/shop`
-  const pieces = sortProducts(filterProducts(catalog, { ...parseFilters({}), collection: season?.slug || null }), 'featured')
-  const shown = [...pieces.filter(isInStock), ...pieces.filter((p) => !isInStock(p))].slice(0, 8)
+  const pieces = filterProducts(catalog, { ...parseFilters({}), collection: season?.slug || null })
+  const shown = sortProducts(collectionOrder(pieces, season?.slug), 'featured').slice(0, 8)
 
   // The photo at the top: the first banner from Arena (Website → Banners),
   // or the winter one. Its words are part of the picture.

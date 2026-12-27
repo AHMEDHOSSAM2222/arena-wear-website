@@ -1,24 +1,21 @@
 import { SavedProvider } from '@/components/Saved.js'
 import { notFound } from 'next/navigation'
-import { Anton, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Inter, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import '../globals.css'
-import '../studio.css'
-import '../runway.css'
-import '../shopping.css'
+import Chat from '@/components/Chat.js'
+import CartView from '@/components/CartView.js'
+import { delivery, returns } from '@/lib/delivery.js'
 import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
-import { CartProvider } from '@/components/CartProvider.js'
+import { CartProvider, CartPanel } from '@/components/CartProvider.js'
 import MetaPixel from '@/components/MetaPixel.js'
 import { pixelLoader } from '@/lib/pixel.js'
 import { LOCALES, hasLocale, dirOf, getDictionary } from '@/lib/i18n.js'
-import { getCatalog, getSite, isHidden } from '@/lib/source.js'
-import { siteUrl } from '@/lib/site.js'
+import { getCatalog, getSite, isHidden, isLive, canOrder } from '@/lib/source.js'
+import { siteUrl, whatsappLink } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
-// The ARENA fonts: Anton (tall, condensed) for headlines, IBM Plex Sans
-// for text, and IBM Plex Sans Arabic for Arabic.
-const campaign = Anton({ subsets: ['latin'], weight: '400', variable: '--campaign', display: 'swap' })
-const body = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex', display: 'swap' })
+const body = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], variable: '--font-plex-ar', display: 'swap' })
 
 export function generateStaticParams() {
@@ -39,7 +36,7 @@ export async function generateMetadata({ params }) {
 }
 
 export const viewport = {
-  themeColor: '#080808',
+  themeColor: '#000000',
 }
 
 export default async function RootLayout({ children, params }) {
@@ -47,10 +44,12 @@ export default async function RootLayout({ children, params }) {
   if (!hasLocale(lang)) notFound()
   const site = getSite()
   const catalog = getCatalog()
+  const dict = getDictionary(lang)
+  const chat = isLive() && whatsappLink(site)
   // The Meta Pixel, when Arena sent its ID (Website → Connection).
   const pixel = pixelLoader(site.metaPixel)
   return (
-    <html lang={lang} dir={dirOf(lang)} className={`${campaign.variable} ${body.variable} ${arabic.variable}`}>
+    <html suppressHydrationWarning lang={lang} dir={dirOf(lang)} className={`${body.variable} ${arabic.variable}`}>
       <body>
         {pixel && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: pixel }} />}
         {pixel && <MetaPixel />}
@@ -58,6 +57,11 @@ export default async function RootLayout({ children, params }) {
           <Header lang={lang} site={site} catalog={catalog} />
           <main id="main">{children}</main>
           <Footer lang={lang} site={site} catalog={catalog} />
+          {chat && <Chat href={chat} text={dict.contact.needHelp} name={dict.contact.whatsApp} close={dict.shop.close} />}
+          <CartPanel lang={lang} title={dict.cart.title} close={dict.shop.close} viewCart={dict.product.viewCart}>
+            <CartView lang={lang} dict={{ cart: dict.cart, product: dict.product }} preview={!!site.preview}
+              threshold={site.freeShippingAt} delivery={delivery(site, lang)} returns={returns(site, lang)} canCheckout={canOrder()} />
+          </CartPanel>
         </SavedProvider></CartProvider>
       </body>
     </html>

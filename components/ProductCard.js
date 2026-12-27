@@ -1,14 +1,14 @@
-import { Save } from './Saved.js'
+import { ReviewCount } from './Reviews.js'
 import QuickAdd from './QuickAdd.js'
 import Link from 'next/link'
 import Image from 'next/image'
 import GarmentArt from './GarmentArt.js'
 import { pick, fill, getDictionary } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
-import { colorOf, defaultColor, isInStock, isOnSale, discountPercent, photosFor, priceRange } from '../lib/catalog.js'
+import { colorOf, defaultColor, isInStock, isOnSale, photosFor, priceRange } from '../lib/catalog.js'
 
 // The sizes a product card's photo is shown at, so phones get small files.
-export const CARD_SIZES = '(min-width: 1100px) 300px, (min-width: 768px) 33vw, 50vw'
+export const CARD_SIZES = '(min-width: 1100px) 33vw, (min-width: 768px) 33vw, 50vw'
 
 // A product's picture: the colour's photo when it has one, else the
 // drawing in that colour (the back of it for index 1).
@@ -40,36 +40,29 @@ export function Price({ product, lang, className = '' }) {
   )
 }
 
-export default function ProductCard({ product, catalog, lang }) {
+export default function ProductCard({ product, catalog, lang, showRatings }) {
   const dict = getDictionary(lang)
   const name = pick(product.name, lang)
   const available = isInStock(product)
   const color = defaultColor(product)
   const photos = photosFor(product, color)
+  const front = product.preview && photos.length > 1 && [
+    'half-zipper-hoodie', 'burgundy-quarter-zipper-sweatshirt', 'burgundy-round-hoodie', 'off-white-quarter-zipper',
+  ].includes(product.slug) ? 1 : 0
   return (
     <article className={`product-card${available ? '' : ' sold-out'}`}>
-      <Save slug={product.slug} lang={lang} name={name}/>
       <Link href={`/${lang}/products/${product.slug}`} className="product-card-link">
         <div className="product-tile">
-          <div className={`tile-view tile-front${photos.length ? ' has-photo' : ''}`}><ProductPicture product={product} catalog={catalog} color={color} label={name} /></div>
+          <div className={`tile-view tile-front${photos.length ? ' has-photo' : ''}`}><ProductPicture product={product} catalog={catalog} color={color} index={front} label={name} /></div>
           {(photos.length !== 1) && (
-            <div className={`tile-view tile-back${photos.length > 1 ? ' has-photo' : ''}`} aria-hidden="true"><ProductPicture product={product} catalog={catalog} color={color} view="back" index={1} label="" /></div>
+            <div className={`tile-view tile-back${photos.length > 1 ? ' has-photo' : ''}`} aria-hidden="true"><ProductPicture product={product} catalog={catalog} color={color} view="back" index={1 - front} label="" /></div>
           )}
-          <div className="badges">
-            {!available && <span className="badge badge-muted">{dict.product.soldOut}</span>}
-            {available && isOnSale(product) && <span className="badge badge-gold" dir="ltr">−{discountPercent(product)}%</span>}
-            {available && product.isNew && <span className="badge">{dict.product.new}</span>}
-          </div>
+          {(!available || isOnSale(product)) && <span className="badge">{available ? dict.product.sale : dict.product.soldOut}</span>}
         </div>
         <div className="product-card-body">
           <h3 className="product-card-name" dir="auto">{name}</h3>
           <Price product={product} lang={lang} />
-          <div className="swatch-row">
-            {product.colors.map((c) => (
-              <span key={c} className="swatch-dot" style={{ background: colorOf(catalog, c).hex }} aria-hidden="true" />
-            ))}
-            <span className="visually-hidden">{fill(dict.product.colorCount, { n: product.colors.length })}</span>
-          </div>
+          {showRatings && <ReviewCount slug={product.slug} lang={lang} />}
         </div>
       </Link>
       {available && <QuickAdd lang={lang} name={name} slug={product.slug}
@@ -83,10 +76,10 @@ export default function ProductCard({ product, catalog, lang }) {
   )
 }
 
-export function ProductGrid({ products, catalog, lang }) {
+export function ProductGrid({ products, catalog, lang, showRatings = false }) {
   return (
     <div className="product-grid">
-      {products.map((p) => <ProductCard key={p.slug} product={p} catalog={catalog} lang={lang} />)}
+      {products.map((p) => <ProductCard key={p.slug} showRatings={showRatings} product={p} catalog={catalog} lang={lang} />)}
     </div>
   )
 }

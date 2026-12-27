@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCart } from './CartProvider.js'
@@ -19,7 +19,7 @@ export function Announcements({ messages }) {
   }, [messages.length])
   return (
     <div className="announcement">
-      {messages.map((m, i) => <p key={m} className={i === shown ? 'shown' : ''}>{m}</p>)}
+      {messages.map((m, i) => <p key={i} aria-hidden={i !== shown} className={i === shown ? 'shown' : ''}>{m}</p>)}
     </div>
   )
 }
@@ -27,7 +27,8 @@ export function Announcements({ messages }) {
 // Over the home page's photo the header is clear with white icons; anywhere
 // else, and once the page moves, it is white. It comes back on the way up.
 export function HeaderShell({ home, children }) {
-  const overPhoto = usePathname() === home
+  const pathname = usePathname()
+  const overPhoto = pathname === home
   const [state, setState] = useState('top') // top, hidden, shown
   useEffect(() => {
     let last = window.scrollY
@@ -37,10 +38,10 @@ export function HeaderShell({ home, children }) {
       else if (Math.abs(y - last) > 6) setState(y > last ? 'hidden' : 'shown')
       if (Math.abs(y - last) > 6) last = y
     }
-    onScroll()
+    setState(last < 60 ? 'top' : 'shown')
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
   return <header className={`site-header ${state}${overPhoto ? ' over-photo' : ''}`}>{children}</header>
 }
 
@@ -69,41 +70,32 @@ function LangSwitch({ to, text, label }) {
 }
 
 export function Menu({ dict, home, collections, more, language }) {
-  const [open, setOpen] = useState(false)
+  const panel = useRef(null)
   const pathname = usePathname()
-  useEffect(() => { setOpen(false) }, [pathname])
-  useEffect(() => {
-    if (!open) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('keydown', onKey)
-    document.body.classList.add('no-scroll')
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.classList.remove('no-scroll')
-    }
-  }, [open])
-  const close = () => setOpen(false) // also for links on this same page
-
+  const close = () => panel.current.close()
+  useEffect(() => { close() }, [pathname])
   return (
     <div className="header-start">
-      <button type="button" className="icon-button" aria-label={dict.openMenu} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
+      <button type="button" className="icon-button" aria-label={dict.openMenu} aria-haspopup="dialog" aria-controls="menu" onClick={() => panel.current.showModal()}>
         <MenuIcon />
       </button>
-      <div className={`drawer-backdrop${open ? ' open' : ''}`} onClick={close} aria-hidden="true" />
-      <nav id="menu" className={`drawer drawer-start menu${open ? ' open' : ''}`} aria-label={dict.menu} aria-hidden={!open} inert={!open}>
-        <button type="button" className="icon-button menu-close" aria-label={dict.closeMenu} onClick={close}><CloseIcon /></button>
-        <div className="menu-main">
-          <Link href={home} onClick={close}>{dict.home}</Link>
-          <details>
-            <summary>{dict.collections}<PlusIcon width={16} height={16} /></summary>
-            <ul>{collections.map((c) => <li key={c.href}><Link href={c.href} onClick={close}>{c.label}</Link></li>)}</ul>
-          </details>
-        </div>
-        <ul className="menu-more">
-          {more.map((l) => <li key={l.href}><Link href={l.href} onClick={close}>{l.label}</Link></li>)}
-        </ul>
-        <LangSwitch {...language} />
-      </nav>
+      <dialog id="menu" ref={panel} className="drawer menu" aria-label={dict.menu}
+        onClick={(e) => { if (e.target === panel.current) close() }}>
+        <nav className="drawer-content">
+          <button type="button" className="icon-button menu-close" aria-label={dict.closeMenu} onClick={close}><CloseIcon /></button>
+          <div className="menu-main">
+            <Link href={home} onClick={close}>{dict.home}</Link>
+            <details>
+              <summary>{dict.collections}<PlusIcon width={16} height={16} /></summary>
+              <ul>{collections.map((c) => <li key={c.href}><Link href={c.href} onClick={close}>{c.label}</Link></li>)}</ul>
+            </details>
+          </div>
+          <ul className="menu-more">
+            {more.map((l) => <li key={l.href}><Link href={l.href} onClick={close}>{l.label}</Link></li>)}
+          </ul>
+          <LangSwitch {...language} />
+        </nav>
+      </dialog>
     </div>
   )
 }

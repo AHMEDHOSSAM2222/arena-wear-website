@@ -13,7 +13,7 @@ import { priceLines, subtotal } from '../lib/cart.js'
 // The cart: each piece with its price now and its stock, and the total.
 // Prices are fetched fresh, so a changed price shows at once.
 
-export default function CartView({ lang, dict, threshold, pairs, cards, delivery, returns, preview, canCheckout = false }) {
+export default function CartView({ lang, dict, threshold, pairs = {}, cards, recommendations, delivery, returns, preview, canCheckout = false }) {
   const cart = useCart()
   const [details, setDetails] = useState(null)
   const skus = cart.items.map((l) => l.sku).sort().join(',')
@@ -33,10 +33,13 @@ export default function CartView({ lang, dict, threshold, pairs, cards, delivery
 
   if (cart.items.length === 0) {
     return (
-      <div className="cart-empty">
-        <p>{dict.cart.empty}</p>
-        <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.cart.emptyCta}</Link>
-      </div>
+      <>
+        <div className="cart-empty">
+          <p>{dict.cart.empty}</p>
+          <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.cart.continue}</Link>
+        </div>
+        {recommendations}
+      </>
     )
   }
 
