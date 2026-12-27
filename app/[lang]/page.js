@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import Runway from '@/components/Runway.js'
 import MobileIntro from '@/components/MobileIntro.js'
 import Studio from '@/components/Studio.js'
 import Look from '@/components/Look.js'
@@ -37,6 +38,8 @@ export default async function Home({ params }) {
   const rank = c => featured.includes(c.slug) ? featured.indexOf(c.slug) : 99
   const categories = [...catalog.collections].sort((a,b) => rank(a) - rank(b))
   const pair = ['burgundy-quarter-zipper-sweatshirt','balloon-fit-sweatpants'].map(product)
+  const hero = pair[0]
+  const runway = hero && defaultColor(hero)==='burgundy' && isInStock(hero) && photo(hero,6)
   const available = catalog.products.filter(isInStock)
   const fresh = newArrivals({...catalog, products:available},4)
   const more = available.filter(p => !fresh.includes(p)).slice(0,4)
@@ -44,9 +47,12 @@ export default async function Home({ params }) {
     return <div className="studio-head"><h2>{title}</h2><Link href={`/${lang}/${href}`}>{ar?'عرض الكل':'View all'} <ArrowIcon width={17} height={17}/></Link></div>
   }
   return <>
-    <MobileIntro lang={lang}/>
+    {runway ? <Runway lang={lang} piece={{
+      slug:hero.slug, name:pick(hero.name,lang),
+      sizes:hero.variants.filter(v=>v.color==='burgundy').map(({sku,size,stock,price})=>({sku,size,stock,price:price??hero.price}))
+    }}/> : <MobileIntro lang={lang}/>}
     <div id="collections" className="studio" tabIndex={-1}>
-      {slides.length ? <Studio slides={slides} lang={lang}/> : site.banners?.length ? <BannerHero banners={site.banners} lang={lang}/> : null}
+      {runway ? null : slides.length ? <Studio slides={slides} lang={lang}/> : site.banners?.length ? <BannerHero banners={site.banners} lang={lang}/> : null}
       <section className="studio-block">
         {heading(ar?'المجموعات':'Collections','shop')}
         <div className="category-reel">
