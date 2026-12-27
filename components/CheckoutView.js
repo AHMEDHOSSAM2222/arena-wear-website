@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { shippingFee } from '../lib/shipping.js'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -25,7 +26,7 @@ function Field({ id, label, error, hint, children }) {
   )
 }
 
-export default function CheckoutView({ lang, dict, governorates, instapay }) {
+export default function CheckoutView({ lang, dict, governorates, instapay, threshold }) {
   const cart = useCart()
   const router = useRouter()
   const [details, setDetails] = useState(null)
@@ -69,7 +70,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay }) {
   const lines = priceLines(cart.items, details).filter((l) => l.available)
   const subtotal = linesTotal(lines)
   const governorate = governorates.find((g) => g.name.en === form.governorate)
-  const shipping = governorate ? governorate.price : null
+  const shipping = governorate ? shippingFee(subtotal, governorate.price, threshold) : null
   const total = subtotal + (shipping || 0)
   const set = (key) => (e) => { setForm((f) => ({ ...f, [key]: e.target.value })); setErrors((er) => ({ ...er, [key]: undefined })) }
   const err = (key) => (errors[key] ? c.errors[key] : null)

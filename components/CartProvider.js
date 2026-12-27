@@ -49,6 +49,10 @@ export function CartProvider({ children }) {
     items,
     ready,
     count: countItems(items),
+    addPair: (variants, note) => {
+      update(list => variants.reduce((next, v) => addItem(next, v.sku, 1, v.stock), list))
+      showToast(note)
+    },
     add: (sku, quantity, stock, note) => {
       update((list) => addItem(list, sku, quantity, stock))
       if (note) showToast(note)

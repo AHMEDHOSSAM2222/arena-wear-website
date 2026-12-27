@@ -40,6 +40,7 @@ export default function MobileIntro({ lang }) {
         onPlaying={() => setPaused(false)} onPause={() => setPaused(true)}>
         {!entered && <source media="(max-width: 767px)" src="/arena-intro.mp4" type="video/mp4" />}
       </video>
+      <img className="studio-logo" src="/arena-logo-light.png" alt="Arena" />
       <button className="intro-enter" type="button" onClick={enter}>Enter</button>
       <span className="intro-hint">{ar ? 'اسحب لفوق' : 'Swipe up'} ↑</span>
       <button className="intro-play" type="button" aria-label={paused ? (ar ? 'تشغيل الفيديو' : 'Play video') : (ar ? 'إيقاف مؤقت' : 'Pause video')}

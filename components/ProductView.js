@@ -135,7 +135,11 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
   }
 
   function add() {
-    if (!variant) { setNeedSize(true); return }
+    if (!variant) {
+      setNeedSize(true)
+      document.querySelector('.sizes')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      return
+    }
     if (!canAdd) return
     const q = Math.min(quantity, canAdd)
     cart.add(variant.sku, q, stock, { message: fill(dict.product.added, { name }), href: `/${lang}/cart`, cta: dict.product.viewCart })
@@ -232,7 +236,7 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
             <button type="button" aria-label={dict.product.increase} disabled={canAdd != null && quantity >= canAdd} onClick={() => setQuantity((q) => q + 1)}>+</button>
           </div>
           <button type="button" className="btn btn-primary btn-block" onClick={add} disabled={stock != null && canAdd < 1}>
-            {stock != null && stock < 1 ? dict.product.soldOut : dict.product.addToCart}
+            {stock != null && stock < 1 ? dict.product.soldOut : !size ? (lang==='ar'?'اختار المقاس':'Select size') : dict.product.addToCart}
           </button>
         </div>
 

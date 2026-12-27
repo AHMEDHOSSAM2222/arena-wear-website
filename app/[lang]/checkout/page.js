@@ -23,7 +23,7 @@ export default async function Checkout({ params }) {
         <CheckoutView
           lang={lang}
           dict={{ checkout: dict.checkout, cart: dict.cart, product: dict.product, order: dict.order }}
-          governorates={site.shipping}
+          threshold={site.freeShippingAt} governorates={site.shipping}
           instapay={site.instapay || ''}
         />
       ) : (

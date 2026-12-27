@@ -12,7 +12,7 @@ import { priceLines, subtotal } from '../lib/cart.js'
 // The cart: each piece with its price now and its stock, and the total.
 // Prices are fetched fresh, so a changed price shows at once.
 
-export default function CartView({ lang, dict, canCheckout = false }) {
+export default function CartView({ lang, dict, threshold, canCheckout = false }) {
   const cart = useCart()
   const [details, setDetails] = useState(null)
   const skus = cart.items.map((l) => l.sku).sort().join(',')
@@ -88,7 +88,11 @@ export default function CartView({ lang, dict, canCheckout = false }) {
           <span>{dict.cart.subtotal}</span>
           <strong>{formatPrice(total, lang)}</strong>
         </div>
-        <p className="hint">{dict.cart.shippingNote}</p>
+        {threshold > 0 ? <div className="ship-progress">
+          <p>{total >= threshold ? (lang==='ar'?'وصلت للشحن المجاني':'Free shipping unlocked') :
+            (lang==='ar' ? 'فاضل ' + formatPrice(threshold-total,lang) + ' للشحن المجاني' : formatPrice(threshold-total,lang)+' away from free shipping')}</p>
+          <progress max={threshold} value={Math.min(total,threshold)} aria-label={dict.cart.shippingNote}/>
+        </div> : <p className="hint">{dict.cart.shippingNote}</p>}
         {canCheckout ? (
           <Link href={`/${lang}/checkout`} className={`btn btn-primary btn-block${lines.some((l) => l.available) ? '' : ' disabled'}`} aria-disabled={!lines.some((l) => l.available)}>{dict.cart.checkout}</Link>
         ) : (
