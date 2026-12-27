@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import {Save} from './Saved.js'
 import Fit from './Fit.js'
 import { useEffect, useRef, useState } from 'react'
@@ -173,6 +174,8 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
           )}
         </div>
 
+        {product.slug==='burgundy-quarter-zipper-sweatshirt' && color==='burgundy' &&
+          <Link prefetch={false} className="try-link" href={`/${lang}/fit`}><span lang="en" dir="ltr">✦ ARENA FIT AI</span>{lang==='ar'?'جرّبها على صورتك':'Virtual try-on'}</Link>}
         <fieldset className="option-group">
           <legend>{dict.product.color}: <strong>{colorName}</strong></legend>
           <div className="swatches">
