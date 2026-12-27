@@ -1,3 +1,5 @@
+import {campaign} from '@/lib/style.js'
+import Reviews from '@/components/Reviews.js'
 import Link from 'next/link'
 import Image from 'next/image'
 import Runway from '@/components/Runway.js'
@@ -7,7 +9,7 @@ import Look from '@/components/Look.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { ArrowIcon } from '@/components/Icons.js'
 import { pick, getDictionary } from '@/lib/i18n.js'
-import { newArrivals, isInStock, defaultColor, photosFor, collectionPicture } from '@/lib/catalog.js'
+import { newArrivals, isInStock, defaultColor, photosFor } from '@/lib/catalog.js'
 import BannerHero from '@/components/BannerHero.js'
 import { getCatalog,getSite } from '@/lib/source.js'
 import { pageMeta } from '@/lib/seo.js'
@@ -48,7 +50,7 @@ export default async function Home({ params }) {
   }
   return <>
     {runway ? <Runway lang={lang} piece={{
-      slug:hero.slug, name:pick(hero.name,lang),
+      slug:hero.slug, name:pick(hero.name,lang), guide:hero.sizeChart, preview:!!site.preview,
       sizes:hero.variants.filter(v=>v.color==='burgundy').map(({sku,size,stock,price})=>({sku,size,stock,price:price??hero.price}))
     }}/> : <MobileIntro lang={lang}/>}
     <div id="collections" className="studio" tabIndex={-1}>
@@ -57,8 +59,8 @@ export default async function Home({ params }) {
         {heading(ar?'المجموعات':'Collections','shop')}
         <div className="category-reel">
           {categories.map(c => {
-            const src = collectionPicture(catalog,c)?.photo
-            return <Link key={c.slug} href={`/${lang}/collections/${c.slug}`}>
+            const {src,tone} = campaign(catalog,c)
+            return <Link key={c.slug} style={{background:tone}} href={`/${lang}/collections/${c.slug}`}>
               {src && <Image src={src} alt="" fill sizes="(max-width:767px) 44vw, 22vw"/>}
               <span dir="auto">{pick(c.name,lang)}</span><ArrowIcon width={20} height={20}/>
             </Link>
@@ -73,6 +75,7 @@ export default async function Home({ params }) {
         name:pick(p.name,lang),slug:p.slug,src:photo(p,0),color:pick(catalog.colors[defaultColor(p)].name,lang),
         sizes:p.variants.filter(v=>v.color===defaultColor(p)&&v.stock>0).map(({sku,price,size,stock})=>({sku,price:price??p.price,size,stock}))
       }))}/>}
+      <Reviews catalog={catalog} lang={lang}/>
       {more.length>0 && <section className="studio-block light">
         {heading(ar?'اختيارات أرينا':'Arena picks','shop')}
         <ProductGrid products={more} catalog={catalog} lang={lang}/>

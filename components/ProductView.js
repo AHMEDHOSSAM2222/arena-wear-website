@@ -1,5 +1,7 @@
 'use client'
 
+import {Save} from './Saved.js'
+import Fit from './Fit.js'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import GarmentArt from './GarmentArt.js'
@@ -160,7 +162,7 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
       <Gallery product={product} color={color} colorHex={palette[color]?.hex} name={name} dict={dict.product} />
 
       <div className="product-info">
-        <h1 className="product-title">{name}</h1>
+        <div className="title-row"><h1 dir="auto" className="product-title">{name}</h1><Save lang={lang} slug={product.slug} name={name}/></div>
         <div className="product-price">
           <span className={product.compareAtPrice > product.price ? 'price-now on-sale' : 'price-now'}>{shownPrice}</span>
           {product.compareAtPrice > product.price && (
@@ -219,6 +221,8 @@ export default function ProductView({ product, palette, sizeChart, lang, dict, i
                 )
               })}
             </div>
+            <Fit lang={lang} guide={product.sizeChart} preview={!!product.preview} sizes={product.variants.filter(v=>v.color===color)}
+              choose={s=>{setSize(s);setNeedSize(false);setQuantity(1)}}/>
             {needSize && <p className="field-error" role="alert">{dict.product.chooseSize}</p>}
           </fieldset>
         ) : (

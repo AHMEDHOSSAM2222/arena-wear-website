@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import {campaign} from '../lib/style.js'
 import Link from 'next/link'
 import ShopControls from './ShopControls.js'
 import { ProductGrid } from './ProductCard.js'
@@ -15,6 +17,7 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
   const basePath = collection ? `/${lang}/collections/${collection.slug}` : `/${lang}/shop`
   const title = collection ? pick(collection.name, lang) : dict.shop.allProducts
   const count = products.length
+  const edit=collection && campaign(catalog,collection)
 
   return (
     <div className="container shop">
@@ -24,7 +27,8 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{title}</span>
       </nav>
-      <div className="shop-head">
+      <div className={edit?.src && !filters.q?'shop-head collection-cover':'shop-head'} style={{'--tone':edit?.tone}}>
+        {edit?.src && !filters.q && <Image src={edit.src} fill sizes="(max-width:700px) 60vw, 430px" priority alt=""/>}
         <h1 className="page-title">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
         <p className="shop-count" aria-live="polite">{count === 1 ? dict.shop.countOne : fill(dict.shop.count, { n: count })}</p>
       </div>

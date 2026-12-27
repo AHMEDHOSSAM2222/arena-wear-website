@@ -1,8 +1,10 @@
+import { SavedProvider } from '@/components/Saved.js'
 import { notFound } from 'next/navigation'
 import { Anton, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import '../globals.css'
 import '../studio.css'
 import '../runway.css'
+import '../shopping.css'
 import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
 import { CartProvider } from '@/components/CartProvider.js'
@@ -52,11 +54,11 @@ export default async function RootLayout({ children, params }) {
       <body>
         {pixel && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: pixel }} />}
         {pixel && <MetaPixel />}
-        <CartProvider>
+        <CartProvider><SavedProvider>
           <Header lang={lang} site={site} catalog={catalog} />
           <main id="main">{children}</main>
           <Footer lang={lang} site={site} catalog={catalog} />
-        </CartProvider>
+        </SavedProvider></CartProvider>
       </body>
     </html>
   )

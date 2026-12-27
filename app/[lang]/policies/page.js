@@ -1,3 +1,4 @@
+import {delivery,returns} from '@/lib/delivery.js'
 import { getDictionary, pick } from '@/lib/i18n.js'
 import { formatPrice } from '@/lib/format.js'
 import { pageMeta } from '@/lib/seo.js'
@@ -16,6 +17,8 @@ export default async function Policies({ params }) {
   return (
     <div className="container text-page policies">
       <h1 className="page-title">{dict.policies.title}</h1>
+      <p>{delivery(site,lang)}</p>
+      <p>{returns(site,lang)}</p>
       <nav className="policy-tabs" aria-label={dict.policies.title}>
         {entries.map(([key, p]) => <a key={key} href={`#${key}`}>{pick(p.title, lang)}</a>)}
       </nav>

@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { CART_KEY, sanitize, addItem, setQuantity, removeItem, countItems } from '../lib/cart.js'
 
@@ -18,6 +19,8 @@ export function CartProvider({ children }) {
   const [ready, setReady] = useState(false)
   const [toast, setToast] = useState(null)
   const timer = useRef(null)
+  const path=usePathname()
+  useEffect(()=>{ clearTimeout(timer.current); setToast(null) },[path])
 
   useEffect(() => {
     let saved = null

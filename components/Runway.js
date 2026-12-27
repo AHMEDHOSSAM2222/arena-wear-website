@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useCart } from './CartProvider.js'
 import { formatPrice } from '../lib/format.js'
+import {Save} from './Saved.js'
+import Fit from './Fit.js'
+import {LOW_STOCK} from '../lib/catalog.js'
 import { BagIcon } from './Icons.js'
 
 // The same 4-second turn, packed as ten 4×3 sheets so reverse scrolling
@@ -21,7 +24,7 @@ function useTurntable(track, canvas, angle) {
     const root = track.current
     const ctx = canvas.current.getContext('2d')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const sheets = []
+    const sheets = new Map()
     const ready = new Set()
     let pending = 0, last = -1, stopped = false
     function fallback() {
@@ -30,44 +33,63 @@ function useTurntable(track, canvas, angle) {
     if (!ctx) fallback()
 
     function load(number) {
-      if (sheets[number]) return sheets[number]
+      if (sheets.has(number)) return sheets.get(number)
       const image = new Image()
       image.decoding = 'async'
-      image.fetchPriority = number ? 'low' : 'high'
+      image.fetchPriority = number==='loop' ? 'high' : 'low'
       image.onload = () => {
         if (stopped) return
         ready.add(number)
         schedule()
-        if (!number && !motion.matches && !navigator.connection?.saveData) {
-          for (let i=1; i<frames/perSheet; i++) load(i)
-        }
+
       }
-      image.onerror = fallback
+      image.onerror = () => { if(number==='loop') fallback() }
       image.src = '/turn/'+number+'.webp'
-      sheets[number] = image
+      sheets.set(number,image)
       return image
     }
 
     function update() {
       pending = 0
-      if (stopped) return
+      if (stopped || !angle.current || !root.isConnected) return
       const rect = root.getBoundingClientRect()
       root.toggleAttribute("data-active",rect.bottom > 120)
-      if (root.dataset.mode === 'photo') return
       const travel = root.querySelector('.runway-distance').offsetHeight
       const offset = Math.max(0,-rect.top)
       const progress = travel ? Math.min(1,offset/travel) : 0
       const turn = Math.round(progress*frames)
       const index = turn % frames
       const number = Math.floor(index/perSheet)
-      const sheet = load(number)
-      if (index!==last && ready.has(number)) {
-        try { draw(ctx,sheet,index) } catch { fallback(); return }
-        last = index
-        root.dataset.mode = 'spin'
-      }
-      root.style.setProperty('--turn', progress)
       root.style.setProperty('--reveal', Math.min(1,Math.max(0,offset-travel)/150))
+      if (root.dataset.mode==='photo') return
+      if (motion.matches) { root.dataset.mode='still'; return }
+      const loop=load('loop')
+      if (!ready.has('loop')) return
+      if (index===0) {
+        root.dataset.mode='still'
+        last=-1
+      } else {
+        if(!navigator.connection?.saveData){
+          load(number)
+          const next=number+(index%perSheet<6?-1:1)
+          if(next>=0 && next<frames/perSheet) load(next)
+        }
+        const high=ready.has(number)
+        const key=high ? index : frames+Math.floor(index/4)
+        if (last!==key) {
+          try {
+            if(high) draw(ctx,sheets.get(number),index)
+            else {
+              const frame=Math.floor(index/4)
+              ctx.clearRect(0,0,width,height)
+              ctx.drawImage(loop,(frame%6)*160,Math.floor(frame/6)*254,160,254,0,0,width,height)
+            }
+          } catch { fallback(); return }
+          last=key
+          root.dataset.mode='spin'
+        }
+      }
+      root.style.setProperty('--turn',progress)
       angle.current.textContent = String(turn*3).padStart(3,'0')+'°'
     }
     function schedule() {
@@ -83,7 +105,7 @@ function useTurntable(track, canvas, angle) {
       window.removeEventListener('scroll',schedule)
       window.removeEventListener('resize',schedule)
       motion.removeEventListener('change',schedule)
-      for (const image of sheets) if (image) image.onload = image.onerror = null
+      for (const image of sheets.values()) if (image) image.onload = image.onerror = null
     }
   },[track,canvas,angle])
 }
@@ -108,6 +130,7 @@ export default function Runway({lang,piece}) {
   }
 
   return <section ref={track} className="runway" aria-label={piece.name}>
+    <link rel="preload" href="/turn/loop.webp" as="image" media="(prefers-reduced-motion: no-preference)"/>
     <div className="runway-scene">
       <div className="runway-brand" lang="en" dir="ltr" aria-hidden="true">ARENA</div>
       <div className="runway-portrait">
@@ -120,7 +143,7 @@ export default function Runway({lang,piece}) {
       <div className="runway-copy">
         <div className="runway-caption" dir="ltr">
           <div lang="en">
-            <small>WINTER 27</small>
+            <small>WINTER 27 <b>{formatPrice(price,lang)}</b></small>
             <h1>QUARTER ZIP</h1>
           </div>
           <a href="#fit" onClick={showFit} className="runway-shortcut" aria-label={ar?'اختار مقاسك':'Choose size'}>
@@ -141,6 +164,7 @@ export default function Runway({lang,piece}) {
     <div className="runway-distance" aria-hidden="true"/>
     <div className="runway-shop" id="fit" tabIndex={-1}>
       <div className="runway-item">
+        <Save slug={piece.slug} name={piece.name} lang={lang}/>
         <h2 dir="auto">{piece.name}</h2>
         <b>{formatPrice(price,lang)}</b>
       </div>
@@ -148,6 +172,8 @@ export default function Runway({lang,piece}) {
         <span>{ar?'نبيتي · قصّة مريحة':'Burgundy · Relaxed fit'}</span>
         <Link href={href}>{ar?'الصور الأصلية والتفاصيل':'Original photos & details'}</Link>
       </div>
+      <Fit lang={lang} preview={piece.preview} guide={piece.guide} sizes={piece.sizes} choose={size=>select(piece.sizes.find(v=>v.size===size)?.sku)}/>
+      {variant && !piece.preview && variant.stock<=LOW_STOCK && <p className="stock-note low">{ar?'فاضل '+variant.stock+' بس':'Only '+variant.stock+' left'}</p>}
       <div className="runway-sizes" role="group" aria-label={ar?'المقاس':'Size'} dir="ltr">
         {piece.sizes.map(v=><button key={v.sku} disabled={full(v)} aria-pressed={v===variant} onClick={()=>select(v.sku)}>{v.size}</button>)}
       </div>

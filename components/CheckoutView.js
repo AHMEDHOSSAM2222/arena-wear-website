@@ -26,7 +26,7 @@ function Field({ id, label, error, hint, children }) {
   )
 }
 
-export default function CheckoutView({ lang, dict, governorates, instapay, threshold }) {
+export default function CheckoutView({ lang, dict, governorates, instapay, threshold, exchange }) {
   const cart = useCart()
   const router = useRouter()
   const [details, setDetails] = useState(null)
@@ -67,7 +67,11 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
     )
   }
 
-  const lines = priceLines(cart.items, details).filter((l) => l.available)
+  const lines = priceLines(cart.items, details)
+  if(lines.some(l=>!l.available || l.lowered))return <section className="cart-empty">
+    <p role="alert">{c.notAvailable}</p>
+    <Link className="btn btn-primary" href={`/${lang}/cart`}>{c.backToCart}</Link>
+  </section>
   const subtotal = linesTotal(lines)
   const governorate = governorates.find((g) => g.name.en === form.governorate)
   const shipping = governorate ? shippingFee(subtotal, governorate.price, threshold) : null
@@ -77,7 +81,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
 
   async function place(e) {
     e.preventDefault()
-    if (placing) return
+    if (placing || !lines.length) return
     setPlacing(true)
     setMessage('')
     try {
@@ -95,7 +99,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
       if (data.errors) {
         setErrors(Object.fromEntries(Object.keys(data.errors).map((k) => [k, true])))
         const first = Object.keys(data.errors)[0]
-        document.getElementById(`co-${first}`)?.focus()
+        requestAnimationFrame(()=>document.getElementById(`co-${first}`)?.focus())
       } else if (data.problems) {
         for (const p of data.problems) cart.setQuantity(p.sku, p.available)
         setMessage(c.notAvailable)
@@ -126,9 +130,11 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
             <Field id="co-phone" label={c.phone} error={err('phone')} hint={c.phoneHint}>
               <input id="co-phone" className="input" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value={form.phone} onChange={set('phone')} aria-invalid={Boolean(errors.phone)} aria-describedby={describedBy('phone')} required />
             </Field>
+            <details className="extra-field" open={errors.phone2 || undefined}>
+              <summary>{c.phone2}</summary>
             <Field id="co-phone2" label={c.phone2} error={err('phone2')}>
               <input id="co-phone2" className="input" type="tel" inputMode="tel" dir="ltr" value={form.phone2} onChange={set('phone2')} aria-invalid={Boolean(errors.phone2)} aria-describedby={describedBy('phone2')} />
-            </Field>
+            </Field></details>
           </div>
         </section>
 
@@ -138,19 +144,22 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
             <Field id="co-governorate" label={c.governorate} error={err('governorate')}>
               <select id="co-governorate" className="input" value={form.governorate} onChange={set('governorate')} aria-invalid={Boolean(errors.governorate)} aria-describedby={describedBy('governorate')} required>
                 <option value="">{c.chooseGovernorate}</option>
-                {governorates.map((g) => <option key={g.name.en} value={g.name.en}>{pick(g.name, lang)} — {formatPrice(g.price, lang)}</option>)}
+                {governorates.map((g) => <option key={g.name.en} value={g.name.en}>{pick(g.name, lang)} — {formatPrice(shippingFee(subtotal,g.price,threshold), lang)}</option>)}
               </select>
             </Field>
             <Field id="co-area" label={c.area} error={err('area')}>
               <input id="co-area" className="input" autoComplete="address-level2" placeholder={c.areaPlaceholder} value={form.area} onChange={set('area')} aria-invalid={Boolean(errors.area)} aria-describedby={describedBy('area')} required />
             </Field>
           </div>
+          {governorate?.estimate && <p className="eta" role="status">{governorate.estimate}</p>}
           <Field id="co-address" label={c.address} error={err('address')}>
             <textarea id="co-address" className="input" rows={2} autoComplete="street-address" placeholder={c.addressPlaceholder} value={form.address} onChange={set('address')} aria-invalid={Boolean(errors.address)} aria-describedby={describedBy('address')} required />
           </Field>
+          <details className="extra-field"><summary>{c.notes}</summary>
           <Field id="co-notes" label={c.notes}>
             <input id="co-notes" className="input" placeholder={c.notesPlaceholder} value={form.notes} onChange={set('notes')} />
           </Field>
+          </details>
           {/* Only robots fill this in. */}
           <input className="visually-hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={form.website} onChange={set('website')} />
         </section>
@@ -195,8 +204,14 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
         <div className="summary-row small"><span>{c.subtotal}</span><span>{formatPrice(subtotal, lang)}</span></div>
         <div className="summary-row small"><span>{c.shipping}</span><span>{shipping == null ? <span className="hint">{c.shippingLater}</span> : formatPrice(shipping, lang)}</span></div>
         <div className="summary-row total"><span>{c.total}</span><strong>{formatPrice(total, lang)}</strong></div>
+        {governorate && <div className="review-address" aria-live="polite">
+          <b>{pick(governorate.name,lang)} · {form.area}</b>
+          <div>{form.address}</div><bdi>{form.phone}</bdi>
+          <button type="button" className="link-button" onClick={()=>document.getElementById('co-address').focus()}>{lang==='ar'?'عدّل العنوان':'Edit address'}</button>
+        </div>}
         {message && <p className="form-message" role="alert">{message}</p>}
-        <button type="submit" className="btn btn-primary btn-block" disabled={placing || !lines.length}>{placing ? c.placing : c.place}</button>
+        <button type="submit" className="btn btn-primary btn-block" disabled={placing || !lines.length}>{placing ? c.placing : c.place+(governorate?' · '+formatPrice(total,lang):'')}</button>
+        {exchange && <p className="hint center">{exchange}</p>}
         <p className="hint center">{c.agree} <Link href={`/${lang}/policies`} className="text-link">{c.policies}</Link>.</p>
         <Link href={`/${lang}/cart`} className="text-link center-block">{c.backToCart}</Link>
       </aside>

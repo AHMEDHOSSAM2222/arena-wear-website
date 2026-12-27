@@ -1,3 +1,5 @@
+import Steps from '@/components/Steps.js'
+import {delivery,returns} from '@/lib/delivery.js'
 import Link from 'next/link'
 import CheckoutView from '@/components/CheckoutView.js'
 import { getDictionary } from '@/lib/i18n.js'
@@ -18,12 +20,14 @@ export default async function Checkout({ params }) {
   const site = getSite()
   return (
     <div className="container checkout-page">
+      <Steps lang={lang} step={1}/>
       <h1 className="page-title">{dict.checkout.title}</h1>
       {canOrder() ? (
         <CheckoutView
           lang={lang}
           dict={{ checkout: dict.checkout, cart: dict.cart, product: dict.product, order: dict.order }}
-          threshold={site.freeShippingAt} governorates={site.shipping}
+          threshold={site.freeShippingAt} governorates={site.shipping.map(g=>({...g,estimate:delivery(site,lang,g.name.en)}))}
+          exchange={returns(site,lang)}
           instapay={site.instapay || ''}
         />
       ) : (

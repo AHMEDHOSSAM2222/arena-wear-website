@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import GarmentArt from './GarmentArt.js'
 import { useCart } from './CartProvider.js'
+import { LOW_STOCK } from '../lib/catalog.js'
 import { fill } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
 import { priceLines, subtotal } from '../lib/cart.js'
@@ -12,7 +13,7 @@ import { priceLines, subtotal } from '../lib/cart.js'
 // The cart: each piece with its price now and its stock, and the total.
 // Prices are fetched fresh, so a changed price shows at once.
 
-export default function CartView({ lang, dict, threshold, canCheckout = false }) {
+export default function CartView({ lang, dict, threshold, pairs, cards, delivery, returns, preview, canCheckout = false }) {
   const cart = useCart()
   const [details, setDetails] = useState(null)
   const skus = cart.items.map((l) => l.sku).sort().join(',')
@@ -41,6 +42,9 @@ export default function CartView({ lang, dict, threshold, canCheckout = false })
 
   const lines = priceLines(cart.items, details)
   const total = subtotal(lines)
+  const inBag=new Set(lines.map(l=>l.slug))
+  const extras=[...new Set(lines.flatMap(l=>pairs[l.slug]||[]))].filter(id=>!inBag.has(id)).slice(0,2)
+  const blocked=lines.some(l=>!l.available)
 
   return (
     <div className="cart-layout">
@@ -61,6 +65,7 @@ export default function CartView({ lang, dict, threshold, canCheckout = false })
               {line.available ? (
                 <>
                   <div className="cart-line-meta">{fill(dict.cart.each, { price: formatPrice(line.price, lang) })}</div>
+                  {!preview && !line.lowered && line.stock<=LOW_STOCK && <p className="stock-note low">{fill(dict.product.onlyLeft,{n:line.stock})}</p>}
                   {line.lowered && <p className="stock-note low">{fill(dict.cart.lowered, { n: line.stock })}</p>}
                 </>
               ) : (
@@ -93,8 +98,8 @@ export default function CartView({ lang, dict, threshold, canCheckout = false })
             (lang==='ar' ? 'فاضل ' + formatPrice(threshold-total,lang) + ' للشحن المجاني' : formatPrice(threshold-total,lang)+' away from free shipping')}</p>
           <progress max={threshold} value={Math.min(total,threshold)} aria-label={dict.cart.shippingNote}/>
         </div> : <p className="hint">{dict.cart.shippingNote}</p>}
-        {canCheckout ? (
-          <Link href={`/${lang}/checkout`} className={`btn btn-primary btn-block${lines.some((l) => l.available) ? '' : ' disabled'}`} aria-disabled={!lines.some((l) => l.available)}>{dict.cart.checkout}</Link>
+        {blocked ? <p role="alert">{lang==='ar'?'احذف القطع غير المتاحة عشان تكمل الطلب':'Remove unavailable items to continue'}</p> : canCheckout ? (
+          <Link href={`/${lang}/checkout`} onClick={()=>{for(const line of lines) if(line.lowered) cart.setQuantity(line.sku,line.quantity,line.stock)}} className="btn btn-primary btn-block">{dict.cart.checkout}</Link>
         ) : (
           <>
             <button type="button" className="btn btn-primary btn-block" disabled aria-describedby="checkout-soon">{dict.cart.checkout}</button>
@@ -102,7 +107,15 @@ export default function CartView({ lang, dict, threshold, canCheckout = false })
           </>
         )}
         <Link href={`/${lang}/shop`} className="btn btn-outline btn-block">{dict.cart.continue}</Link>
+        <div className="assurance">
+          {delivery && <p>{delivery}</p>}
+          <Link href={`/${lang}/policies`}>{returns || (lang==='ar'?'الشحن والاسترجاع':'Shipping and returns')}</Link>
+        </div>
       </aside>
+      {extras.length>0 && <section className="matches">
+        <h2>{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
+        <div className="product-grid">{extras.map(id=>cards[id])}</div>
+      </section>}
     </div>
   )
 }

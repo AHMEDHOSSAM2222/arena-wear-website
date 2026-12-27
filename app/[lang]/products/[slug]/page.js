@@ -1,8 +1,11 @@
+import {complements} from '@/lib/style.js'
+import Reviews from '@/components/Reviews.js'
+import {delivery,returns} from '@/lib/delivery.js'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import ProductView from '@/components/ProductView.js'
 import { ProductGrid } from '@/components/ProductCard.js'
-import { getDictionary, pick, fill, LOCALES } from '@/lib/i18n.js'
+import { getDictionary, pick, LOCALES } from '@/lib/i18n.js'
 import { productBySlug, collectionBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
 import { getCatalog, getSite } from '@/lib/source.js'
 import { nearestPage } from '@/lib/shopify.js'
@@ -43,11 +46,9 @@ export default async function ProductPage({ params }) {
   const sizeChart = sizeChartOf(catalog, product)
   const photos = product.colors.flatMap((c) => photosFor(product, c))
   const details = pick(product.details, lang) || []
-  const perks = site.preview ? [pick(site.announcement, lang)] : [
-    fill(dict.product.deliveryLines[0], { days: pick(site.delivery, lang) }),
-    dict.product.deliveryLines[1],
-    fill(dict.product.deliveryLines[2], { n: site.exchangeDays }),
-  ]
+  const perks = [delivery(site,lang),returns(site,lang),!site.preview && dict.product.deliveryLines[1]].filter(Boolean)
+  const pair=complements(catalog,product)
+  const others=relatedProducts(catalog,product,6).filter(p=>!pair.includes(p)).slice(0,4)
 
   // What Google reads about the product: name, price, in stock or not.
   const jsonLd = {
@@ -100,9 +101,14 @@ export default async function ProductPage({ params }) {
         </details>
       </div>
 
+      {pair.length>0 && <section className="section matches">
+        <h2 className="section-title">{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
+        <ProductGrid products={pair} catalog={catalog} lang={lang}/>
+      </section>}
+      <Reviews catalog={catalog} lang={lang} slug={product.slug}/>
       <section className="section">
         <div className="section-head"><h2 className="section-title">{dict.product.related}</h2></div>
-        <ProductGrid products={relatedProducts(catalog, product, 4)} catalog={catalog} lang={lang} />
+        <ProductGrid products={others} catalog={catalog} lang={lang} />
       </section>
     </div>
   )

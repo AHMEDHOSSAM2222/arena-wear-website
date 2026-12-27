@@ -1,3 +1,4 @@
+import { Save } from './Saved.js'
 import QuickAdd from './QuickAdd.js'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -47,6 +48,7 @@ export default function ProductCard({ product, catalog, lang }) {
   const photos = photosFor(product, color)
   return (
     <article className={`product-card${available ? '' : ' sold-out'}`}>
+      <Save slug={product.slug} lang={lang} name={name}/>
       <Link href={`/${lang}/products/${product.slug}`} className="product-card-link">
         <div className="product-tile">
           <div className={`tile-view tile-front${photos.length ? ' has-photo' : ''}`}><ProductPicture product={product} catalog={catalog} color={color} label={name} /></div>
@@ -60,7 +62,7 @@ export default function ProductCard({ product, catalog, lang }) {
           </div>
         </div>
         <div className="product-card-body">
-          <h3 className="product-card-name">{name}</h3>
+          <h3 className="product-card-name" dir="auto">{name}</h3>
           <Price product={product} lang={lang} />
           <div className="swatch-row">
             {product.colors.map((c) => (

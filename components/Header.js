@@ -1,3 +1,4 @@
+import { SavedLink } from './Saved.js'
 import Link from 'next/link'
 import { pick, otherLocale, getDictionary } from '../lib/i18n.js'
 import { CartButton, LangSwitch, MobileMenu } from './HeaderParts.js'
@@ -45,6 +46,7 @@ export default function Header({ lang, site, catalog }) {
           </nav>
           <Link href={`/${lang}/shop#search`} className="icon-button search-link" aria-label={dict.nav.search}><SearchIcon /></Link>
           <LangSwitch to={other} text={dict.switchTo} short={dict.switchToShort} label={dict.switchToLabel} />
+          <SavedLink lang={lang}/>
           <CartButton lang={lang} label={dict.nav.cart} labelWithCount={dict.nav.cartWithCount} />
         </div>
       </div>

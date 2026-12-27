@@ -1,3 +1,4 @@
+import Steps from '@/components/Steps.js'
 import Link from 'next/link'
 import { getDictionary, fill, pick } from '@/lib/i18n.js'
 import { getSite } from '@/lib/source.js'
@@ -37,10 +38,12 @@ export default async function OrderPage({ params, searchParams }) {
   return (
     <div className="container order-page">
       {site.metaPixel && <PurchaseEvent order={order} />}
+      <Steps lang={lang} step={2}/>
       <div className="order-hero">
+        <div className="receipt-number" dir="ltr">{order.number}</div>
         <p className="eyebrow">{fill(dict.order.keep, { number: order.number })}</p>
         <h1 className="page-title">{fill(dict.order.title, { name: firstName })}</h1>
-        <p className="lead">{fill(dict.order.placed, { number: order.number })} {fill(dict.order.next, { days: pick(site.delivery, lang) })}</p>
+        <p className="lead">{fill(dict.order.placed, { number: order.number })} {pick(site.delivery,lang) && fill(dict.order.next, { days: pick(site.delivery, lang) })}</p>
         {order.payment.method === 'INSTAPAY' && <p className="lead">{fill(dict.order.instapayCheck, { reference: order.payment.reference })}</p>}
         <div className="order-actions">
           {chat && (

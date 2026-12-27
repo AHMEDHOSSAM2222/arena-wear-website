@@ -29,3 +29,13 @@ for (let n=0; n<10; n++){
   await sheet.webp({quality:88,alphaQuality:85}).toFile(`public/turn/${n}.webp`)
   if (!n) await sheet.extract({left:0,top:0,width,height}).webp({quality:92}).toFile('public/turn/front.webp')
 }
+
+// One compact 30-view loop while the higher-resolution sheets are in flight.
+const tiles=[]
+for(let i=0;i<30;i++){
+  const input=await sharp('public/turn/'+Math.floor(i/3)+'.webp')
+    .extract({left:0,top:(i%3)*height,width,height}).resize(160,254).png().toBuffer()
+  tiles.push({input,left:(i%6)*160,top:Math.floor(i/6)*254})
+}
+await sharp({create:{width:960,height:1270,channels:4,background:'#00000000'}})
+  .composite(tiles).webp({quality:71,alphaQuality:72}).toFile('public/turn/loop.webp')
