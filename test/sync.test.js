@@ -52,6 +52,23 @@ test('a good catalog is accepted and tidied', () => {
   assert.equal(site.metaPixel, null)
 })
 
+test('a product in several collections, and a size chart that is a picture', () => {
+  const CHART = `/media/${'b'.repeat(64)}.png`
+  const body = payload()
+  body.catalog.collections.push({ slug: 'winter', name: { en: 'Winter' } }, { slug: 'men', name: { en: 'Men' } })
+  body.catalog.products[0].collections = ['hoodies', 'men', 'gone', 'men']
+  body.catalog.sizeCharts.tops = { name: 'Tops', columns: [], rows: {}, image: CHART }
+  const { catalog, media } = checkPayload(body)
+  assert.equal(catalog.products[0].collection, 'hoodies')
+  assert.deepEqual(catalog.products[0].collections, ['hoodies', 'men'], 'only ones that exist, once each')
+  assert.equal(catalog.sizeCharts.tops.image, CHART)
+  assert.ok(media.includes(CHART.slice(7)), 'the picture has to be here before the catalog is saved')
+  body.catalog.sizeCharts.tops.image = 'https://evil.example/x.png'
+  assert.throws(() => checkPayload(body), SyncError)
+  // An older Arena sends one collection.
+  assert.deepEqual(checkPayload(payload()).catalog.products[0].collections, ['hoodies'])
+})
+
 test('opening the website and the Meta Pixel ID come from Arena', () => {
   const body = payload()
   Object.assign(body.site, { open: true, metaPixel: '1234567890123456' })
