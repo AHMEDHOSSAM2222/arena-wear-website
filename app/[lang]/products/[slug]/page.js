@@ -46,12 +46,13 @@ export default async function ProductPage({ params }) {
   const sizeChart = sizeChartOf(catalog, product)
   const photos = product.colors.flatMap((c) => photosFor(product, c))
   const others = relatedProducts(catalog, product, 4)
-  // The imported winter sweatshirts have separate product pages per colour.
+  // The winter sweatshirts have a page of their own for each colour, as on
+  // Shopify: each page's swatches lead to the others.
   const group = [
     ['half-zipper-hoodie', 'burgundy-quarter-zipper-sweatshirt', 'off-white-quarter-zipper'],
     ['round-hoodie', 'burgundy-round-hoodie', 'off-white-round-hoodie'],
   ].find((slugs) => slugs.includes(slug))
-  const siblings = product.preview && group ? group.map((id) => productBySlug(catalog, id))
+  const siblings = group ? group.map((id) => productBySlug(catalog, id))
     .filter(Boolean).map((p) => ({ slug: p.slug, ...catalog.colors[defaultColor(p)] })) : []
 
   // Each colour's poster, opening on the photo its card shows.
