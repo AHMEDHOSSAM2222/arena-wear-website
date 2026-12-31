@@ -13,7 +13,7 @@ export default async function Track({ params }) {
   const dict = getDictionary(lang)
   return (
     <div className="container text-page track-page">
-      <h1 className="page-title">{dict.track.title}</h1>
+      <h1 className="wall-title">{dict.track.title}</h1>
       <p className="lead">{dict.track.intro}</p>
       <TrackView lang={lang} dict={{ track: dict.track, order: dict.order, checkout: dict.checkout, product: dict.product }} />
     </div>

@@ -54,7 +54,7 @@ export default function SizeFinder({ dict: d, variants, onChoose }) {
 
   return (
     <>
-      <button className="find-size" type="button" onClick={() => dialog.current.showModal()}>{d.open}</button>
+      <button className="text-link find-size" type="button" onClick={() => dialog.current.showModal()}>{d.open}</button>
       <dialog className="finder" ref={dialog} aria-labelledby="finder-title" onClick={(e) => { if (e.target === dialog.current) dialog.current.close() }}>
         <div className="finder-body">
           <button className="icon-button dismiss" aria-label={d.close} onClick={() => dialog.current.close()}><CloseIcon /></button>
@@ -89,7 +89,7 @@ export default function SizeFinder({ dict: d, variants, onChoose }) {
               ))}
             </div>
             <div className="fit-note" aria-live="polite"><strong>{size}</strong> {d.sits[offset(shown)]} {shape.length && d.sits[shape.length]}</div>
-            <button className="buy-button" disabled={!available} onClick={() => { onChoose(size); dialog.current.close() }}>
+            <button className="btn btn-primary btn-block" disabled={!available} onClick={() => { onChoose(size); dialog.current.close() }}>
               {fill(available ? d.choose : d.soldOut, { size })}
             </button>
           </div>

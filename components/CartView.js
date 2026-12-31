@@ -34,7 +34,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
   if (cart.items.length === 0) {
     return (
       <>
-        <div className="cart-empty">
+        <div className="sheet cart-empty">
           <p>{dict.cart.empty}</p>
           <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.cart.continue}</Link>
         </div>
@@ -51,7 +51,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
 
   return (
     <div className="cart-layout">
-      <ul className="cart-lines">
+      <ul className="sheet cart-lines">
         {lines.map((line) => (
           <li key={line.sku} className={`cart-line${line.available ? '' : ' unavailable'}`}>
             <Link href={line.slug ? `/${lang}/products/${line.slug}` : `/${lang}/shop`} className="cart-thumb" tabIndex={-1} aria-hidden="true">
@@ -91,7 +91,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
         ))}
       </ul>
 
-      <aside className="cart-summary" aria-label={dict.cart.subtotal}>
+      <aside className="sheet cart-summary" aria-label={dict.cart.subtotal}>
         <div className="summary-row">
           <span>{dict.cart.subtotal}</span>
           <strong>{formatPrice(total, lang)}</strong>
@@ -116,7 +116,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
         </div>
       </aside>
       {extras.length>0 && <section className="matches">
-        <h2>{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
+        <h2 className="wall-title">{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
         <div className="product-grid">{extras.map(id=>cards[id])}</div>
       </section>}
     </div>

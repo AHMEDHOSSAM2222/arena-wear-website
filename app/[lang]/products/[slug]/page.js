@@ -7,6 +7,9 @@ import { getDictionary, pick, LOCALES } from '@/lib/i18n.js'
 import { productBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
 import { getCatalog, getSite } from '@/lib/source.js'
 import { nearestPage } from '@/lib/shopify.js'
+import { picturesOf } from '@/lib/pictures.js'
+import { posterPhoto, posterWords, productPaper, wordSize } from '@/lib/poster.js'
+import { bottoms } from '@/lib/style.js'
 import { siteUrl } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
@@ -51,6 +54,15 @@ export default async function ProductPage({ params }) {
   const siblings = product.preview && group ? group.map((id) => productBySlug(catalog, id))
     .filter(Boolean).map((p) => ({ slug: p.slug, ...catalog.colors[defaultColor(p)] })) : []
 
+  // Each colour's poster, opening on the photo its card shows.
+  const words = posterWords(product.name, lang, product.colors.map((c) => palette[c]?.name))
+  const looks = Object.fromEntries(await Promise.all(product.colors.map(async (c) => {
+    const pictures = await picturesOf(product, c)
+    const front = posterPhoto(pictures, bottoms(product))
+    const slides = front ? [front, ...pictures.filter((p) => p !== front)] : []
+    return [c, { slides, words, size: wordSize(words), paper: productPaper(palette[c]?.hex, front?.cut?.glow) }]
+  })))
+
   // What Google reads about the product: name, price, in stock or not.
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -70,11 +82,12 @@ export default async function ProductPage({ params }) {
   }
 
   return (
-    <div className="product-page">
+    <div className="product-page container">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <ProductView
         key={product.slug}
         product={product}
+        looks={looks}
         palette={palette}
         siblings={siblings}
         sizeChart={sizeChart}
@@ -86,8 +99,8 @@ export default async function ProductPage({ params }) {
       />
 
       <Reviews catalog={catalog} lang={lang} slug={product.slug}/>
-      {others.length > 0 && <section className="container related">
-        <div className="section-head"><h2 className="section-title">{dict.product.related}</h2></div>
+      {others.length > 0 && <section className="related">
+        <h2 className="wall-title">{dict.product.related}</h2>
         <ProductGrid products={others} catalog={catalog} lang={lang} />
       </section>}
     </div>

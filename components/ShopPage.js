@@ -20,8 +20,7 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
 
   return (
     <div className="container shop">
-      <h1 className="visually-hidden">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
-      <p className="shop-slogan" lang="en" dir="ltr">NO LIMITS JUST ARENA</p>
+      <h1 className="wall-title">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
       <div className="shop-layout">
         <ShopControls
           basePath={basePath}
@@ -37,7 +36,7 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
           {count ? (
             <ProductGrid showRatings products={products} catalog={catalog} lang={lang} />
           ) : (
-            <div className="empty-state">
+            <div className="sheet empty-state">
               <p>{dict.shop.noResults}</p>
               <p className="hint">{dict.shop.noResultsHint}</p>
               <Link href={basePath} className="btn btn-outline">{dict.shop.clear}</Link>

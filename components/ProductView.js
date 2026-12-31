@@ -21,13 +21,13 @@ import { track, CURRENCY } from '../lib/pixel.js'
 
 const VIEWS = ['front', 'back', 'detail']
 
-// The chosen colour's photos, or the drawings when it has none.
-function Gallery({ product, color, colorHex, name, dict }) {
+// The chosen colour's photos on its poster, or the drawings when it has none.
+// `look` is the poster: { paper, words, slides: [{ src, cut }] }.
+function Gallery({ product, look, colorHex, name, lang, dict, children }) {
   const strip = useRef(null)
   const thumbs = useRef(null)
   const [active, setActive] = useState(0)
-  const photos = photosFor(product, color)
-  const slides = photos.length ? photos.map((src) => ({ src })) : VIEWS.map((view) => ({ view }))
+  const slides = look.slides.length ? look.slides : VIEWS.map((view) => ({ view }))
   function show(i) {
     const el = strip.current
     const index = (i + slides.length) % slides.length
@@ -44,24 +44,32 @@ function Gallery({ product, color, colorHex, name, dict }) {
       if (thumb) row.scrollTo({ left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2 })
     }
   }
+  const drawing = (view, label) => <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={view} wide={product.wide} label={label} />
 
   return (
     <div className="gallery">
-      <div className="gallery-stage">
-        <div className="gallery-strip" ref={strip} onScroll={onScroll} tabIndex={0} aria-label={name}>
-          {slides.map((s, i) => {
-            const label = s.view ? fill(dict.imageOf, { name, view: dict.views[s.view] }) : fill(dict.photoCount, { i: i + 1, n: slides.length })
-            return (
-              <div className="gallery-slide" key={i}>
-                {s.src ? <Image src={s.src} alt={label} fill sizes="(min-width: 900px) 45vw, 100vw" preload={i === 0} /> : <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={s.view} wide={product.wide} label={label} />}
-              </div>
-            )
-          })}
+      <div className={`poster on-${look.paper}`}>
+        <div className="poster-sheet">
+          <span className="poster-word" aria-hidden="true" lang={lang} style={{ '--word': look.size }}>
+            {look.words.map((word) => <span key={word}>{word}</span>)}
+          </span>
+          <div className="gallery-strip" ref={strip} onScroll={onScroll} tabIndex={0} aria-label={name}>
+            {slides.map((s, i) => {
+              const label = s.view ? fill(dict.imageOf, { name, view: dict.views[s.view] }) : fill(dict.photoCount, { i: i + 1, n: slides.length })
+              const place = !s.cut ? 'whole' : s.cut.side ? 'close' : s.cut.top ? 'from-top' : ''
+              return (
+                <div className={`gallery-slide ${place}`} key={i}>
+                  {s.view ? drawing(s.view, label) : <Image src={s.cut?.src || s.src} alt={label} fill sizes="(min-width: 900px) 55vw, 100vw" preload={i === 0} />}
+                </div>
+              )
+            })}
+          </div>
+          {slides.length > 1 && <>
+            <button type="button" className="turn prev" onClick={() => show(active - 1)} aria-label={dict.previousPhoto}><ChevronIcon /></button>
+            <button type="button" className="turn next" onClick={() => show(active + 1)} aria-label={dict.nextPhoto}><ChevronIcon /></button>
+          </>}
         </div>
-        {slides.length > 1 && <>
-          <button className="icon-button prev" onClick={() => show(active - 1)} aria-label={dict.previousPhoto}><ChevronIcon /></button>
-          <button className="icon-button next" onClick={() => show(active + 1)} aria-label={dict.nextPhoto}><ChevronIcon /></button>
-        </>}
+        {children}
       </div>
       {slides.length > 1 && <div className="gallery-thumbs" ref={thumbs}>
         {slides.map((s, i) => (
@@ -73,7 +81,7 @@ function Gallery({ product, color, colorHex, name, dict }) {
             aria-current={i === active}
             onClick={() => show(i)}
           >
-            {s.src ? <Image src={s.src} alt="" fill sizes="80px" /> : <GarmentArt kind={product.kind} color={colorHex} print={product.print} view={s.view} wide={product.wide} label="" />}
+            {s.src ? <Image src={s.src} alt="" fill sizes="80px" /> : drawing(s.view, '')}
           </button>
         ))}
       </div>}
@@ -112,7 +120,7 @@ function Detail({ icon, title, children }) {
   )
 }
 
-export default function ProductView({ product, palette, siblings, sizeChart, lang, dict, initialColor, shipping, policy }) {
+export default function ProductView({ product, looks, palette, siblings, sizeChart, lang, dict, initialColor, shipping, policy }) {
   const cart = useCart()
   const router = useRouter()
   const d = dict.product
@@ -174,41 +182,29 @@ export default function ProductView({ product, palette, siblings, sizeChart, lan
   }
 
   const addButton = (
-    <button type="button" className="buy-button add-button" disabled={!stock || !cart.ready} onClick={() => add()}>
+    <button type="button" className="btn btn-primary add-button" disabled={!stock || !cart.ready} onClick={() => add()}>
       <BagPlusIcon width={20} height={20} />{buttonText}
     </button>
   )
 
   return (
     <div className="product-top">
-      <Gallery key={color} product={product} color={color} colorHex={palette[color]?.hex} name={name} dict={d} />
-      <div className="product-copy">
-        <div className="product-heading">
-          <p className="brand-label" lang="en">ARENA WEAR</p>
-          <div className="title-row">
-            <h1 dir="auto" className="product-title">{name}</h1>
-            <Save lang={lang} slug={product.slug} name={name} />
-          </div>
-        </div>
-        <div className="product-details">
-          <div className="description">
-            {paragraphs.map((text, i) => <p key={i}>{text}</p>)}
-            {details?.length > 0 && <ul>{details.map((text) => <li key={text}>{text}</li>)}</ul>}
-          </div>
-          <Detail title={d.shipping} icon={<TruckIcon />}>{shipping && <p>{shipping}</p>}{policyLink}</Detail>
-          {sizeChart && <Detail title={d.sizeChart} icon={<PantsIcon />}>
-            <SizeChart chart={sizeChart} sizes={sizes} dict={dict.sizeChart} lang={lang} />
-          </Detail>}
-          <Detail title={d.policies} icon={<LockIcon />}>{policy && <p>{policy}</p>}{policyLink}</Detail>
-        </div>
-      </div>
-
-      <div className="product-options">
-        <div className="price" aria-live="polite">
+      <Gallery key={color} product={product} look={looks[color]} colorHex={palette[color]?.hex} name={name} lang={lang} dict={d}>
+        {stock > 0 && <span className="sticker" aria-hidden="true">
           {shownPrice}
+          {product.compareAtPrice > price && <s>{formatPrice(product.compareAtPrice, lang)}</s>}
+        </span>}
+      </Gallery>
+      <div className="sheet product-sheet">
+        <div className="title-row">
+          <h1 dir="auto" className="product-title">{name}</h1>
+          <Save lang={lang} slug={product.slug} name={name} />
+        </div>
+        <div className="price" aria-live="polite">
+          <span className="price-now">{shownPrice}</span>
           {product.compareAtPrice > price && <s className="price-was">{formatPrice(product.compareAtPrice, lang)}</s>}
         </div>
-        <p className="color-name"><span>{d.color}</span> <bdi>{colorName}</bdi></p>
+        <p className="label">{d.color}: <bdi>{colorName}</bdi></p>
         <div className="swatches">
           {siblings.length > 1 ? siblings.map((item) => (
             <Link key={item.slug} href={`/${lang}/products/${item.slug}`} className="swatch" aria-label={pick(item.name, lang)}
@@ -218,10 +214,6 @@ export default function ProductView({ product, palette, siblings, sizeChart, lan
               aria-pressed={color === c} aria-label={pick(palette[c]?.name, lang)} onClick={() => { setColor(c); choose(null) }} />
           ))}
         </div>
-        {photo && <div className="color-photo">
-          <p className="label">{d.color} <span>{colorName}</span></p>
-          <Image src={photo} width={56} height={56} alt={colorName} />
-        </div>}
         <fieldset ref={choices}>
           <legend className="label">{d.size}</legend>
           <div className="sizes">
@@ -242,10 +234,21 @@ export default function ProductView({ product, palette, siblings, sizeChart, lan
           </div>
           {addButton}
         </div>
-        <button className="buy-button buy-now" type="button" onClick={() => add(true)} disabled={!stock || !cart.ready}>{d.buyNow}</button>
+        <button className="btn btn-dark btn-block" type="button" onClick={() => add(true)} disabled={!stock || !cart.ready}>{d.buyNow}</button>
         <p className={`stock-note${!stock ? ' out' : low ? ' low' : ''}`} aria-live="polite">
           {!stock ? d.soldOut : !low ? d.inStock : product.preview || !size ? d.lowStock : fill(d.onlyLeft, { n: stock })}
         </p>
+        <div className="description">
+          {paragraphs.map((text, i) => <p key={i}>{text}</p>)}
+          {details?.length > 0 && <ul>{details.map((text) => <li key={text}>{text}</li>)}</ul>}
+        </div>
+        <div className="product-details">
+          <Detail title={d.shipping} icon={<TruckIcon />}>{shipping && <p>{shipping}</p>}{policyLink}</Detail>
+          {sizeChart && <Detail title={d.sizeChart} icon={<PantsIcon />}>
+            <SizeChart chart={sizeChart} sizes={sizes} dict={dict.sizeChart} lang={lang} />
+          </Detail>}
+          <Detail title={d.policies} icon={<LockIcon />}>{policy && <p>{policy}</p>}{policyLink}</Detail>
+        </div>
       </div>
       {sticky && <div className="sticky-buy">
         {photo && <Image src={photo} width={46} height={56} alt="" />}

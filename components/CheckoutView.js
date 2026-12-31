@@ -60,7 +60,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
   if (!cart.ready || details === null) return <p className="cart-loading">{dict.cart.loading}</p>
   if (!cart.items.length) {
     return (
-      <div className="cart-empty">
+      <div className="sheet cart-empty">
         <p>{c.empty}</p>
         <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.cart.emptyCta}</Link>
       </div>
@@ -68,7 +68,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
   }
 
   const lines = priceLines(cart.items, details)
-  if(lines.some(l=>!l.available || l.lowered))return <section className="cart-empty">
+  if(lines.some(l=>!l.available || l.lowered))return <section className="sheet cart-empty">
     <p role="alert">{c.notAvailable}</p>
     <Link className="btn btn-primary" href={`/${lang}/cart`}>{c.backToCart}</Link>
   </section>
@@ -121,7 +121,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
   return (
     <form className="checkout" onSubmit={place} noValidate>
       <div className="checkout-main">
-        <section className="co-section">
+        <section className="sheet co-section">
           <h2>{c.contact}</h2>
           <Field id="co-name" label={c.name} error={err('name')}>
             <input id="co-name" className="input" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={Boolean(errors.name)} aria-describedby={describedBy('name')} required />
@@ -138,7 +138,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
           </div>
         </section>
 
-        <section className="co-section">
+        <section className="sheet co-section">
           <h2>{c.delivery}</h2>
           <div className="co-row">
             <Field id="co-governorate" label={c.governorate} error={err('governorate')}>
@@ -164,7 +164,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
           <input className="visually-hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={form.website} onChange={set('website')} />
         </section>
 
-        <section className="co-section">
+        <section className="sheet co-section">
           <h2 id="co-paymentMethod" tabIndex={-1}>{c.payment}</h2>
           <div className="pay-options" role="radiogroup" aria-labelledby="co-paymentMethod">
             <label className={`pay-option${form.paymentMethod === 'COD' ? ' selected' : ''}`}>
@@ -187,7 +187,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
         </section>
       </div>
 
-      <aside className="checkout-summary" aria-label={c.summary}>
+      <aside className="sheet checkout-summary" aria-label={c.summary}>
         <h2>{c.summary}</h2>
         <ul className="co-lines">
           {lines.map((l) => (

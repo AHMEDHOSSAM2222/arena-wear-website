@@ -24,8 +24,8 @@ export default async function OrderPage({ params, searchParams }) {
   const found = findOrder(decodeURIComponent(number))
   if (!found || !t || found.token !== t) {
     return (
-      <div className="container text-page not-found">
-        <h1 className="page-title">{dict.order.notFound}</h1>
+      <div className="container not-found">
+        <h1 className="wall-title">{dict.order.notFound}</h1>
         <Link href={`/${lang}/track`} className="btn btn-primary">{dict.order.track}</Link>
       </div>
     )
@@ -39,10 +39,10 @@ export default async function OrderPage({ params, searchParams }) {
     <div className="container order-page">
       {site.metaPixel && <PurchaseEvent order={order} />}
       <Steps lang={lang} step={2}/>
-      <div className="order-hero">
+      <div className="sheet order-hero">
         <div className="receipt-number" dir="ltr">{order.number}</div>
         <p className="eyebrow">{fill(dict.order.keep, { number: order.number })}</p>
-        <h1 className="page-title">{fill(dict.order.title, { name: firstName })}</h1>
+        <h1 className="wall-title">{fill(dict.order.title, { name: firstName })}</h1>
         <p className="lead">{fill(dict.order.placed, { number: order.number })} {pick(site.delivery,lang) && fill(dict.order.next, { days: pick(site.delivery, lang) })}</p>
         {order.payment.method === 'INSTAPAY' && <p className="lead">{fill(dict.order.instapayCheck, { reference: order.payment.reference })}</p>}
         <div className="order-actions">
@@ -53,11 +53,11 @@ export default async function OrderPage({ params, searchParams }) {
         </div>
       </div>
       <div className="order-grid">
-        <section className="order-card">
+        <section className="sheet order-card">
           <OrderStatus order={order} dict={dict} />
           <p className="hint">{dict.order.deliverTo}: {lang === 'ar' ? order.customer.governorateAr : order.customer.governorate} · {order.customer.area}</p>
         </section>
-        <section className="order-card">
+        <section className="sheet order-card">
           <h2 className="order-card-title">{dict.order.details}</h2>
           <OrderLines order={order} dict={dict} lang={lang} />
         </section>

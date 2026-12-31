@@ -3,14 +3,8 @@
 
 const base = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false }
 
-export const BagIcon = (p) => (
-  <svg {...base} strokeWidth={2} {...p}><rect x="4" y="7.5" width="16" height="13" rx="2.5" /><path d="M8.5 7.5v-1a3.5 3.5 0 0 1 7 0v1" /></svg>
-)
 export const BagPlusIcon = (p) => (
   <svg {...base} strokeWidth={2} {...p}><path d="M12 20H6.5A2.5 2.5 0 0 1 4 17.5V10a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 10v2M8.5 7.5v-1a3.5 3.5 0 0 1 7 0v1M18.5 15v6M15.5 18h6" /></svg>
-)
-export const UserIcon = (p) => (
-  <svg {...base} strokeWidth={2} {...p}><circle cx="12" cy="7.5" r="3.5" /><path d="M5.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5Z" /></svg>
 )
 export const PlusIcon = (p) => (
   <svg {...base} strokeWidth={2.4} {...p}><path d="M12 5v14M5 12h14" /></svg>

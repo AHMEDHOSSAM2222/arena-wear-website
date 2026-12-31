@@ -21,7 +21,7 @@ export default function Footer({ lang, site, catalog }) {
           <nav className="footer-cols" aria-label={dict.nav.menu}>
             <div>
               <h2>{dict.nav.collections}</h2>
-              <ul>{catalog.collections.slice(0, 2).map((c) => <li key={c.slug}><Link href={`/${lang}/collections/${c.slug}`}>{pick(c.name, lang)}</Link></li>)}</ul>
+              <ul>{catalog.collections.slice(0, 4).map((c) => <li key={c.slug}><Link href={`/${lang}/collections/${c.slug}`}>{pick(c.name, lang)}</Link></li>)}</ul>
             </div>
             <div>
               <h2>{dict.footer.help}</h2>

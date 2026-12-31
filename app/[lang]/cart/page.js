@@ -1,7 +1,7 @@
 import Steps from '@/components/Steps.js'
 import Link from 'next/link'
 import { isInStock } from '@/lib/catalog.js'
-import ProductCard, { ProductGrid } from '@/components/ProductCard.js'
+import { ProductGrid, productCards } from '@/components/ProductCard.js'
 import {getCatalog} from '@/lib/source.js'
 import {complements} from '@/lib/style.js'
 import {delivery,returns} from '@/lib/delivery.js'
@@ -26,17 +26,17 @@ export default async function Cart({ params }) {
   const suggestions = catalog.products.filter(isInStock).slice(0, 4)
   const pairs=Object.fromEntries(catalog.products.map(p=>[p.slug,complements(catalog,p).map(r=>r.slug)]))
   const ids=new Set(Object.values(pairs).flat())
-  const cards=Object.fromEntries(catalog.products.filter(p=>ids.has(p.slug)).map(p=>[p.slug,
-    <ProductCard key={p.slug} product={p} catalog={catalog} lang={lang}/>]))
+  const posters=await productCards(catalog.products.filter(p=>ids.has(p.slug)),{catalog,lang})
+  const cards=Object.fromEntries(posters.map(card=>[card.key,card]))
   return (
     <div className="container cart-page">
       <Steps lang={lang} step={0}/>
-      <h1 className="page-title">{dict.cart.title}</h1>
+      <h1 className="wall-title">{dict.cart.title}</h1>
       <CartView recommendations={suggestions.length > 0 && (
         <section className="cart-suggestions">
           <div className="section-head">
-            <h2>{dict.product.related}</h2>
-            <Link href={`/${lang}/shop`}>{dict.home.viewAll}</Link>
+            <h2 className="wall-title">{dict.product.related}</h2>
+            <Link href={`/${lang}/shop`} className="btn btn-dark">{dict.home.viewAll}</Link>
           </div>
           <ProductGrid products={suggestions} catalog={catalog} lang={lang} />
         </section>
