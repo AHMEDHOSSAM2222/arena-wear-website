@@ -180,7 +180,12 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 .hero-season p { margin-block: 14px 20px; font-size: clamp(15px, 3.3cqw, 21px); max-width: 24em; }
 .hero-season .btn { margin-top: auto; }
 .without-second .hero-first { width: 96%; }
-.without-second .hero-season { top: 46%; }
+/* Before any photo has arrived the poster is wide, and the words lower. */
+@media (min-width: 750px) {
+  .without-second .hero-season { top: 46%; }
+  .without-second .hero-first .hero-words { font-size: 23cqw; }
+  .without-second .hero-first .hero-words:lang(ar) { font-size: 18cqw; }
+}
 .wall-section { padding-block: clamp(44px, 6vw, 96px) 20px; }
 .wall-section .wall-title { margin-bottom: clamp(20px, 2.4vw, 36px); }
 .view-all { margin-top: 30px; }
@@ -212,6 +217,7 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
   .hero-second img { height: 146%; top: 7%; left: 50%; }
   .hero-second .sticker { top: auto; bottom: 8%; }
   .hero-season { inset-inline-start: 1%; top: 65%; width: 49%; height: 32%; }
+  .without-second .hero-season { width: 98%; }
   .hero-season .poster-sheet { padding: 10%; }
   .hero-season h2 { font-size: 17cqw; }
   .hero-season p { margin-block: 10px; font-size: 14px; line-height: 1.35; }
