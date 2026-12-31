@@ -1,27 +1,60 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCart } from './CartProvider.js'
-import { BagIcon, MenuIcon, CloseIcon } from './Icons.js'
+import { MenuIcon, CloseIcon, PlusIcon } from './Icons.js'
 import { LOCALE_COOKIE, localizedPath } from '../lib/i18n.js'
 
-// The bits of the header that react to the visitor: the cart count, the
-// language switch (same page, other language) and the phone menu.
+// The parts of the header that react to the visitor: the messages taking
+// turns, the bar that hides while reading down, the menu, and the bag.
+
+export function Announcements({ messages }) {
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    if (messages.length < 2) return undefined
+    const timer = setInterval(() => setShown((i) => (i + 1) % messages.length), 4000)
+    return () => clearInterval(timer)
+  }, [messages.length])
+  return (
+    <div className="announcement">
+      {messages.map((m, i) => <p key={i} aria-hidden={i !== shown} className={i === shown ? 'shown' : ''}>{m}</p>)}
+    </div>
+  )
+}
+
+// The bar goes away while reading down and comes back on the way up.
+export function HeaderShell({ children }) {
+  const pathname = usePathname()
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) <= 6 && y >= 60) return
+      setHidden(y >= 60 && y > last)
+      last = y
+    }
+    setHidden(false)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [pathname])
+  return <header className={`site-header${hidden ? ' hidden' : ''}`}>{children}</header>
+}
 
 export function CartButton({ lang, label, labelWithCount }) {
-  const { count, ready } = useCart()
+  const { count, ready, openCart } = useCart()
   const shown = ready ? count : 0
   return (
-    <Link href={`/${lang}/cart`} className="icon-button cart-button" aria-label={shown ? labelWithCount.replace('{n}', shown) : label}>
-      <BagIcon />
-      {shown > 0 && <span className="cart-count" aria-hidden="true">{shown > 99 ? '99+' : shown}</span>}
+    <Link href={`/${lang}/cart`} className="cart-button" aria-label={shown ? labelWithCount.replace('{n}', shown) : label}
+      onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && openCart()) e.preventDefault() }}>
+      {label} <span className={shown ? 'cart-count full' : 'cart-count'}>{shown > 99 ? '99+' : shown}</span>
     </Link>
   )
 }
 
-export function LangSwitch({ to, text, short, label }) {
+export function LangSwitch({ to, text, label }) {
   const pathname = usePathname()
   const href = localizedPath(pathname, to)
   // A full page load, so the page turns to the other direction cleanly;
@@ -30,48 +63,36 @@ export function LangSwitch({ to, text, short, label }) {
     document.cookie = `${LOCALE_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`
     e.currentTarget.href = href + window.location.search
   }
-  return (
-    <a href={href} hrefLang={to} lang={to} className="lang-switch" onClick={remember} aria-label={label}>
-      <span className="lang-long">{text}</span>
-      <span className="lang-short" aria-hidden="true">{short}</span>
-    </a>
-  )
+  return <a href={href} hrefLang={to} lang={to} className="lang-switch" onClick={remember} aria-label={label}>{text}</a>
 }
 
-export function MobileMenu({ dict, links, collections }) {
-  const [open, setOpen] = useState(false)
+export function Menu({ dict, home, collections, more, language }) {
+  const panel = useRef(null)
   const pathname = usePathname()
-  useEffect(() => { setOpen(false) }, [pathname])
-  useEffect(() => {
-    if (!open) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('keydown', onKey)
-    document.body.classList.add('no-scroll')
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.classList.remove('no-scroll')
-    }
-  }, [open])
-
+  const close = () => panel.current.close()
+  useEffect(() => { close() }, [pathname])
   return (
     <>
-      <button type="button" className="icon-button menu-button" aria-label={dict.openMenu} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
+      <button type="button" className="icon-button" aria-label={dict.openMenu} aria-haspopup="dialog" aria-controls="menu" onClick={() => panel.current.showModal()}>
         <MenuIcon />
       </button>
-      <div className={`drawer-backdrop${open ? ' open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
-      <nav id="mobile-menu" className={`drawer drawer-start${open ? ' open' : ''}`} aria-label={dict.menu} aria-hidden={!open} inert={!open}>
-        <div className="drawer-head">
-          <span className="drawer-title">{dict.menu}</span>
-          <button type="button" className="icon-button" aria-label={dict.closeMenu} onClick={() => setOpen(false)}><CloseIcon /></button>
-        </div>
-        <ul className="drawer-links">
-          {links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}
-        </ul>
-        <div className="drawer-section-title">{dict.collections}</div>
-        <ul className="drawer-links small">
-          {collections.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}
-        </ul>
-      </nav>
+      <dialog id="menu" ref={panel} className="drawer menu" aria-label={dict.menu}
+        onClick={(e) => { if (e.target === panel.current) close() }}>
+        <nav className="drawer-content">
+          <button type="button" className="icon-button menu-close" aria-label={dict.closeMenu} onClick={close}><CloseIcon /></button>
+          <div className="menu-main">
+            <Link href={home} onClick={close}>{dict.home}</Link>
+            <details open>
+              <summary>{dict.collections}<PlusIcon width={16} height={16} /></summary>
+              <ul>{collections.map((c) => <li key={c.href}><Link href={c.href} onClick={close}>{c.label}</Link></li>)}</ul>
+            </details>
+          </div>
+          <ul className="menu-more">
+            {more.map((l) => <li key={l.href}><Link href={l.href} onClick={close}>{l.label}</Link></li>)}
+          </ul>
+          <LangSwitch {...language} />
+        </nav>
+      </dialog>
     </>
   )
 }

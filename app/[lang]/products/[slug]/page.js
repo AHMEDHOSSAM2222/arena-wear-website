@@ -1,14 +1,15 @@
-import {complements} from '@/lib/style.js'
 import Reviews from '@/components/Reviews.js'
 import {delivery,returns} from '@/lib/delivery.js'
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import ProductView from '@/components/ProductView.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { getDictionary, pick, LOCALES } from '@/lib/i18n.js'
-import { productBySlug, collectionBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
+import { productBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
 import { getCatalog, getSite } from '@/lib/source.js'
 import { nearestPage } from '@/lib/shopify.js'
+import { picturesOf } from '@/lib/pictures.js'
+import { posterPhoto, posterWords, productPaper, wordSize } from '@/lib/poster.js'
+import { bottoms } from '@/lib/style.js'
 import { siteUrl } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
@@ -40,15 +41,27 @@ export default async function ProductPage({ params }) {
   if (!product) redirect(nearestPage(catalog, slug, lang))
   const dict = getDictionary(lang)
   const site = getSite()
-  const collection = collectionBySlug(catalog, product.collection)
   const name = pick(product.name, lang)
   const palette = Object.fromEntries(product.colors.map((c) => [c, catalog.colors[c]]))
   const sizeChart = sizeChartOf(catalog, product)
   const photos = product.colors.flatMap((c) => photosFor(product, c))
-  const details = pick(product.details, lang) || []
-  const perks = [delivery(site,lang),returns(site,lang),!site.preview && dict.product.deliveryLines[1]].filter(Boolean)
-  const pair=complements(catalog,product)
-  const others=relatedProducts(catalog,product,6).filter(p=>!pair.includes(p)).slice(0,4)
+  const others = relatedProducts(catalog, product, 4)
+  // The imported winter sweatshirts have separate product pages per colour.
+  const group = [
+    ['half-zipper-hoodie', 'burgundy-quarter-zipper-sweatshirt', 'off-white-quarter-zipper'],
+    ['round-hoodie', 'burgundy-round-hoodie', 'off-white-round-hoodie'],
+  ].find((slugs) => slugs.includes(slug))
+  const siblings = product.preview && group ? group.map((id) => productBySlug(catalog, id))
+    .filter(Boolean).map((p) => ({ slug: p.slug, ...catalog.colors[defaultColor(p)] })) : []
+
+  // Each colour's poster, opening on the photo its card shows.
+  const words = posterWords(product.name, lang, product.colors.map((c) => palette[c]?.name))
+  const looks = Object.fromEntries(await Promise.all(product.colors.map(async (c) => {
+    const pictures = await picturesOf(product, c)
+    const front = posterPhoto(pictures, bottoms(product))
+    const slides = front ? [front, ...pictures.filter((p) => p !== front)] : []
+    return [c, { slides, words, size: wordSize(words), paper: productPaper(palette[c]?.hex, front?.cut?.glow) }]
+  })))
 
   // What Google reads about the product: name, price, in stock or not.
   const jsonLd = {
@@ -69,47 +82,27 @@ export default async function ProductPage({ params }) {
   }
 
   return (
-    <div className="container product-page">
+    <div className="product-page container">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <nav className="breadcrumbs" aria-label={dict.nav.breadcrumb}>
-        <Link href={`/${lang}`}>{dict.nav.home}</Link>
-        <span aria-hidden="true">/</span>
-        {collection && <><Link href={`/${lang}/collections/${collection.slug}`}>{pick(collection.name, lang)}</Link><span aria-hidden="true">/</span></>}
-        <span aria-current="page">{name}</span>
-      </nav>
-
       <ProductView
+        key={product.slug}
         product={product}
+        looks={looks}
         palette={palette}
+        siblings={siblings}
         sizeChart={sizeChart}
         lang={lang}
-        dict={{ product: dict.product, sizeChart: dict.sizeChart }}
+        dict={{ product: dict.product, sizeChart: dict.sizeChart, sizeFinder: dict.sizeFinder, policies: dict.policies }}
         initialColor={defaultColor(product)}
-        perks={perks}
+        shipping={delivery(site, lang)}
+        policy={returns(site, lang)}
       />
 
-      <div className="product-more">
-        <details open>
-          <summary>{dict.product.details}</summary>
-          <p>{pick(product.description, lang)}</p>
-          {details.length > 0 && <ul className="dot-list">{details.map((d) => <li key={d}>{d}</li>)}</ul>}
-        </details>
-        <details>
-          <summary>{dict.product.delivery}</summary>
-          <ul className="dot-list">{perks.map((p) => <li key={p}>{p}</li>)}</ul>
-          <p><Link href={`/${lang}/policies`} className="text-link">{dict.policies.title}</Link></p>
-        </details>
-      </div>
-
-      {pair.length>0 && <section className="section matches">
-        <h2 className="section-title">{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
-        <ProductGrid products={pair} catalog={catalog} lang={lang}/>
-      </section>}
       <Reviews catalog={catalog} lang={lang} slug={product.slug}/>
-      <section className="section">
-        <div className="section-head"><h2 className="section-title">{dict.product.related}</h2></div>
+      {others.length > 0 && <section className="related">
+        <h2 className="wall-title">{dict.product.related}</h2>
         <ProductGrid products={others} catalog={catalog} lang={lang} />
-      </section>
+      </section>}
     </div>
   )
 }

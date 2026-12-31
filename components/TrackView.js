@@ -30,7 +30,7 @@ export default function TrackView({ lang, dict }) {
 
   return (
     <>
-      <form className="track-form" onSubmit={find}>
+      <form className="sheet track-form" onSubmit={find}>
         <div className="co-field">
           <label htmlFor="tr-number">{t.number}</label>
           <input id="tr-number" className="input mono" dir="ltr" placeholder={t.numberPlaceholder} value={number} onChange={(e) => setNumber(e.target.value)} required />
@@ -44,11 +44,11 @@ export default function TrackView({ lang, dict }) {
       {error && <p className="form-message" role="alert">{error}</p>}
       {order && (
         <div className="order-grid mt-24" aria-live="polite">
-          <section className="order-card">
+          <section className="sheet order-card">
             <h2 className="order-card-title" dir="ltr">{order.number}</h2>
             <OrderStatus order={order} dict={dict} />
           </section>
-          <section className="order-card">
+          <section className="sheet order-card">
             <h2 className="order-card-title">{dict.order.details}</h2>
             <OrderLines order={order} dict={dict} lang={lang} />
           </section>

@@ -52,7 +52,7 @@ export function SavedGrid({lang,cards}){
   if(!ids) return <p role="status">…</p>
   const current=ids.filter(id=>Object.hasOwn(cards,id))
   return current.length ? <div className="product-grid">{current.map(id=>cards[id])}</div> :
-    <div className="cart-empty">
+    <div className="sheet cart-empty">
       <p>{lang==='ar'?'اضغط على القلب عشان تلاقي القطع اللي عجبتك هنا.':'Tap the heart on a piece to save it here.'}</p>
       <Link className="btn btn-primary" href={'/'+lang+'/shop'}>{lang==='ar'?'تسوّق كل القطع':'Shop all'}</Link>
     </div>

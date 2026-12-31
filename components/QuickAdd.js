@@ -4,8 +4,9 @@ import { useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useCart } from './CartProvider.js'
-import { CloseIcon } from './Icons.js'
+import { BagPlusIcon, CloseIcon } from './Icons.js'
 import { pick } from '../lib/i18n.js'
+import { track, contentsOf } from '../lib/pixel.js'
 import { formatPrice } from '../lib/format.js'
 
 export default function QuickAdd({ lang, name, slug, options }) {
@@ -15,7 +16,7 @@ export default function QuickAdd({ lang, name, slug, options }) {
   const ar = lang === 'ar'
   if (!color) return null
   return <>
-    <button className="quick" aria-label={(ar ? 'إضافة سريعة ' : 'Quick add ') + name} onClick={() => dialog.current.showModal()}>+</button>
+    <button className="quick" aria-label={(ar ? 'إضافة سريعة ' : 'Quick add ') + name} onClick={() => dialog.current.showModal()}><BagPlusIcon width={19} height={19} /></button>
     <dialog className="picker" ref={dialog} aria-label={name} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div>
         <button className="icon-button dismiss" aria-label={ar ? 'إغلاق' : 'Close'} onClick={() => dialog.current.close()}><CloseIcon /></button>
@@ -29,7 +30,8 @@ export default function QuickAdd({ lang, name, slug, options }) {
         <div className="options">{color.sizes.map(v => {
           const full = cart.items.some(line => line.sku === v.sku && line.quantity >= v.stock)
           return <button key={v.sku} disabled={full} onClick={() => {
-            cart.add(v.sku, 1, v.stock, { message: ar ? 'اتضاف للسلة' : 'Added to bag', href: `/${lang}/cart`, cta: ar ? 'شوف السلة' : 'View bag' })
+            cart.add(v.sku, 1, v.stock)
+            track('AddToCart', contentsOf([{ slug, quantity: 1, price: v.price }], v.price))
             dialog.current.close()
           }}>{v.size}<small>{full ? (ar ? 'في السلة' : 'In bag') : formatPrice(v.price, lang)}</small></button>
         })}</div>

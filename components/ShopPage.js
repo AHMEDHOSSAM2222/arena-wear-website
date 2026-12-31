@@ -1,5 +1,4 @@
-import Image from 'next/image'
-import {campaign} from '../lib/style.js'
+import { collectionOrder } from '@/lib/store-copy.js'
 import Link from 'next/link'
 import ShopControls from './ShopControls.js'
 import { ProductGrid } from './ProductCard.js'
@@ -13,30 +12,20 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
   const catalog = getCatalog()
   const filters = parseFilters(searchParams)
   if (collection) filters.collection = collection.slug
-  const products = sortProducts(filterProducts(catalog, filters), filters.sort)
+  const products = sortProducts(collectionOrder(filterProducts(catalog, filters), filters.collection), filters.sort)
   const basePath = collection ? `/${lang}/collections/${collection.slug}` : `/${lang}/shop`
   const title = collection ? pick(collection.name, lang) : dict.shop.allProducts
   const count = products.length
-  const edit=collection && campaign(catalog,collection)
+  const scoped = collection ? catalog.products.filter((p) => (p.collections || [p.collection]).includes(collection.slug)) : catalog.products
 
   return (
     <div className="container shop">
-      <nav className="breadcrumbs" aria-label={dict.nav.breadcrumb}>
-        <Link href={`/${lang}`}>{dict.nav.home}</Link>
-        {collection ? <><span aria-hidden="true">/</span><Link href={`/${lang}/shop`}>{dict.shop.title}</Link></> : null}
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{title}</span>
-      </nav>
-      <div className={edit?.src && !filters.q?'shop-head collection-cover':'shop-head'} style={{'--tone':edit?.tone}}>
-        {edit?.src && !filters.q && <Image src={edit.src} fill sizes="(max-width:700px) 60vw, 430px" priority alt=""/>}
-        <h1 className="page-title">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
-        <p className="shop-count" aria-live="polite">{count === 1 ? dict.shop.countOne : fill(dict.shop.count, { n: count })}</p>
-      </div>
+      <h1 className="wall-title">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
       <div className="shop-layout">
         <ShopControls
           basePath={basePath}
           filters={filters}
-          facets={facetsOf(catalog)}
+          facets={facetsOf({ ...catalog, products: scoped })}
           palette={catalog.colors}
           lang={lang}
           dict={{ ...dict.shop, oneSize: dict.product.oneSize }}
@@ -45,9 +34,9 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
         />
         <div className="shop-results">
           {count ? (
-            <ProductGrid products={products} catalog={catalog} lang={lang} />
+            <ProductGrid showRatings products={products} catalog={catalog} lang={lang} />
           ) : (
-            <div className="empty-state">
+            <div className="sheet empty-state">
               <p>{dict.shop.noResults}</p>
               <p className="hint">{dict.shop.noResultsHint}</p>
               <Link href={basePath} className="btn btn-outline">{dict.shop.clear}</Link>

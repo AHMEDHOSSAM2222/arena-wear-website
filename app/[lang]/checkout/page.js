@@ -21,7 +21,7 @@ export default async function Checkout({ params }) {
   return (
     <div className="container checkout-page">
       <Steps lang={lang} step={1}/>
-      <h1 className="page-title">{dict.checkout.title}</h1>
+      <h1 className="wall-title">{dict.checkout.title}</h1>
       {canOrder() ? (
         <CheckoutView
           lang={lang}
@@ -31,7 +31,7 @@ export default async function Checkout({ params }) {
           instapay={site.instapay || ''}
         />
       ) : (
-        <div className="cart-empty">
+        <div className="sheet cart-empty">
           <p>{dict.checkout.closed}</p>
           <Link href={`/${lang}/cart`} className="btn btn-outline">{dict.checkout.backToCart}</Link>
         </div>

@@ -1,85 +1,122 @@
-import {campaign} from '@/lib/style.js'
-import Reviews from '@/components/Reviews.js'
 import Link from 'next/link'
 import Image from 'next/image'
-import Runway from '@/components/Runway.js'
-import MobileIntro from '@/components/MobileIntro.js'
-import Studio from '@/components/Studio.js'
-import Look from '@/components/Look.js'
-import { ProductGrid } from '@/components/ProductCard.js'
-import { ArrowIcon } from '@/components/Icons.js'
+import Intro from '@/components/Intro.js'
+import { Price, ProductGrid, posterOf } from '@/components/ProductCard.js'
 import { pick, getDictionary } from '@/lib/i18n.js'
-import { newArrivals, isInStock, defaultColor, photosFor } from '@/lib/catalog.js'
-import BannerHero from '@/components/BannerHero.js'
-import { getCatalog,getSite } from '@/lib/source.js'
+import { isInStock, productBySlug, defaultColor, photosFor, parseFilters, filterProducts, sortProducts } from '@/lib/catalog.js'
+import { cutout } from '@/lib/cutout.js'
+import { getCatalog, getSite } from '@/lib/source.js'
+import { collectionOrder } from '@/lib/store-copy.js'
 import { pageMeta } from '@/lib/seo.js'
+
+// The home page: posters pasted on a street wall. The three big ones, the
+// season's pieces, the banners from Arena, and one poster again and again.
+
+// The photos picked for the big posters: the piece, and which of its photos.
+// When one isn't there any more, the season's next piece takes its place.
+const PICKED = [['burgundy-quarter-zipper-sweatshirt', 3], ['off-white-round-hoodie', 1], ['burgundy-round-hoodie', 4]]
+
+async function bigPosters(catalog, pieces) {
+  const found = await Promise.all(PICKED.map(async ([slug, index]) => {
+    const product = productBySlug(catalog, slug)
+    const cut = product && isInStock(product) && await cutout(photosFor(product, defaultColor(product))[index])
+    return cut ? { product, cut } : null
+  }))
+  const spare = []
+  for (const product of pieces.filter(isInStock)) {
+    if (found.filter(Boolean).length + spare.length >= found.length) break
+    if (found.some((f) => f?.product === product)) continue
+    const { front } = await posterOf(product, catalog)
+    if (front?.cut) spare.push({ product, cut: front.cut })
+  }
+  return found.map((f) => f || spare.shift() || null)
+}
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
   return pageMeta(lang, '', { title: { absolute: 'Arena Wear' }, description: getDictionary(lang).meta.description })
 }
 
+function BigPoster({ piece, lang, className, children, preload }) {
+  const { product, cut } = piece
+  return (
+    <Link href={`/${lang}/products/${product.slug}`} className={`poster ${className}`} aria-label={pick(product.name, lang)}>
+      <span className="poster-sheet">
+        {children}
+        <Image src={cut.src} width={cut.width} height={cut.height} alt="" sizes="(min-width: 750px) 50vw, 90vw" preload={preload} />
+      </span>
+      <span className="sticker"><Price product={product} lang={lang} /></span>
+    </Link>
+  )
+}
+
 export default async function Home({ params }) {
   const { lang } = await params
-  const ar = lang === 'ar'
+  const dict = getDictionary(lang)
   const catalog = getCatalog()
-  const product = slug => catalog.products.find(p => p.slug === slug)
-  const photo = (p, n) => p && (photosFor(p, defaultColor(p))[n] || photosFor(p, defaultColor(p))[0])
-  const site=getSite()
-  const slides = [
-    ['winter-26', 'WINTER', '27', 'burgundy-quarter-zipper-sweatshirt', 6, 'New collection'],
-    ['hoodies-zip-ups', 'ZIP', 'UPS', 'half-zipper-hoodie', 1, 'The essentials'],
-    ['most-wanted', 'MOST', 'WANTED', 'round-hoodie', 8, 'The edit'],
-  ].map(([slug, title, accent, item, n, label]) => ({
-    slug, title, accent, item, label,
-    spin: item==='burgundy-quarter-zipper-sweatshirt' && product(item) && defaultColor(product(item))==='burgundy' ? '/arena-burgundy-360.mp4' : null,
-    frames: product(item)?.spinFrames || (item==='burgundy-quarter-zipper-sweatshirt' && product(item) ? [8,6,7].map(i=>photosFor(product(item), defaultColor(product(item)))[i]).filter(Boolean) : []),
-    src: photo(product(item), n),
-  })).filter(s => s.src && catalog.collections.some(c => c.slug === s.slug))
-  const featured = ['hoodies-zip-ups','sweatpants','polo-cardigan','tops','woman','men','summer-26']
-  const rank = c => featured.includes(c.slug) ? featured.indexOf(c.slug) : 99
-  const categories = [...catalog.collections].sort((a,b) => rank(a) - rank(b))
-  const pair = ['burgundy-quarter-zipper-sweatshirt','balloon-fit-sweatpants'].map(product)
-  const hero = pair[0]
-  const runway = hero && defaultColor(hero)==='burgundy' && isInStock(hero) && photo(hero,6)
-  const available = catalog.products.filter(isInStock)
-  const fresh = newArrivals({...catalog, products:available},4)
-  const more = available.filter(p => !fresh.includes(p)).slice(0,4)
-  function heading(title,href) {
-    return <div className="studio-head"><h2>{title}</h2><Link href={`/${lang}/${href}`}>{ar?'عرض الكل':'View all'} <ArrowIcon width={17} height={17}/></Link></div>
-  }
-  return <>
-    {runway ? <Runway lang={lang} piece={{
-      slug:hero.slug, name:pick(hero.name,lang), guide:hero.sizeChart, preview:!!site.preview,
-      sizes:hero.variants.filter(v=>v.color==='burgundy').map(({sku,size,stock,price})=>({sku,size,stock,price:price??hero.price}))
-    }}/> : <MobileIntro lang={lang}/>}
-    <div id="collections" className="studio" tabIndex={-1}>
-      {runway ? null : slides.length ? <Studio slides={slides} lang={lang}/> : site.banners?.length ? <BannerHero banners={site.banners} lang={lang}/> : null}
-      <section className="studio-block">
-        {heading(ar?'المجموعات':'Collections','shop')}
-        <div className="category-reel">
-          {categories.map(c => {
-            const {src,tone} = campaign(catalog,c)
-            return <Link key={c.slug} style={{background:tone}} href={`/${lang}/collections/${c.slug}`}>
-              {src && <Image src={src} alt="" fill sizes="(max-width:767px) 44vw, 22vw"/>}
-              <span dir="auto">{pick(c.name,lang)}</span><ArrowIcon width={20} height={20}/>
-            </Link>
-          })}
+  const site = getSite()
+
+  const season = catalog.collections.find((c) => c.slug === 'winter-26')
+    || catalog.collections.find((c) => /winter/i.test(`${c.slug} ${c.name.en}`)) || catalog.collections[0]
+  const seasonPage = season ? `/${lang}/collections/${season.slug}` : `/${lang}/shop`
+  const winter = /winter/i.test(`${season?.slug} ${season?.name.en}`)
+  const pieces = filterProducts(catalog, { ...parseFilters({}), collection: season?.slug || null })
+  const ordered = sortProducts(collectionOrder(pieces, season?.slug), 'featured')
+  const [first, second, repeated] = await bigPosters(catalog, ordered)
+  // What the first banner from Arena says (Website → Banners) goes on the
+  // black poster; its picture, like the others', on the wall further down.
+  const banners = site.banners || []
+  const says = banners[0] || {}
+  const words = (
+    <span className="hero-words" aria-hidden="true">{dict.home.poster.map((word) => <span key={word}>{word}</span>)}</span>
+  )
+
+  return (
+    <>
+      <Intro label={dict.home.enter} />
+      <h1 className="visually-hidden">Arena Wear</h1>
+      <section className={`hero${second ? '' : ' without-second'}`}>
+        {first ? <BigPoster piece={first} lang={lang} className="hero-first on-yellow" preload>{words}</BigPoster>
+          : <Link href={seasonPage} className="poster hero-first on-yellow" aria-label={dict.home.shopSeason}><span className="poster-sheet">{words}</span></Link>}
+        {second && <BigPoster piece={second} lang={lang} className="hero-second on-burgundy" preload />}
+        <div className="poster hero-season on-black">
+          <div className="poster-sheet">
+            <h2>{pick(says.title, lang) || (season ? pick(season.name, lang) : dict.shop.allProducts)}</h2>
+            <p>{pick(says.text, lang) || (winter ? dict.home.winterText : dict.home.seasonText)}</p>
+            <Link href={says.link ? `/${lang}/${says.link}` : seasonPage} className="btn btn-primary">{pick(says.button, lang) || dict.home.shopSeason}</Link>
+          </div>
         </div>
       </section>
-      <section className="studio-block light">
-        {heading(ar?'وصل حديثًا':'New arrivals','shop?sort=new')}
-        <ProductGrid products={fresh} catalog={catalog} lang={lang}/>
+
+      <section className="container wall-section">
+        <h2 className="wall-title">{dict.home.wall}</h2>
+        <ProductGrid className="wall" products={ordered.slice(0, 8)} catalog={catalog} lang={lang} />
+        <Link href={seasonPage} className="btn btn-dark view-all">{dict.home.viewAll}</Link>
       </section>
-      {pair.every(p=>p && isInStock(p) && photo(p,0)) && <Look lang={lang} pieces={pair.map(p=>({
-        name:pick(p.name,lang),slug:p.slug,src:photo(p,0),color:pick(catalog.colors[defaultColor(p)].name,lang),
-        sizes:p.variants.filter(v=>v.color===defaultColor(p)&&v.stock>0).map(({sku,price,size,stock})=>({sku,price:price??p.price,size,stock}))
-      }))}/>}
-      <Reviews catalog={catalog} lang={lang}/>
-      {more.length>0 && <section className="studio-block light">
-        {heading(ar?'اختيارات أرينا':'Arena picks','shop')}
-        <ProductGrid products={more} catalog={catalog} lang={lang}/>
-      </section>}
-    </div>
-  </>
+
+      {banners.some((b) => b.image) && (
+        <section className="container banners">
+          {banners.filter((b) => b.image).map((b) => (
+            <Link key={b.image} href={`/${lang}/${b.link || 'shop'}`} className="poster banner on-paper">
+              <span className="poster-sheet"><img src={b.image} alt={pick(b.title, lang) || dict.home.shopAll} loading="lazy" /></span>
+            </Link>
+          ))}
+        </section>
+      )}
+
+      {repeated && (
+        <div className="repeated">
+          {Array.from({ length: 9 }, (_, i) => (
+            <Link key={i} href={`/${lang}/products/${repeated.product.slug}`} prefetch={false} className="poster on-yellow"
+              {...(i ? { 'aria-hidden': true, tabIndex: -1 } : { 'aria-label': pick(repeated.product.name, lang) })}>
+              <span className="poster-sheet">
+                <Image src={repeated.cut.src} width={repeated.cut.width} height={repeated.cut.height} alt="" sizes="300px" />
+                <span className="repeated-words" aria-hidden="true">{dict.home.justArena}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </>
+  )
 }

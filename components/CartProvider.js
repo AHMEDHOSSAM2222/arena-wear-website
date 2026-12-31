@@ -4,9 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { CART_KEY, sanitize, addItem, setQuantity, removeItem, countItems } from '../lib/cart.js'
-
-// Keeps the cart (saved in this browser), and shows a short note when
-// something is added.
+import { CloseIcon } from './Icons.js'
 
 const CartContext = createContext(null)
 
@@ -17,10 +15,15 @@ function save(items) {
 export function CartProvider({ children }) {
   const [items, setItems] = useState([])
   const [ready, setReady] = useState(false)
-  const [toast, setToast] = useState(null)
-  const timer = useRef(null)
-  const path=usePathname()
-  useEffect(()=>{ clearTimeout(timer.current); setToast(null) },[path])
+  const [isOpen, setOpen] = useState(false)
+  const path = usePathname()
+  useEffect(() => { setOpen(false) }, [path])
+
+  function openCart() {
+    if (/\/(cart|checkout)\/?$/.test(path)) return false
+    setOpen(true)
+    return true
+  }
 
   useEffect(() => {
     let saved = null
@@ -41,42 +44,45 @@ export function CartProvider({ children }) {
     })
   }, [])
 
-  const showToast = useCallback((note) => {
-    clearTimeout(timer.current)
-    setToast(note)
-    timer.current = setTimeout(() => setToast(null), 4500)
-  }, [])
-  useEffect(() => () => clearTimeout(timer.current), [])
-
   const value = {
     items,
     ready,
     count: countItems(items),
-    addPair: (variants, note) => {
-      update(list => variants.reduce((next, v) => addItem(next, v.sku, 1, v.stock), list))
-      showToast(note)
-    },
-    add: (sku, quantity, stock, note) => {
+    isOpen,
+    openCart,
+    closeCart: () => setOpen(false),
+    add: (sku, quantity, stock, { showPanel = true } = {}) => {
       update((list) => addItem(list, sku, quantity, stock))
-      if (note) showToast(note)
+      if (showPanel) openCart()
     },
     setQuantity: (sku, quantity, stock) => update((list) => setQuantity(list, sku, quantity, stock)),
     remove: (sku) => update((list) => removeItem(list, sku)),
     clear: () => update(() => []),
   }
 
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+}
+
+export function CartPanel({ lang, title, close, viewCart, children }) {
+  const { isOpen, closeCart, count } = useCart()
+  const panel = useRef(null)
+  useEffect(() => {
+    if (isOpen) panel.current.showModal()
+    else panel.current.close()
+  }, [isOpen])
+
   return (
-    <CartContext.Provider value={value}>
-      {children}
-      <div className="toast-region" role="status" aria-live="polite">
-        {toast && (
-          <div className="toast">
-            <span>{toast.message}</span>
-            {toast.href && <Link href={toast.href} className="toast-link" onClick={() => setToast(null)}>{toast.cta}</Link>}
-          </div>
-        )}
+    <dialog ref={panel} className="drawer cart-panel" aria-labelledby="cart-title" onClose={closeCart}
+      onClick={(e) => { if (e.target === panel.current || e.target.closest('a')) closeCart() }}>
+      <div className="drawer-content">
+        <div className="drawer-head">
+          <h2 id="cart-title">{title} ({count})</h2>
+          <button className="icon-button" aria-label={close} onClick={closeCart}><CloseIcon /></button>
+        </div>
+        {isOpen && children}
+        <Link className="text-link" href={`/${lang}/cart`}>{viewCart}</Link>
       </div>
-    </CartContext.Provider>
+    </dialog>
   )
 }
 

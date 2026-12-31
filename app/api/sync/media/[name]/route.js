@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import path from 'node:path'
 import { authorized, SyncError } from '../../../../../lib/sync.js'
 import { MEDIA_NAME, mediaDir, writeFileAtomic, hasMedia } from '../../../../../lib/storage.js'
+import { cutout } from '../../../../../lib/cutout.js'
 import { failure, denied, readBody } from '../../respond.js'
 
 const MAX = 12 * 1024 * 1024
@@ -26,6 +27,7 @@ export async function PUT(request, { params }) {
     if (kindOf(buf) !== ext) throw new SyncError('The file is not the kind of photo its name says')
     if (crypto.createHash('sha256').update(buf).digest('hex') !== hash) throw new SyncError('The photo arrived damaged; try again')
     writeFileAtomic(path.join(mediaDir(), name), buf)
+    await cutout(`/media/${name}`) // ready before the page that shows it
     return Response.json({ ok: true })
   } catch (err) {
     return failure(err)

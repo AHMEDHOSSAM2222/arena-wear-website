@@ -13,7 +13,7 @@ import { priceLines, subtotal } from '../lib/cart.js'
 // The cart: each piece with its price now and its stock, and the total.
 // Prices are fetched fresh, so a changed price shows at once.
 
-export default function CartView({ lang, dict, threshold, pairs, cards, delivery, returns, preview, canCheckout = false }) {
+export default function CartView({ lang, dict, threshold, pairs = {}, cards, recommendations, delivery, returns, preview, canCheckout = false }) {
   const cart = useCart()
   const [details, setDetails] = useState(null)
   const skus = cart.items.map((l) => l.sku).sort().join(',')
@@ -33,10 +33,13 @@ export default function CartView({ lang, dict, threshold, pairs, cards, delivery
 
   if (cart.items.length === 0) {
     return (
-      <div className="cart-empty">
-        <p>{dict.cart.empty}</p>
-        <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.cart.emptyCta}</Link>
-      </div>
+      <>
+        <div className="sheet cart-empty">
+          <p>{dict.cart.empty}</p>
+          <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.cart.continue}</Link>
+        </div>
+        {recommendations}
+      </>
     )
   }
 
@@ -48,7 +51,7 @@ export default function CartView({ lang, dict, threshold, pairs, cards, delivery
 
   return (
     <div className="cart-layout">
-      <ul className="cart-lines">
+      <ul className="sheet cart-lines">
         {lines.map((line) => (
           <li key={line.sku} className={`cart-line${line.available ? '' : ' unavailable'}`}>
             <Link href={line.slug ? `/${lang}/products/${line.slug}` : `/${lang}/shop`} className="cart-thumb" tabIndex={-1} aria-hidden="true">
@@ -88,7 +91,7 @@ export default function CartView({ lang, dict, threshold, pairs, cards, delivery
         ))}
       </ul>
 
-      <aside className="cart-summary" aria-label={dict.cart.subtotal}>
+      <aside className="sheet cart-summary" aria-label={dict.cart.subtotal}>
         <div className="summary-row">
           <span>{dict.cart.subtotal}</span>
           <strong>{formatPrice(total, lang)}</strong>
@@ -113,7 +116,7 @@ export default function CartView({ lang, dict, threshold, pairs, cards, delivery
         </div>
       </aside>
       {extras.length>0 && <section className="matches">
-        <h2>{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
+        <h2 className="wall-title">{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
         <div className="product-grid">{extras.map(id=>cards[id])}</div>
       </section>}
     </div>

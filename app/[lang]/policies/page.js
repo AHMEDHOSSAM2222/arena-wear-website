@@ -16,7 +16,8 @@ export default async function Policies({ params }) {
   const entries = Object.entries(site.policies)
   return (
     <div className="container text-page policies">
-      <h1 className="page-title">{dict.policies.title}</h1>
+      <h1 className="wall-title">{dict.policies.title}</h1>
+      <div className="sheet">
       <p>{delivery(site,lang)}</p>
       <p>{returns(site,lang)}</p>
       <nav className="policy-tabs" aria-label={dict.policies.title}>
@@ -40,6 +41,7 @@ export default async function Policies({ params }) {
           )}
         </section>
       ))}
+      </div>
     </div>
   )
 }
