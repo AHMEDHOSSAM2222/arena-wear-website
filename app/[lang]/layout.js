@@ -10,6 +10,7 @@ import Header from '@/components/Header.js'
 import Footer from '@/components/Footer.js'
 import { CartProvider, CartPanel } from '@/components/CartProvider.js'
 import MetaPixel from '@/components/MetaPixel.js'
+import Visits from '@/components/Visits.js'
 import { pixelLoader } from '@/lib/pixel.js'
 import { LOCALES, hasLocale, dirOf, getDictionary } from '@/lib/i18n.js'
 import { getCatalog, getSite, isHidden, isLive, canOrder } from '@/lib/source.js'
@@ -58,6 +59,7 @@ export default async function RootLayout({ children, params }) {
       <body>
         {pixel && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: pixel }} />}
         {pixel && <MetaPixel />}
+        <Visits />
         <CartProvider><SavedProvider>
           <Header lang={lang} site={site} catalog={catalog} />
           <main id="main">{children}</main>

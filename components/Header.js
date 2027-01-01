@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { pick, fill, otherLocale, getDictionary } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
+import { automaticOffers } from '../lib/offers.js'
 import { Announcements, HeaderShell, CartButton, LangSwitch, Menu } from './HeaderParts.js'
 
 // The ARENA logo: white letters on dark, dark letters on light.
@@ -28,10 +29,12 @@ export default function Header({ lang, site, catalog }) {
     { href: `/${lang}/contact`, label: dict.nav.contact },
   ]
   const language = { to: otherLocale(lang), text: dict.switchTo, label: dict.switchToLabel }
-  // The line from Arena takes turns: "Cash on delivery · Pay by InstaPay".
+  // The line from Arena takes turns: "Cash on delivery · Pay by InstaPay",
+  // then the offers that need no code.
   const messages = [
     ...String(pick(site.announcement, lang) || '').split(/\s*[·|\n]\s*/),
     site.freeShippingAt > 0 ? fill(dict.freeShippingAbove, { price: formatPrice(site.freeShippingAt, lang) }) : '',
+    ...automaticOffers(site.offers).map((o) => pick(o.name, lang)),
   ].filter(Boolean)
 
   return (

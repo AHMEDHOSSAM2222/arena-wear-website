@@ -157,3 +157,33 @@ test('the nightly backup holds every order, and puts back only what is missing',
   assert.equal(next.number, 'W-10502', 'numbers continue after the backup')
   await assert.rejects(orders.restoreBackup({ orders: [] }), (e) => e.status === 400)
 })
+
+test('offers and a code in an order: priced here, once per customer, and only so often', async () => {
+  const named = (en) => ({ en, ar: en })
+  const withOffers = {
+    ...site,
+    offers: [
+      { id: 'pair', type: 'BUNDLE', name: named('2 for 2,500'), price: 2500, groups: [{ quantity: 2, products: ['core-hoodie'] }] },
+      { id: 'two', type: 'SHIPPING', name: named('Free shipping on 2'), minPieces: 2 },
+      { id: 'hundred', type: 'AMOUNT', name: named('100 off'), code: 'WELCOME', value: 100, minAmount: 500, once: true, usageLimit: 2 },
+    ],
+  }
+  const one = (extra) => good({ items: [{ sku: 'H-BLK-M', quantity: 1 }], ...extra })
+  const two = orders.priceOrder(catalog, withOffers, good({ items: [{ sku: 'H-BLK-M', quantity: 2 }] }))
+  assert.deepEqual([two.subtotal, two.discount, two.shipping, two.total], [2900, 400, 0, 2500])
+  assert.equal(two.freeShipping.id, 'two')
+
+  const coded = orders.priceOrder(catalog, withOffers, one({ code: 'welcome', expectedTotal: 1405 }))
+  assert.deepEqual([coded.discounts.map((d) => [d.code, d.amount]), coded.shipping, coded.total], [[['WELCOME', 100]], 55, 1405])
+  assert.throws(() => orders.priceOrder(catalog, withOffers, one({ code: 'NOPE' })), (e) => e.extra.errors.code === 'unknown')
+
+  const first = await orders.placeOrder(coded, withOffers.offers)
+  assert.deepEqual(orders.publicOrder(first).discounts, [{ name: named('100 off'), code: 'WELCOME', amount: 100 }], 'the customer sees it, without the offer\'s id')
+  await assert.rejects(orders.placeOrder(coded, withOffers.offers), (e) => e.status === 409 && e.extra.errors.code === 'used')
+  const other = (phone) => orders.priceOrder(catalog, withOffers, one({ code: 'WELCOME', phone }))
+  await orders.placeOrder(other('01112223334'), withOffers.offers)
+  await assert.rejects(orders.placeOrder(other('01222223334'), withOffers.offers), (e) => e.extra.errors.code === 'over')
+  await orders.updateStatuses([{ number: first.number, status: 'CANCELLED' }])
+  assert.deepEqual(orders.codeUse('hundred', '01001234567'), { used: 1, byPhone: false }, 'a cancelled order gives the code back')
+  await orders.placeOrder(coded, withOffers.offers)
+})

@@ -3,8 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { CART_KEY, sanitize, addItem, setQuantity, removeItem, countItems } from '../lib/cart.js'
+import { CART_KEY, sanitize, fromLink, addItem, setQuantity, removeItem, countItems } from '../lib/cart.js'
 import { CloseIcon } from './Icons.js'
+import { tell } from '../lib/visit-client.js'
 
 const CartContext = createContext(null)
 
@@ -28,7 +29,16 @@ export function CartProvider({ children }) {
   useEffect(() => {
     let saved = null
     try { saved = window.localStorage.getItem(CART_KEY) } catch { /* not available */ }
-    setItems(sanitize(saved))
+    // A link with a bag in it (the shop's message to someone who didn't
+    // finish): the bag is that one.
+    const url = new URL(window.location.href)
+    const linked = fromLink(url.searchParams.get('bag'))
+    if (linked.length) {
+      save(linked)
+      url.searchParams.delete('bag')
+      window.history.replaceState(window.history.state, '', url)
+    }
+    setItems(linked.length ? linked : sanitize(saved))
     setReady(true)
     // The same cart in every tab.
     const onStorage = (e) => { if (e.key === CART_KEY) setItems(sanitize(e.newValue)) }
@@ -53,6 +63,7 @@ export function CartProvider({ children }) {
     closeCart: () => setOpen(false),
     add: (sku, quantity, stock, { showPanel = true } = {}) => {
       update((list) => addItem(list, sku, quantity, stock))
+      tell('a', { sku })
       if (showPanel) openCart()
     },
     setQuantity: (sku, quantity, stock) => update((list) => setQuantity(list, sku, quantity, stock)),

@@ -24,8 +24,8 @@ export function PurchaseEvent({ order }) {
     try { if (window.localStorage.getItem(key)) return } catch { /* private window: send it */ }
     track('Purchase', {
       content_type: 'product',
-      content_ids: [...new Set(order.items.map((l) => l.slug))],
-      contents: order.items.map((l) => ({ id: l.slug, quantity: l.quantity, item_price: l.price })),
+      content_ids: order.items.map((l) => l.sku),
+      contents: order.items.map((l) => ({ id: l.sku, quantity: l.quantity, item_price: l.price })),
       num_items: order.items.reduce((n, l) => n + l.quantity, 0),
       value: order.total,
       currency: 'EGP',
