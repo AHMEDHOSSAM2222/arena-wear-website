@@ -5,6 +5,7 @@ import { priceOrder, placeOrder, publicOrder, OrderError } from '../../../lib/or
 import { CHECKOUT_ID, finishCheckout } from '../../../lib/checkouts.js'
 import { recordOrder } from '../../../lib/visits.js'
 import { marksOf } from '../../../lib/meta.js'
+import { adOf } from '../../../lib/ads.js'
 import { sendPurchases } from '../../../lib/conversions.js'
 
 // A customer places an order. Everything is checked again here: the
@@ -39,7 +40,8 @@ export async function POST(request) {
     const checkoutId = CHECKOUT_ID.test(String(body?.checkoutId || '')) ? String(body.checkoutId) : null
     let marks = null
     try { marks = marksOf(request) } catch (err) { console.error('[meta]', err) } // never stops an order
-    const order = await placeOrder({ ...priced, checkoutId, ...(marks ? { ads: { waiting: true, ...marks } } : {}) }, site.offers)
+    const fromAd = adOf(request)
+    const order = await placeOrder({ ...priced, checkoutId, ...(fromAd ? { fromAd } : {}), ...(marks ? { ads: { waiting: true, ...marks } } : {}) }, site.offers)
     if (marks) after(() => sendPurchases())
     // Nothing is unfinished now, and the visit ended in an order. Neither
     // may ever fail an order that is already placed.

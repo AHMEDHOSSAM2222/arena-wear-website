@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { LOCALES, LOCALE_COOKIE, pickLocale } from './lib/i18n.js'
 import { oldAddress } from './lib/shopify.js'
 import { metaConnection, clickMark, CLICK_COOKIE, CLICK_DAYS } from './lib/meta.js'
+import { adIn, adCookie, AD_COOKIE, AD_DAYS } from './lib/ads.js'
 
 // Every page lives under its language (/en/..., /ar/...). An address
 // without one is sent to the visitor's language: the one they chose
@@ -11,14 +12,20 @@ function publicUrl() {
   try { return process.env.SITE_URL ? new URL(process.env.SITE_URL) : null } catch { return null }
 }
 
-// Someone who came from a Facebook or Instagram ad: the ad's mark in the
-// link is kept, for the order they may place later (lib/meta.js).
+// Someone who came from an ad: what its link says is kept, for the order
+// they may place later. The campaign is for Arena (lib/ads.js), and Meta's
+// own mark for Meta (lib/meta.js).
 function keepClick(request, response) {
-  const fbclid = request.nextUrl.searchParams.get('fbclid')
+  const params = request.nextUrl.searchParams
+  const fbclid = params.get('fbclid')
   const mark = fbclid && metaConnection() && clickMark(fbclid, request.cookies.get(CLICK_COOKIE)?.value)
-  if (!mark) return response
+  const ad = adIn(params)
+  if (!mark && !ad) return response
   const to = response || NextResponse.next()
-  to.cookies.set(CLICK_COOKIE, mark, { maxAge: CLICK_DAYS * 24 * 60 * 60, httpOnly: true, secure: true, sameSite: 'lax', path: '/' })
+  const keep = (name, value, days, secure) => to.cookies.set(name, value, { maxAge: days * 24 * 60 * 60, httpOnly: true, secure, sameSite: 'lax', path: '/' })
+  if (mark) keep(CLICK_COOKIE, mark, CLICK_DAYS, true)
+  // Also on a test website, which has no https.
+  if (ad) keep(AD_COOKIE, adCookie(ad), AD_DAYS, publicUrl()?.protocol === 'https:')
   return to
 }
 

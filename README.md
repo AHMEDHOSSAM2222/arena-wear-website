@@ -108,6 +108,7 @@ The site has these pages; every one exists under `/en/...` and `/ar/...`:
 - **Old Shopify addresses** (`/products/…`, `/collections/…`, `/pages/…`, `/policies/…`, `/search`, `/cart`, …) open the same page here (`lib/shopify.js`). A product address the website doesn't have goes to the closest product, or the shop.
 - **Meta Pixel:** when the Arena system sends its ID, the website tells Meta about page views, products viewed, add to cart, checkout started and purchases (in EGP).
 - **Conversions API:** with a token too (Arena → Website → Connection), the server tells Meta about each purchase itself, as phones and ad blockers stop many browsers from telling. Both use the order number as the event's ID, so Meta counts an order once. Only on an `https://` address.
+- **Orders from ads:** a link with `utm_medium=paid` (as Meta's ads have) is remembered for a week. An order placed in that week goes to Arena with the campaign's number, for Finance → Ads (`lib/ads.js`).
 
 ## Run it
 
