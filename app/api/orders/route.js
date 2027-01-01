@@ -1,8 +1,11 @@
+import { after } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { getCatalog, getSite, canOrder } from '../../../lib/source.js'
 import { priceOrder, placeOrder, publicOrder, OrderError } from '../../../lib/orders.js'
 import { CHECKOUT_ID, finishCheckout } from '../../../lib/checkouts.js'
 import { recordOrder } from '../../../lib/visits.js'
+import { marksOf } from '../../../lib/meta.js'
+import { sendPurchases } from '../../../lib/conversions.js'
 
 // A customer places an order. Everything is checked again here: the
 // details, each piece's price now, the stock (less what other orders not
@@ -34,7 +37,10 @@ export async function POST(request) {
     const site = getSite()
     const priced = priceOrder(getCatalog(), site, body)
     const checkoutId = CHECKOUT_ID.test(String(body?.checkoutId || '')) ? String(body.checkoutId) : null
-    const order = await placeOrder({ ...priced, checkoutId }, site.offers)
+    let marks = null
+    try { marks = marksOf(request) } catch (err) { console.error('[meta]', err) } // never stops an order
+    const order = await placeOrder({ ...priced, checkoutId, ...(marks ? { ads: { waiting: true, ...marks } } : {}) }, site.offers)
+    if (marks) after(() => sendPurchases())
     // Nothing is unfinished now, and the visit ended in an order. Neither
     // may ever fail an order that is already placed.
     try { finishCheckout(checkoutId); recordOrder(body.visit, order.number) } catch (err) { console.error('[order]', err) }

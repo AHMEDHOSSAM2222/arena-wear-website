@@ -107,6 +107,7 @@ The site has these pages; every one exists under `/en/...` and `/ar/...`:
 - **Arabic pages** read right to left.
 - **Old Shopify addresses** (`/products/…`, `/collections/…`, `/pages/…`, `/policies/…`, `/search`, `/cart`, …) open the same page here (`lib/shopify.js`). A product address the website doesn't have goes to the closest product, or the shop.
 - **Meta Pixel:** when the Arena system sends its ID, the website tells Meta about page views, products viewed, add to cart, checkout started and purchases (in EGP).
+- **Conversions API:** with a token too (Arena → Website → Connection), the server tells Meta about each purchase itself, as phones and ad blockers stop many browsers from telling. Both use the order number as the event's ID, so Meta counts an order once. Only on an `https://` address.
 
 ## Run it
 
@@ -138,6 +139,7 @@ Set `SITE_URL` (see `.env.example`) to the website's public address. It is used 
 - `lib/sync.js` — checks what the Arena system sends.
 - `lib/shopify.js` — the Shopify store's old addresses.
 - `lib/pixel.js` and `components/MetaPixel.js` — the Meta Pixel.
+- `lib/conversions.js` — telling Meta about purchases from the server, and trying again when it doesn't answer. `lib/meta.js` has its token and the marks Meta's ads leave in a browser.
 - `deploy/` — setting up the server, updating it, and moving it to a domain (see DEPLOY.md).
 - `lib/i18n.js` and `lib/dictionaries/` — the English and Arabic words. A test checks that both have every word.
 - `data/` — the sample products and texts, used until phase 2.

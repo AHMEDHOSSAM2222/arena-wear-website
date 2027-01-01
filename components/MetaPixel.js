@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import { track } from '../lib/pixel.js'
+import { track, purchaseOf } from '../lib/pixel.js'
 
 // A PageView for each page the visitor moves to inside the website. (The
 // first page's is sent by the loader in the layout.)
@@ -17,19 +17,13 @@ export default function MetaPixel() {
 }
 
 // Purchase, once per order: on the thank-you page, the first time it opens
-// in this browser.
+// in this browser. The server tells Meta too (lib/conversions.js), with the
+// same event ID, so Meta counts it once.
 export function PurchaseEvent({ order }) {
   useEffect(() => {
     const key = `arena-pixel-purchase-${order.number}`
     try { if (window.localStorage.getItem(key)) return } catch { /* private window: send it */ }
-    track('Purchase', {
-      content_type: 'product',
-      content_ids: order.items.map((l) => l.sku),
-      contents: order.items.map((l) => ({ id: l.sku, quantity: l.quantity, item_price: l.price })),
-      num_items: order.items.reduce((n, l) => n + l.quantity, 0),
-      value: order.total,
-      currency: 'EGP',
-    }, order.number)
+    track('Purchase', purchaseOf(order), order.number)
     try { window.localStorage.setItem(key, '1') } catch { /* fine */ }
   }, [order])
   return null
