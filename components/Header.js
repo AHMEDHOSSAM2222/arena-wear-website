@@ -4,9 +4,8 @@ import { formatPrice } from '../lib/format.js'
 import { automaticOffers } from '../lib/offers.js'
 import { Announcements, HeaderShell, CartButton, LangSwitch, Menu } from './HeaderParts.js'
 
-// The ARENA logo: white letters on dark, dark letters on light.
-export function Logo({ light = false, className = '' }) {
-  return <img src={light ? '/arena-logo-light.png' : '/arena-logo.png'} alt="Arena" width="640" height="134" className={`logo ${className}`} />
+export function Logo() {
+  return <img src="/arena-logo.png" alt="Arena" width="640" height="134" className="logo" />
 }
 
 // The links in the bar: the season, men, women, then whatever comes next.
@@ -48,12 +47,10 @@ export default function Header({ lang, site, catalog }) {
             {[...mainCollections(catalog.collections).map(link), all].map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
           </nav>
         </div>
-        <Link href={`/${lang}`} className="header-logo" aria-label={`${site.name} — ${dict.nav.home}`}><Logo light /></Link>
+        <Link href={`/${lang}`} className="header-logo" aria-label={`${site.name} — ${dict.nav.home}`}><Logo /></Link>
         <div className="header-end">
-          <div className="header-links">
-            <Link href={search.href}>{search.label}</Link>
-            <LangSwitch {...language} />
-          </div>
+          <div className="header-links"><Link href={search.href}>{search.label}</Link></div>
+          <LangSwitch {...language} />
           <CartButton lang={lang} label={dict.nav.cart} labelWithCount={dict.nav.cartWithCount} />
         </div>
       </HeaderShell>

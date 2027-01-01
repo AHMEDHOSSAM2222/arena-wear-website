@@ -15,7 +15,7 @@ export default function Footer({ lang, site, catalog }) {
       <div className="footer-inner">
         <div className="footer-top">
           <div className="footer-brand">
-            <Link href={`/${lang}`} aria-label={site.name}><Logo light /></Link>
+            <Link href={`/${lang}`} aria-label={site.name}><Logo /></Link>
             <p>{pick(site.tagline, lang)}</p>
           </div>
           <nav className="footer-cols" aria-label={dict.nav.menu}>

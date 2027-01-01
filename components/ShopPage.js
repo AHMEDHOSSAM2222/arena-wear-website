@@ -20,7 +20,7 @@ export default function ShopPage({ lang, searchParams, collection = null }) {
 
   return (
     <div className="container shop">
-      <h1 className="wall-title">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
+      <h1 className="page-title">{filters.q ? fill(dict.shop.resultsFor, { q: filters.q }) : title}</h1>
       <div className="shop-layout">
         <ShopControls
           basePath={basePath}

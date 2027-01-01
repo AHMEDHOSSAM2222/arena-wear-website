@@ -37,7 +37,7 @@ export default function ReviewForm({ slug, lang, dict }) {
   )
   return (
     <details className="review-form">
-      <summary className="btn btn-dark">{dict.write}</summary>
+      <summary className="btn btn-outline">{dict.write}</summary>
       <form className="sheet" onSubmit={send} noValidate>
         <fieldset>
           <legend>{dict.stars}</legend>

@@ -1,7 +1,6 @@
 import { SavedProvider } from '@/components/Saved.js'
 import { notFound } from 'next/navigation'
-import { Archivo, IBM_Plex_Sans_Arabic, Lalezar } from 'next/font/google'
-import '../tears.css'
+import { IBM_Plex_Sans_Arabic, Schibsted_Grotesk } from 'next/font/google'
 import '../globals.css'
 import Chat from '@/components/Chat.js'
 import CartView from '@/components/CartView.js'
@@ -17,12 +16,10 @@ import { getCatalog, getSite, isHidden, isLive, canOrder } from '@/lib/source.js
 import { siteUrl, whatsappLink } from '@/lib/site.js'
 import { pageMeta } from '@/lib/seo.js'
 
-// Archivo goes from narrow (the words on the posters) to wide (the titles);
-// Lalezar is its match in Arabic. No Arial behind Archivo: it would take the
-// Arabic letters before Lalezar and Plex get them.
-const latin = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap', adjustFontFallback: false })
-const arabicTitles = Lalezar({ subsets: ['arabic'], weight: '400', variable: '--font-lalezar', display: 'swap' })
-const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], variable: '--font-plex-ar', display: 'swap' })
+// No Arial behind Schibsted Grotesk: it would take the Arabic letters before
+// Plex gets them.
+const latin = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-latin', display: 'swap', adjustFontFallback: false })
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], variable: '--font-arabic', display: 'swap' })
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }))
@@ -42,7 +39,7 @@ export async function generateMetadata({ params }) {
 }
 
 export const viewport = {
-  themeColor: '#111111',
+  themeColor: '#16181b',
 }
 
 export default async function RootLayout({ children, params }) {
@@ -55,7 +52,7 @@ export default async function RootLayout({ children, params }) {
   // The Meta Pixel, when Arena sent its ID (Website → Connection).
   const pixel = pixelLoader(site.metaPixel)
   return (
-    <html suppressHydrationWarning lang={lang} dir={dirOf(lang)} className={`${latin.variable} ${arabic.variable} ${arabicTitles.variable}`}>
+    <html suppressHydrationWarning lang={lang} dir={dirOf(lang)} className={`${latin.variable} ${arabic.variable}`}>
       <body>
         {pixel && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: pixel }} />}
         {pixel && <MetaPixel />}

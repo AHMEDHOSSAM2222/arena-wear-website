@@ -102,7 +102,7 @@ The site has these pages; every one exists under `/en/...` and `/ar/...`:
 - **Shop filters** (`/en/shop`) cover search, collection, size, colour, price, in stock only, and sort. They are kept in the address, so a filtered page can be shared.
 - **Product page:** photos, colours, sizes with their stock, size chart, quantity and Add to cart.
 - **Cart:** it is kept in the visitor's browser, and prices and stock are read fresh each time.
-- **The look** is street posters pasted on a concrete wall. A photo on a white background shows the model alone on the coloured paper, and any other photo shows whole in a frame. This is automatic, for every photo that arrives from Arena.
+- **The look** is a line of people on one studio floor. On the home page a visitor taps a person to see the pieces they wear. A photo on a white background shows the model alone on that floor, and any other photo shows whole. This is automatic, for every photo that arrives from Arena: someone photographed from head to shoes joins the row.
 - **Addresses without a language:** `/` and any address without `/en` or `/ar` go to the visitor's language. That is the language they chose before, else their browser's.
 - **Arabic pages** read right to left.
 - **Old Shopify addresses** (`/products/…`, `/collections/…`, `/pages/…`, `/policies/…`, `/search`, `/cart`, …) open the same page here (`lib/shopify.js`). A product address the website doesn't have goes to the closest product, or the shop.
@@ -130,9 +130,9 @@ Set `SITE_URL` (see `.env.example`) to the website's public address. It is used 
 - `proxy.js` — sends addresses without a language to `/en` or `/ar`, and old Shopify addresses to the same page here.
 - `components/` — header, footer, product cards, the product page, filters and cart.
 - `lib/catalog.js` — the product rules (filters, sorting, stock), used by the pages and the tests.
-- `lib/poster.js` — how a piece becomes a poster: its big word, the colour of its paper, and which photo it carries.
+- `lib/lineup.js` — who stands in the row on the home page, in which order, what they wear, and which photo a piece shows where.
 - `lib/cutout.js` — takes the white background out of a photo. Results are kept in `STORAGE_DIR`; `scripts/cutouts.js` makes the missing ones before a build.
-- `app/globals.css` — the design. `app/tears.css` has the torn edges, and `public/street/` the wall and the creases.
+- `app/globals.css` — the design.
 - `lib/cart.js` — the cart's rules.
 - `lib/orders.js` — the order rules (checking, pricing, shipping) and where orders are kept.
 - `lib/sync.js` — checks what the Arena system sends.

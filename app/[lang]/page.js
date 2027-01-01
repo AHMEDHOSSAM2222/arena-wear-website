@@ -1,53 +1,30 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Intro from '@/components/Intro.js'
-import { Price, ProductGrid, posterOf } from '@/components/ProductCard.js'
-import { pick, getDictionary } from '@/lib/i18n.js'
-import { isInStock, productBySlug, defaultColor, photosFor, parseFilters, filterProducts, sortProducts } from '@/lib/catalog.js'
-import { cutout } from '@/lib/cutout.js'
+import LineUp from '@/components/LineUp.js'
+import Pieces from '@/components/Pieces.js'
+import { productCards } from '@/components/ProductCard.js'
+import { pick, fill, getDictionary } from '@/lib/i18n.js'
+import { formatPrice } from '@/lib/format.js'
+import { collectionPicture, colorOf, isInStock, priceRange, sortProducts } from '@/lib/catalog.js'
+import { lineUp, wornWith } from '@/lib/lineup.js'
+import { picturesOf } from '@/lib/pictures.js'
+import { bottoms } from '@/lib/style.js'
 import { getCatalog, getSite } from '@/lib/source.js'
 import { collectionOrder } from '@/lib/store-copy.js'
 import { pageMeta } from '@/lib/seo.js'
 
-// The home page: posters pasted on a street wall. The three big ones, the
-// season's pieces, the banners from Arena, and one poster again and again.
+// The home page: everyone in a row on one studio floor, the pieces they
+// wear, every piece with its sizes, the banners from Arena, the collections.
 
-// The photos picked for the big posters: the piece, and which of its photos.
-// When one isn't there any more, the season's next piece takes its place.
-const PICKED = [['burgundy-quarter-zipper-sweatshirt', 3], ['off-white-round-hoodie', 1], ['burgundy-round-hoodie', 4]]
+const MOST = 8 // pieces under each tab
 
-async function bigPosters(catalog, pieces) {
-  const found = await Promise.all(PICKED.map(async ([slug, index]) => {
-    const product = productBySlug(catalog, slug)
-    const cut = product && isInStock(product) && await cutout(photosFor(product, defaultColor(product))[index])
-    return cut ? { product, cut } : null
-  }))
-  const spare = []
-  for (const product of pieces.filter(isInStock)) {
-    if (found.filter(Boolean).length + spare.length >= found.length) break
-    if (found.some((f) => f?.product === product)) continue
-    const { front } = await posterOf(product, catalog)
-    if (front?.cut) spare.push({ product, cut: front.cut })
-  }
-  return found.map((f) => f || spare.shift() || null)
-}
+// The collections shown with a photo, the first three of these there are.
+const DOORS = ['hoodies-zip-ups', 'polo-cardigan', 'sweatpants', 't-shirts-polos', 'tops', 'hoodies']
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
   return pageMeta(lang, '', { title: { absolute: 'Arena Wear' }, description: getDictionary(lang).meta.description })
-}
-
-function BigPoster({ piece, lang, className, children, preload }) {
-  const { product, cut } = piece
-  return (
-    <Link href={`/${lang}/products/${product.slug}`} className={`poster ${className}`} aria-label={pick(product.name, lang)}>
-      <span className="poster-sheet">
-        {children}
-        <Image src={cut.src} width={cut.width} height={cut.height} alt="" sizes="(min-width: 750px) 50vw, 90vw" preload={preload} />
-      </span>
-      <span className="sticker"><Price product={product} lang={lang} /></span>
-    </Link>
-  )
 }
 
 export default async function Home({ params }) {
@@ -58,65 +35,75 @@ export default async function Home({ params }) {
 
   const season = catalog.collections.find((c) => c.slug === 'winter-26')
     || catalog.collections.find((c) => /winter/i.test(`${c.slug} ${c.name.en}`)) || catalog.collections[0]
-  const seasonPage = season ? `/${lang}/collections/${season.slug}` : `/${lang}/shop`
-  const winter = /winter/i.test(`${season?.slug} ${season?.name.en}`)
-  const pieces = filterProducts(catalog, { ...parseFilters({}), collection: season?.slug || null })
-  const ordered = sortProducts(collectionOrder(pieces, season?.slug), 'featured')
-  const [first, second, repeated] = await bigPosters(catalog, ordered)
-  // What the first banner from Arena says (Website → Banners) goes on the
-  // black poster; its picture, like the others', on the wall further down.
-  const banners = site.banners || []
-  const says = banners[0] || {}
-  const words = (
-    <span className="hero-words" aria-hidden="true">{dict.home.poster.map((word) => <span key={word}>{word}</span>)}</span>
-  )
+  const inSeason = (p) => (p.collections ?? [p.collection]).includes(season?.slug)
+  const pieces = sortProducts([...collectionOrder(catalog.products.filter(inSeason), season?.slug), ...catalog.products.filter((p) => !inSeason(p))], 'featured')
+
+  const piece = (product, color) => {
+    const { min, max } = priceRange(product)
+    const price = formatPrice(min, lang)
+    return {
+      href: `/${lang}/products/${product.slug}`, name: pick(product.name, lang), color: pick(colorOf(catalog, color).name, lang),
+      price: max > min ? fill(dict.product.from, { price }) : price,
+    }
+  }
+  const row = await lineUp(catalog, pieces.filter(inSeason), picturesOf)
+  const people = row.map(({ product, color, cut }) => {
+    const other = wornWith(catalog, product, color)
+    const worn = [piece(product, color), ...(other ? [piece(other.product, other.color)] : [])]
+    return { cut, worn, label: worn.map((w) => `${w.name}, ${w.color}`).join(' + ') }
+  })
+
+  // The first pieces of every tab, whichever is open.
+  const part = (p) => (bottoms(p) ? 'bottoms' : 'tops')
+  const listed = pieces.filter((p, i) => i < MOST || pieces.filter((o) => part(o) === part(p)).indexOf(p) < MOST)
+  const cards = (await productCards(listed, { catalog, lang })).map((card, i) => ({ key: card.key, part: part(listed[i]), card }))
+  const tabs = [[null, dict.home.everything], ...['tops', 'bottoms'].filter((k) => cards.some((c) => c.part === k)).map((k) => [k, dict.home[k]])]
+
+  const banners = (site.banners || []).filter((b) => b.image || pick(b.title, lang))
+  const doors = DOORS.map((slug) => catalog.collections.find((c) => c.slug === slug)).filter(Boolean)
+    .map((c) => ({ ...c, photo: doorPhoto(catalog, c) })).filter((c) => c.photo).slice(0, 3)
 
   return (
     <>
       <Intro label={dict.home.enter} />
-      <h1 className="visually-hidden">Arena Wear</h1>
-      <section className={`hero${second ? '' : ' without-second'}`}>
-        {first ? <BigPoster piece={first} lang={lang} className="hero-first on-yellow" preload>{words}</BigPoster>
-          : <Link href={seasonPage} className="poster hero-first on-yellow" aria-label={dict.home.shopSeason}><span className="poster-sheet">{words}</span></Link>}
-        {second && <BigPoster piece={second} lang={lang} className="hero-second on-burgundy" preload />}
-        <div className="poster hero-season on-black">
-          <div className="poster-sheet">
-            <h2>{pick(says.title, lang) || (season ? pick(season.name, lang) : dict.shop.allProducts)}</h2>
-            <p>{pick(says.text, lang) || (winter ? dict.home.winterText : dict.home.seasonText)}</p>
-            <Link href={says.link ? `/${lang}/${says.link}` : seasonPage} className="btn btn-primary">{pick(says.button, lang) || dict.home.shopSeason}</Link>
+      {people.length ? <LineUp title={dict.home.pick} label={dict.home.people} people={people} /> : (
+        <section className="line line-empty">
+          <h1>{season ? pick(season.name, lang) : 'Arena Wear'}</h1>
+          <p>{pick(site.tagline, lang)}</p>
+          <Link href={season ? `/${lang}/collections/${season.slug}` : `/${lang}/shop`} className="btn btn-primary">{dict.home.shopSeason}</Link>
+        </section>
+      )}
+
+      <Pieces title={dict.home.pieces} tabs={tabs} cards={cards} most={MOST}>
+        <Link href={`/${lang}/shop`} className="btn btn-outline view-all">{dict.home.viewAll}</Link>
+      </Pieces>
+
+      {banners.map((b) => (
+        <section key={b.image || pick(b.title, 'en')} className="banner">
+          {b.image && <img src={b.image} alt="" loading="lazy" />}
+          <div className="banner-text">
+            <div>
+              {pick(b.title, lang) && <h2>{pick(b.title, lang)}</h2>}
+              {pick(b.text, lang) && <p>{pick(b.text, lang)}</p>}
+            </div>
+            <Link href={`/${lang}/${b.link || 'shop'}`} className="btn btn-primary">{pick(b.button, lang) || dict.home.shopSeason}</Link>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
-      <section className="container wall-section">
-        <h2 className="wall-title">{dict.home.wall}</h2>
-        <ProductGrid className="wall" products={ordered.slice(0, 8)} catalog={catalog} lang={lang} />
-        <Link href={seasonPage} className="btn btn-dark view-all">{dict.home.viewAll}</Link>
-      </section>
-
-      {banners.some((b) => b.image) && (
-        <section className="container banners">
-          {banners.filter((b) => b.image).map((b) => (
-            <Link key={b.image} href={`/${lang}/${b.link || 'shop'}`} className="poster banner on-paper">
-              <span className="poster-sheet"><img src={b.image} alt={pick(b.title, lang) || dict.home.shopAll} loading="lazy" /></span>
+      {doors.length === 3 && (
+        <section className="doors" aria-label={dict.nav.collections}>
+          {doors.map((c) => (
+            <Link key={c.slug} href={`/${lang}/collections/${c.slug}`}>
+              <Image src={c.photo} alt="" fill sizes="(min-width: 750px) 34vw, 100vw" />
+              <span>{pick(c.name, lang)}</span>
             </Link>
           ))}
         </section>
       )}
-
-      {repeated && (
-        <div className="repeated">
-          {Array.from({ length: 9 }, (_, i) => (
-            <Link key={i} href={`/${lang}/products/${repeated.product.slug}`} prefetch={false} className="poster on-yellow"
-              {...(i ? { 'aria-hidden': true, tabIndex: -1 } : { 'aria-label': pick(repeated.product.name, lang) })}>
-              <span className="poster-sheet">
-                <Image src={repeated.cut.src} width={repeated.cut.width} height={repeated.cut.height} alt="" sizes="300px" />
-                <span className="repeated-words" aria-hidden="true">{dict.home.justArena}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      )}
     </>
   )
 }
+
+// A collection's own photo, else one of its pieces'.
+const doorPhoto = (catalog, collection) => collectionPicture(catalog, collection)?.photo || null

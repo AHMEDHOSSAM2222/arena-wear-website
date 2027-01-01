@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCart } from './CartProvider.js'
-import { MenuIcon, CloseIcon, PlusIcon } from './Icons.js'
+import { BagIcon, MenuIcon, CloseIcon, PlusIcon } from './Icons.js'
 import { LOCALE_COOKIE, localizedPath } from '../lib/i18n.js'
 
 // The parts of the header that react to the visitor: the messages taking
@@ -49,7 +49,7 @@ export function CartButton({ lang, label, labelWithCount }) {
   return (
     <Link href={`/${lang}/cart`} className="cart-button" aria-label={shown ? labelWithCount.replace('{n}', shown) : label}
       onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && openCart()) e.preventDefault() }}>
-      {label} <span className={shown ? 'cart-count full' : 'cart-count'}>{shown > 99 ? '99+' : shown}</span>
+      <BagIcon />{shown > 0 && <span className="cart-count">{shown > 99 ? '99+' : shown}</span>}
     </Link>
   )
 }
