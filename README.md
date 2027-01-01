@@ -28,6 +28,10 @@ The Arena system on the shop PC connects to the website. The website never conne
 | `GET /api/sync/orders` | Answers `{ orders }`: the website orders the Arena system doesn't have yet, oldest first. |
 | `POST /api/sync/orders/received` `{ orders: [{ number, orderNumber, waiting }], highest }` | Tells the website which orders the Arena system has: in Orders (`orderNumber`), or waiting for a decision. `highest` is the last order number it has; new orders are numbered after it. |
 | `POST /api/sync/orders/status` `{ orders: [{ number, status, trackingNumber, orderNumber }] }` | Where each order stands in the Arena system, for the customer's tracking page. |
+| `GET /api/sync/checkouts` | Answers `{ checkouts }`: the people who wrote their number at checkout and left half an hour ago or more. |
+| `GET /api/sync/visits` `?since=` | Answers `{ visits, more }`: the visits that went on since then. |
+| `GET /api/sync/reviews` | Answers `{ reviews }`: what customers wrote, for the shop to read. |
+| `POST /api/sync/reviews/received` `{ ids }` | Lets go of the reviews the Arena system has. Those it shows come back with the catalog. |
 | `GET /api/sync/backup` | Every order, for the nightly backup the Arena system keeps on the shop PC. |
 | `POST /api/sync/backup` (a backup) | Puts a backup back: adds the orders the website doesn't have, and continues the numbers after them. |
 
@@ -37,7 +41,10 @@ What the website stores goes in `STORAGE_DIR` (default `./storage`):
 
 - `catalog.json` and `site.json`, the latest the Arena system sent;
 - `media/`, the photos, served at `/media/<name>`;
-- `orders/`, one file per website order (`W-10001.json`, …).
+- `orders/`, one file per website order (`W-10001.json`, …);
+- `checkouts/`, the checkouts not finished yet, for 30 days at most;
+- `visits/`, one file a day of what was opened, for 60 days;
+- `reviews/`, the reviews the Arena system hasn't collected yet.
 
 Until the Arena system sends something, the samples in `data/` show, and the checkout is closed.
 
@@ -50,6 +57,20 @@ Until the Arena system sends something, the samples in `data/` show, and the che
 - InstaPay customers transfer the total, shipping included, and type the transfer's reference number.
 - The thank-you page has the order's own private link, and a WhatsApp button with the order written out.
 - On every sync the Arena system collects the new orders into Orders and sends back where each one stands. The customer's tracking page (`/en/track`, order number and phone) shows it.
+
+### Offers and codes
+
+`lib/offers.js` takes the offers made in Arena → Website → Offers off the bag: pieces together for a price, a percentage, pounds, or free shipping, by themselves or with a code. The bag, the checkout and the order use the same function, and the server works it out again when the order is placed. The customer always gets the best set of offers.
+
+### Unfinished checkouts, visits and reviews
+
+- Once a customer writes a right mobile number at checkout, the website keeps what they filled in (`lib/checkouts.js`). An order with the same number takes it away. The link in the shop's WhatsApp message (`/ar/cart?bag=SKU:2,SKU:1`) fills the same bag.
+- `lib/visits.js` counts visits: where each came from, the products it opened, and whether it reached the bag, the checkout and an order. It keeps no name, number or internet address, and leaves robots out.
+- A review shows on the product's page only after someone shows it in Arena → Website → Reviews.
+
+### Instagram and Facebook
+
+`/feeds/meta.xml` lists every colour and size with its photo, price and stock, for Meta's catalog (Arabic: `/feeds/meta.xml?lang=ar`). Its item numbers are the SKUs the Meta Pixel sends.
 
 ### Settings
 

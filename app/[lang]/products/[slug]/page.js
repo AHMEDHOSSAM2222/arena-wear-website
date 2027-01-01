@@ -5,12 +5,13 @@ import ProductView from '@/components/ProductView.js'
 import { ProductGrid } from '@/components/ProductCard.js'
 import { getDictionary, pick, LOCALES } from '@/lib/i18n.js'
 import { productBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
-import { getCatalog, getSite } from '@/lib/source.js'
+import { getCatalog, getSite, isLive } from '@/lib/source.js'
 import { nearestPage } from '@/lib/shopify.js'
 import { picturesOf } from '@/lib/pictures.js'
 import { posterPhoto, posterWords, productPaper, wordSize } from '@/lib/poster.js'
 import { bottoms } from '@/lib/style.js'
 import { siteUrl } from '@/lib/site.js'
+import { offersFor } from '@/lib/offers.js'
 import { pageMeta } from '@/lib/seo.js'
 
 // A product Arena publishes after the website was built has its page made
@@ -95,11 +96,12 @@ export default async function ProductPage({ params }) {
         lang={lang}
         dict={{ product: dict.product, sizeChart: dict.sizeChart, sizeFinder: dict.sizeFinder, policies: dict.policies }}
         initialColor={defaultColor(product)}
+        offers={offersFor(site.offers, product.slug).map((o) => pick(o.name, lang))}
         shipping={delivery(site, lang)}
         policy={returns(site, lang)}
       />
 
-      <Reviews catalog={catalog} lang={lang} slug={product.slug}/>
+      <Reviews catalog={catalog} lang={lang} slug={product.slug} canWrite={isLive() && !site.preview} />
       {others.length > 0 && <section className="related">
         <h2 className="wall-title">{dict.product.related}</h2>
         <ProductGrid products={others} catalog={catalog} lang={lang} />

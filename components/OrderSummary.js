@@ -1,4 +1,4 @@
-import { fill } from '../lib/i18n.js'
+import { fill, pick } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
 
 // An order as the customer sees it: where it stands, what is in it, and
@@ -34,6 +34,17 @@ export function OrderStatus({ order, dict }) {
   )
 }
 
+// What the offers and the code took off, a line each. (The mark before the
+// minus keeps it on the number's left in Arabic too.)
+export function Discounts({ discounts = [], lang }) {
+  return discounts.map((d) => (
+    <div className="summary-row small off" key={`${pick(d.name, 'en')}|${d.code}`}>
+      <span>{pick(d.name, lang)}{d.code && <> · <bdi className="mono">{d.code}</bdi></>}</span>
+      <span className="num">{`\u200e−${formatPrice(d.amount, lang)}`}</span>
+    </div>
+  ))
+}
+
 export function OrderLines({ order, dict, lang }) {
   const ar = lang === 'ar'
   return (
@@ -50,7 +61,8 @@ export function OrderLines({ order, dict, lang }) {
         ))}
       </ul>
       <div className="summary-row small"><span>{dict.checkout.subtotal}</span><span>{formatPrice(order.subtotal, lang)}</span></div>
-      <div className="summary-row small"><span>{dict.checkout.shipping}</span><span>{formatPrice(order.shipping, lang)}</span></div>
+      <Discounts discounts={order.discounts} lang={lang} />
+      <div className="summary-row small"><span>{dict.checkout.shipping}</span><span>{order.freeShipping ? dict.checkout.free : formatPrice(order.shipping, lang)}</span></div>
       <div className="summary-row"><span>{dict.checkout.total}</span><strong>{formatPrice(order.total, lang)}</strong></div>
       <p className="hint">
         {dict.order.paidBy}: {order.payment.method === 'INSTAPAY' ? dict.checkout.instapay : dict.checkout.cod}

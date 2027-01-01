@@ -1,10 +1,12 @@
 import { revalidatePath } from 'next/cache'
 import { getCatalog, getSite, canOrder } from '../../../lib/source.js'
 import { priceOrder, placeOrder, publicOrder, OrderError } from '../../../lib/orders.js'
+import { CHECKOUT_ID, finishCheckout } from '../../../lib/checkouts.js'
+import { recordOrder } from '../../../lib/visits.js'
 
 // A customer places an order. Everything is checked again here: the
 // details, each piece's price now, the stock (less what other orders not
-// yet in Arena hold), and the shipping for the governorate.
+// yet in Arena hold), the offers and the code, and the shipping for the governorate.
 
 const recent = new Map() // ip -> times of its last orders
 const LIMIT = 6
@@ -29,8 +31,13 @@ export async function POST(request) {
     // A box only robots fill in.
     if (body?.website) throw new OrderError('Not accepted', 400)
     if (tooMany(request)) throw new OrderError('Too many orders from here — please wait a few minutes or message us on WhatsApp', 429)
-    const priced = priceOrder(getCatalog(), getSite(), body)
-    const order = await placeOrder(priced)
+    const site = getSite()
+    const priced = priceOrder(getCatalog(), site, body)
+    const checkoutId = CHECKOUT_ID.test(String(body?.checkoutId || '')) ? String(body.checkoutId) : null
+    const order = await placeOrder({ ...priced, checkoutId }, site.offers)
+    // Nothing is unfinished now, and the visit ended in an order. Neither
+    // may ever fail an order that is already placed.
+    try { finishCheckout(checkoutId); recordOrder(body.visit, order.number) } catch (err) { console.error('[order]', err) }
     // The pages of what was bought show the lower stock.
     for (const slug of new Set(order.items.map((l) => l.slug))) {
       revalidatePath(`/en/products/${slug}`)

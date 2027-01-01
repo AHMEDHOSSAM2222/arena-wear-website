@@ -8,14 +8,36 @@ import { useCart } from './CartProvider.js'
 import { LOW_STOCK } from '../lib/catalog.js'
 import { fill } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
-import { priceLines, subtotal } from '../lib/cart.js'
+import { priceLines } from '../lib/cart.js'
+import { priceBag } from '../lib/offers.js'
+import { Discounts } from './OrderSummary.js'
 
-// The cart: each piece with its price now and its stock, and the total.
+// The cart: each piece with its price now and its stock, the offers it
+// gets, and the total.
 // Prices are fetched fresh, so a changed price shows at once.
+
+// How far the bag is from free shipping, by the shop's own amount or by an
+// offer ("free shipping on any 2 pieces").
+function ShippingProgress({ bag, threshold, dict, lang }) {
+  const needs = bag.shippingNeeds
+  const done = bag.freeShipping || (threshold > 0 && bag.total >= threshold)
+  let text = dict.cart.freeShippingDone
+  let bar = { max: 1, value: 1 }
+  if (!done && needs?.why === 'pieces') {
+    text = needs.pieces === 1 ? dict.cart.freeShippingPiece : fill(dict.cart.freeShippingPieces, { n: needs.pieces })
+    bar = { max: needs.of, value: needs.have }
+  } else if (!done && (needs || threshold > 0)) {
+    const missing = needs ? needs.amount : threshold - bag.total
+    text = fill(dict.cart.freeShippingAmount, { amount: formatPrice(missing, lang) })
+    bar = needs ? { max: needs.of, value: needs.have } : { max: threshold, value: bag.total }
+  } else if (!done) return <p className="hint">{dict.cart.shippingNote}</p>
+  return <div className="ship-progress"><p>{text}</p><progress {...bar} aria-label={text} /></div>
+}
 
 export default function CartView({ lang, dict, threshold, pairs = {}, cards, recommendations, delivery, returns, preview, canCheckout = false }) {
   const cart = useCart()
   const [details, setDetails] = useState(null)
+  const [offers, setOffers] = useState([])
   const skus = cart.items.map((l) => l.sku).sort().join(',')
 
   useEffect(() => {
@@ -24,7 +46,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
     let live = true
     fetch(`/api/cart?lang=${lang}&skus=${encodeURIComponent(skus)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data) => { if (live) setDetails(data.items || {}) })
+      .then((data) => { if (live) { setOffers(data.offers || []); setDetails(data.items || {}) } })
       .catch(() => { if (live) setDetails({}) })
     return () => { live = false }
   }, [cart.ready, skus, lang])
@@ -44,7 +66,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
   }
 
   const lines = priceLines(cart.items, details)
-  const total = subtotal(lines)
+  const bag = priceBag(lines.filter((l) => l.available), offers)
   const inBag=new Set(lines.map(l=>l.slug))
   const extras=[...new Set(lines.flatMap(l=>pairs[l.slug]||[]))].filter(id=>!inBag.has(id)).slice(0,2)
   const blocked=lines.some(l=>!l.available)
@@ -94,13 +116,11 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
       <aside className="sheet cart-summary" aria-label={dict.cart.subtotal}>
         <div className="summary-row">
           <span>{dict.cart.subtotal}</span>
-          <strong>{formatPrice(total, lang)}</strong>
+          <strong>{formatPrice(bag.subtotal, lang)}</strong>
         </div>
-        {threshold > 0 ? <div className="ship-progress">
-          <p>{total >= threshold ? (lang==='ar'?'وصلت للشحن المجاني':'Free shipping unlocked') :
-            (lang==='ar' ? 'فاضل ' + formatPrice(threshold-total,lang) + ' للشحن المجاني' : formatPrice(threshold-total,lang)+' away from free shipping')}</p>
-          <progress max={threshold} value={Math.min(total,threshold)} aria-label={dict.cart.shippingNote}/>
-        </div> : <p className="hint">{dict.cart.shippingNote}</p>}
+        <Discounts discounts={bag.discounts} lang={lang} />
+        {bag.discount > 0 && <div className="summary-row"><span>{dict.cart.afterOffers}</span><strong>{formatPrice(bag.total, lang)}</strong></div>}
+        <ShippingProgress bag={bag} threshold={threshold} dict={dict} lang={lang} />
         {blocked ? <p role="alert">{lang==='ar'?'احذف القطع غير المتاحة عشان تكمل الطلب':'Remove unavailable items to continue'}</p> : canCheckout ? (
           <Link href={`/${lang}/checkout`} onClick={()=>{for(const line of lines) if(line.lowered) cart.setQuantity(line.sku,line.quantity,line.stock)}} className="btn btn-primary btn-block">{dict.cart.checkout}</Link>
         ) : (

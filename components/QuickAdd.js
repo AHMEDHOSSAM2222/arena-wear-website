@@ -31,7 +31,7 @@ export default function QuickAdd({ lang, name, slug, options }) {
           const full = cart.items.some(line => line.sku === v.sku && line.quantity >= v.stock)
           return <button key={v.sku} disabled={full} onClick={() => {
             cart.add(v.sku, 1, v.stock)
-            track('AddToCart', contentsOf([{ slug, quantity: 1, price: v.price }], v.price))
+            track('AddToCart', contentsOf([{ sku: v.sku, quantity: 1 }], v.price))
             dialog.current.close()
           }}>{v.size}<small>{full ? (ar ? 'في السلة' : 'In bag') : formatPrice(v.price, lang)}</small></button>
         })}</div>

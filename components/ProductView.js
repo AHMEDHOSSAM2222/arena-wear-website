@@ -14,7 +14,7 @@ import { TruckIcon, PantsIcon, LockIcon, ChevronIcon, BagPlusIcon } from './Icon
 import { pick, fill } from '../lib/i18n.js'
 import { formatPrice } from '../lib/format.js'
 import { LOW_STOCK, sortSizes, variantOf, stockOf, photosFor, variantPrice, priceRange } from '../lib/catalog.js'
-import { track, CURRENCY } from '../lib/pixel.js'
+import { track, contentsOf, CURRENCY } from '../lib/pixel.js'
 
 // The top of a product page: photos on one side; colour, size, quantity
 // and Add to cart on the other. Everything here follows the colour picked.
@@ -120,7 +120,7 @@ function Detail({ icon, title, children }) {
   )
 }
 
-export default function ProductView({ product, looks, palette, siblings, sizeChart, lang, dict, initialColor, shipping, policy }) {
+export default function ProductView({ product, looks, palette, siblings, sizeChart, lang, dict, initialColor, offers = [], shipping, policy }) {
   const cart = useCart()
   const router = useRouter()
   const d = dict.product
@@ -153,7 +153,7 @@ export default function ProductView({ product, looks, palette, siblings, sizeCha
   const policyLink = <Link className="text-link" href={`/${lang}/policies`}>{dict.policies.title}</Link>
 
   useEffect(() => {
-    track('ViewContent', { content_type: 'product', content_ids: [product.slug], content_name: product.name.en, value: product.price, currency: CURRENCY })
+    track('ViewContent', { content_type: 'product_group', content_ids: [product.slug], content_name: product.name.en, value: product.price, currency: CURRENCY })
     const observer = new IntersectionObserver(([entry]) => setSticky(entry.boundingClientRect.bottom <= 0))
     observer.observe(buttons.current)
     return () => observer.disconnect()
@@ -175,7 +175,7 @@ export default function ProductView({ product, looks, palette, siblings, sizeCha
     if (available) {
       const q = Math.min(quantity, available)
       cart.add(variant.sku, q, stock, { showPanel: !buyNow })
-      track('AddToCart', { content_type: 'product', content_ids: [product.slug], contents: [{ id: product.slug, quantity: q, item_price: price }], value: price * q, currency: CURRENCY })
+      track('AddToCart', contentsOf([{ sku: variant.sku, quantity: q }], price * q))
       setQuantity(1)
     } else if (!buyNow) cart.openCart()
     if (buyNow) router.push(`/${lang}/checkout`)
@@ -204,6 +204,7 @@ export default function ProductView({ product, looks, palette, siblings, sizeCha
           <span className="price-now">{shownPrice}</span>
           {product.compareAtPrice > price && <s className="price-was">{formatPrice(product.compareAtPrice, lang)}</s>}
         </div>
+        {offers.length > 0 && <ul className="product-offers" aria-label={d.offers}>{offers.map((name) => <li key={name}>{name}</li>)}</ul>}
         <p className="label">{d.color}: <bdi>{colorName}</bdi></p>
         <div className="swatches">
           {siblings.length > 1 ? siblings.map((item) => (
