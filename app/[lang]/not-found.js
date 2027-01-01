@@ -12,14 +12,9 @@ export default async function NotFound() {
   const dict = getDictionary(lang)
   return (
     <div className="container not-found">
-      <div className="poster on-yellow">
-        <div className="poster-sheet">
-          <p className="not-found-code" aria-hidden="true">404</p>
-          <h1>{dict.notFound.title}</h1>
-          <p>{dict.notFound.text}</p>
-          <Link href={`/${lang}/shop`} className="btn btn-dark">{dict.notFound.back}</Link>
-        </div>
-      </div>
+      <h1 className="page-title">{dict.notFound.title}</h1>
+      <p className="lead">{dict.notFound.text}</p>
+      <Link href={`/${lang}/shop`} className="btn btn-primary">{dict.notFound.back}</Link>
     </div>
   )
 }

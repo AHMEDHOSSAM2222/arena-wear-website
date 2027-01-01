@@ -3,20 +3,14 @@
 
 const base = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false }
 
-export const BagPlusIcon = (p) => (
-  <svg {...base} strokeWidth={2} {...p}><path d="M12 20H6.5A2.5 2.5 0 0 1 4 17.5V10a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 10v2M8.5 7.5v-1a3.5 3.5 0 0 1 7 0v1M18.5 15v6M15.5 18h6" /></svg>
+export const BagIcon = (p) => (
+  <svg {...base} strokeWidth={1.8} {...p}><path d="M5 8h14l1 12.5H4L5 8ZM8.5 8V6.8a3.5 3.5 0 0 1 7 0V8" /></svg>
 )
 export const PlusIcon = (p) => (
   <svg {...base} strokeWidth={2.4} {...p}><path d="M12 5v14M5 12h14" /></svg>
 )
 export const ChevronIcon = (p) => (
   <svg {...base} strokeWidth={2.4} {...p}><path d="m6 9 6 6 6-6" /></svg>
-)
-export const PantsIcon = (p) => (
-  <svg {...base} strokeWidth={1.4} {...p}><path d="M7 3h10l2 18h-5L12 10l-2 11H5L7 3ZM6.7 6.5h10.6" /></svg>
-)
-export const LockIcon = (p) => (
-  <svg {...base} strokeWidth={1.4} {...p}><rect x="4.5" y="9.5" width="15" height="11.5" /><path d="M8 9.5V7a4 4 0 0 1 8 0v2.5M12 14v3" /></svg>
 )
 export const MenuIcon = (p) => (
   <svg {...base} {...p}><path strokeWidth="2" d="M5 9h14M5 15.5h14" /></svg>
@@ -32,9 +26,6 @@ export const FilterIcon = (p) => (
 )
 export const ArrowIcon = ({ className = '', ...p }) => (
   <svg {...base} className={`flip ${className}`} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-)
-export const TruckIcon = (p) => (
-  <svg {...base} {...p}><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></svg>
 )
 export const CashIcon = (p) => (
   <svg {...base} {...p}><rect x="3" y="6" width="18" height="12" rx="1.5" /><circle cx="12" cy="12" r="2.6" /><path d="M6 9v.01M18 15v.01" /></svg>

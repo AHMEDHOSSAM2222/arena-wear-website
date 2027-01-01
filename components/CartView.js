@@ -136,7 +136,7 @@ export default function CartView({ lang, dict, threshold, pairs = {}, cards, rec
         </div>
       </aside>
       {extras.length>0 && <section className="matches">
-        <h2 className="wall-title">{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
+        <h2 className="page-title">{lang==='ar'?'كمّل الإطلالة':'Complete the look'}</h2>
         <div className="product-grid">{extras.map(id=>cards[id])}</div>
       </section>}
     </div>

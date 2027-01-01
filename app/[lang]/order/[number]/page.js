@@ -25,7 +25,7 @@ export default async function OrderPage({ params, searchParams }) {
   if (!found || !t || found.token !== t) {
     return (
       <div className="container not-found">
-        <h1 className="wall-title">{dict.order.notFound}</h1>
+        <h1 className="page-title">{dict.order.notFound}</h1>
         <Link href={`/${lang}/track`} className="btn btn-primary">{dict.order.track}</Link>
       </div>
     )
@@ -41,13 +41,12 @@ export default async function OrderPage({ params, searchParams }) {
       <Steps lang={lang} step={2}/>
       <div className="sheet order-hero">
         <div className="receipt-number" dir="ltr">{order.number}</div>
-        <p className="eyebrow">{fill(dict.order.keep, { number: order.number })}</p>
-        <h1 className="wall-title">{fill(dict.order.title, { name: firstName })}</h1>
+        <h1 className="page-title">{fill(dict.order.title, { name: firstName })}</h1>
         <p className="lead">{fill(dict.order.placed, { number: order.number })} {pick(site.delivery,lang) && fill(dict.order.next, { days: pick(site.delivery, lang) })}</p>
         {order.payment.method === 'INSTAPAY' && <p className="lead">{fill(dict.order.instapayCheck, { reference: order.payment.reference })}</p>}
         <div className="order-actions">
           {chat && (
-            <a href={chat} target="_blank" rel="noopener noreferrer" className="btn btn-gold"><ChatIcon /> {dict.order.whatsapp}</a>
+            <a href={chat} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><ChatIcon /> {dict.order.whatsapp}</a>
           )}
           <Link href={`/${lang}/shop`} className="btn btn-outline">{dict.order.continue}</Link>
         </div>

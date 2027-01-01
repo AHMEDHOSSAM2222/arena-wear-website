@@ -17,7 +17,7 @@ export default async function Contact({ params }) {
   const chat = whatsappLink(site)
   return (
     <div className="container text-page">
-      <h1 className="wall-title">{dict.contact.title}</h1>
+      <h1 className="page-title">{dict.contact.title}</h1>
       <p className="lead">{dict.contact.intro}</p>
       <div className="contact-grid">
         {chat && (

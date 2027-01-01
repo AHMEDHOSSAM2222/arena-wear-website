@@ -2,13 +2,13 @@ import Reviews from '@/components/Reviews.js'
 import {delivery,returns} from '@/lib/delivery.js'
 import { redirect } from 'next/navigation'
 import ProductView from '@/components/ProductView.js'
-import { ProductGrid } from '@/components/ProductCard.js'
+import { ProductGrid, Price } from '@/components/ProductCard.js'
 import { getDictionary, pick, LOCALES } from '@/lib/i18n.js'
 import { productBySlug, relatedProducts, defaultColor, isInStock, sizeChartOf, photosFor } from '@/lib/catalog.js'
 import { getCatalog, getSite, isLive } from '@/lib/source.js'
 import { nearestPage } from '@/lib/shopify.js'
 import { picturesOf } from '@/lib/pictures.js'
-import { posterPhoto, posterWords, productPaper, wordSize } from '@/lib/poster.js'
+import { cardPhoto, pagePhotos, wornWith } from '@/lib/lineup.js'
 import { bottoms } from '@/lib/style.js'
 import { siteUrl } from '@/lib/site.js'
 import { offersFor } from '@/lib/offers.js'
@@ -56,13 +56,18 @@ export default async function ProductPage({ params }) {
   const siblings = group ? group.map((id) => productBySlug(catalog, id))
     .filter(Boolean).map((p) => ({ slug: p.slug, ...catalog.colors[defaultColor(p)] })) : []
 
-  // Each colour's poster, opening on the photo its card shows.
-  const words = posterWords(product.name, lang, product.colors.map((c) => palette[c]?.name))
+  // Each colour's photos, the whole outfit first, and what it is worn with.
   const looks = Object.fromEntries(await Promise.all(product.colors.map(async (c) => {
-    const pictures = await picturesOf(product, c)
-    const front = posterPhoto(pictures, bottoms(product))
-    const slides = front ? [front, ...pictures.filter((p) => p !== front)] : []
-    return [c, { slides, words, size: wordSize(words), paper: productPaper(palette[c]?.hex, front?.cut?.glow) }]
+    const other = wornWith(catalog, product, c)
+    return [c, {
+      photos: pagePhotos(await picturesOf(product, c), bottoms(product)),
+      worn: other && {
+        href: `/${lang}/products/${other.product.slug}`,
+        name: pick(other.product.name, lang),
+        picture: cardPhoto(await picturesOf(other.product, other.color), bottoms(other.product)),
+        price: <Price product={other.product} lang={lang} />,
+      },
+    }]
   })))
 
   // What Google reads about the product: name, price, in stock or not.
@@ -84,7 +89,7 @@ export default async function ProductPage({ params }) {
   }
 
   return (
-    <div className="product-page container">
+    <div className="product-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <ProductView
         key={product.slug}
@@ -102,8 +107,8 @@ export default async function ProductPage({ params }) {
       />
 
       <Reviews catalog={catalog} lang={lang} slug={product.slug} canWrite={isLive() && !site.preview} />
-      {others.length > 0 && <section className="related">
-        <h2 className="wall-title">{dict.product.related}</h2>
+      {others.length > 0 && <section className="pieces">
+        <div className="pieces-top"><h2>{dict.product.related}</h2></div>
         <ProductGrid products={others} catalog={catalog} lang={lang} />
       </section>}
     </div>

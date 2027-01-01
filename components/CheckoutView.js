@@ -286,7 +286,7 @@ export default function CheckoutView({ lang, dict, governorates, instapay, thres
                 <input id="co-code" className="input mono" dir="ltr" autoComplete="off" autoCapitalize="characters" value={typed} onChange={(e) => { setTyped(e.target.value); setErrors((er) => ({ ...er, code: undefined })); setCoded(null) }}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (normalizeCode(typed)) applyCode(normalizeCode(typed)) } }}
                   aria-invalid={Boolean(codeError)} aria-describedby={codeError ? 'co-code-error' : undefined} />
-                <button type="button" className="btn btn-dark" disabled={!normalizeCode(typed)} onClick={() => applyCode(normalizeCode(typed))}>{c.applyCode}</button>
+                <button type="button" className="btn btn-outline" disabled={!normalizeCode(typed)} onClick={() => applyCode(normalizeCode(typed))}>{c.applyCode}</button>
               </div>
             </Field>
           )}

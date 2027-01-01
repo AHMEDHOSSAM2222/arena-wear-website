@@ -27,7 +27,7 @@ test('a photo on white gives the figure alone, once', async () => {
   const cut = await cutout(src)
   assert.match(cut.src, /^\/media\/[0-9a-f]{64}\.webp$/)
   assert.ok(Math.abs(cut.width / cut.height - 0.4) < 0.03, `${cut.width}x${cut.height}`)
-  assert.ok(!cut.top && !cut.side)
+  assert.ok(!cut.top && !cut.side && !cut.bottom)
   const { data, info } = await sharp(path.join(media, path.basename(cut.src))).raw().toBuffer({ resolveWithObject: true })
   assert.equal(info.channels, 4)
   assert.equal(data[3], 0, 'the corner is see-through')
