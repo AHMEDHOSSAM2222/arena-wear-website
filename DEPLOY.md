@@ -94,7 +94,8 @@ The website is hidden from Google until you open it (step 8), so you can check i
 - **Old Shopify links:** open a few of them with the test address in front, e.g. `https://new.arenawear.com/products/<the Shopify address>`. Each should open the same product.
   - Product and collection addresses work when the product or collection has the **same web address** as on Shopify. Set it in Arena → Website → the product → **Web address**; Shopify shows it as the last part of the product's link.
   - An address the website doesn't have goes to the closest product, or the shop.
-- **Meta Pixel** (optional): paste its ID in Arena → Website → Connection. The **Meta Pixel Helper** extension for Chrome shows its events on the website.
+- **Meta Pixel** (optional): paste its ID in Arena → Website → Connection. The **Meta Pixel Helper** extension for Chrome shows its events on the website. Orders you place while testing count as sales in Meta, so you may prefer to add it when the website opens.
+- **Conversions API** (optional, with the Pixel): paste the token from Meta Events Manager → the Pixel → Settings in the same place, so the server tells Meta about purchases the browsers don't. **Send a test** there shows in Meta under **Test events**.
 
 ## 7. Switch the domain
 
