@@ -9,6 +9,9 @@
 #  - Both run as Windows' own "Local Service", which has no rights over the
 #    server, and is kept out of Arena's folder when Arena is on this server.
 #  - The Windows firewall is opened for the website alone (ports 80 and 443).
+#  - Another website on this server (WAMP, IIS) keeps port 80 and is left
+#    alone: this one then takes another port for http, usually 8080, and the
+#    router brings port 80 of the domain's address to that.
 #  - When Arena is on this server too, it is connected to the website.
 #
 # It uses the folders of website-test.cmd, next to this one: what Arena sent
@@ -30,6 +33,7 @@ $caddy = Join-Path $base 'caddy.exe'
 $newCaddy = Join-Path $base 'caddy-new.exe'
 $certificates = Join-Path $base 'certificates'
 $domainFile = Join-Path $base 'domain.txt'
+$httpFile = Join-Path $base 'http-port.txt'
 $hostsFile = Join-Path $env:SystemRoot 'System32/drivers/etc/hosts'
 $mark = '# Arena Wear website'
 $port = 3000
@@ -50,6 +54,14 @@ function Save($file, [string[]]$lines) { [IO.File]::WriteAllLines($file, $lines)
 # The programs that listen on a port.
 function Listening($number) {
   @(Get-NetTCPConnection -LocalPort $number -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique)
+}
+# The program other than Caddy that has a port, or nothing.
+function OtherOn($number) {
+  foreach ($id in (Listening $number)) {
+    if ($id -eq 4) { return 'Windows itself, usually IIS' }
+    $program = (Get-Process -Id $id -ErrorAction SilentlyContinue).ProcessName
+    if ($program -ne 'caddy') { return "$program" }
+  }
 }
 function CloseOn($number, $program) {
   foreach ($id in (Listening $number)) {
@@ -154,7 +166,7 @@ function Remove-Website {
   foreach ($name in $websiteTask, $httpsTask) { Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue }
   Remove-NetFirewallRule -DisplayName $firewallRule -ErrorAction SilentlyContinue
   Set-Hosts @()
-  Remove-Item $domainFile, (Join-Path $base 'built.txt') -ErrorAction SilentlyContinue
+  Remove-Item $domainFile, $httpFile, (Join-Path $base 'built.txt') -ErrorAction SilentlyContinue
   Write-Host 'Done. What Arena sent and the orders are still in' $data
   Write-Host 'For the test copy (website-test.cmd): first empty the website address in Arena, Website, Connection.'
 }
@@ -173,13 +185,16 @@ function Install-Website {
   if ($name -notmatch '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$') { throw """$name"" doesn't look like a domain (e.g. arenawear.com)." }
   $url = "https://$name"
 
-  foreach ($number in 80, 443) {
-    foreach ($id in (Listening $number)) {
-      $program = (Get-Process -Id $id -ErrorAction SilentlyContinue).ProcessName
-      if ($program -eq 'caddy') { continue }
-      if ($id -eq 4) { $program = 'Windows itself, usually IIS (in services.msc, stop "World Wide Web Publishing Service" and set it to Disabled, if nothing of yours needs it)' }
-      throw "Port $number, which the website needs, is used by: $program"
-    }
+  $other = OtherOn 443
+  if ($other) { throw "Port 443, which the website needs for https, is used by: $other" }
+  # The port for http stays the same from run to run: the router points at it.
+  $http = 80
+  $other = OtherOn 80
+  if ($other -or (Test-Path $httpFile)) {
+    $choices = @(8080, 8088, 8880)
+    if (Test-Path $httpFile) { $choices = @([int](Get-Content $httpFile -TotalCount 1)) + $choices }
+    $http = $choices | Where-Object { -not (OtherOn $_) } | Select-Object -First 1
+    if (-not $http) { throw "Port 80 is used by $other, and ports 8080, 8088 and 8880 by other programs." }
   }
 
   $public = ''
@@ -192,6 +207,7 @@ function Install-Website {
   Write-Host "This server goes out to the internet as: $(if ($public) { $public } else { 'could not be found' })"
 
   foreach ($folder in $data, $base, $logs, $certificates) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
+  if ($http -ne 80) { Save $httpFile @("$http") }
   Get-Caddy
 
   # The key Arena and the website share: the test copy's, or a new one.
@@ -247,6 +263,7 @@ function Install-Website {
 {
 	admin off
 	persist_config off
+	http_port $http
 	servers {
 		protocols h1 h2
 	}
@@ -294,7 +311,7 @@ www.$name {
   Add-Task $websiteTask $node """$script"" ""$(Join-Path $logs 'website.log')"" $port" $site
   Add-Task $httpsTask $caddy "run --config ""$caddyfileFile"" --adapter caddyfile" $base
   Remove-NetFirewallRule -DisplayName $firewallRule -ErrorAction SilentlyContinue
-  New-NetFirewallRule -DisplayName $firewallRule -Direction Inbound -Action Allow -Protocol TCP -LocalPort 80, 443 | Out-Null
+  New-NetFirewallRule -DisplayName $firewallRule -Direction Inbound -Action Allow -Protocol TCP -LocalPort $http, 443 | Out-Null
   Set-Hosts $names
   Save $domainFile @($name)
   Start-Website
@@ -315,8 +332,11 @@ www.$name {
       Write-Host "     This server goes out as $public. That is the address to use, unless the line"
       Write-Host '     has several and the router brings another one in to this server.'
     }
-    if ($lan -ne $public) { Write-Host "  2. On the router, forward TCP ports 80 and 443 of that address to this server: $lan" }
-    else { Write-Host '  2. At the company the server is from, TCP ports 80 and 443 are open.' }
+    if ($lan -ne $public) {
+      Write-Host '  2. On the router, two TCP ports of that address come to this server:'
+      Write-Host "       443  to  $lan port 443"
+      Write-Host "       80   to  $lan port $http"
+    } else { Write-Host '  2. At the company the server is from, TCP ports 80 and 443 are open.' }
     Write-Host '  3. Then run this again. A change in DNS can take a few hours to arrive.'
     Write-Host "  What https said is in $(Join-Path $logs 'https.log')"
     return
@@ -332,6 +352,11 @@ www.$name {
   Write-Host "  The website:   $url"
   Write-Host '                 Open it on a phone with its Wi-Fi off, to see it as customers do.'
   Write-Host '                 Hidden from Google until you open it in Arena, Website, Connection.'
+  if ($http -ne 80) {
+    Write-Host ''
+    Write-Host "  Port 80 here belongs to another program, which stays as it is. For http://$name to"
+    Write-Host "  open the website too, the router has to bring port 80 of $($points -join ', ') to port $http here."
+  }
   if ($names.Count -eq 1) { Write-Host "                 www.$name doesn't point here yet: once it does, run this again." }
   if (-not (Test-Path $arena)) {
     Write-Host ''
