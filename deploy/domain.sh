@@ -69,9 +69,6 @@ cat > /etc/caddy/Caddyfile <<CADDY
 (security) {
 	header {
 		Strict-Transport-Security "max-age=31536000"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Frame-Options "SAMEORIGIN"
 		-Server
 	}
 }
@@ -79,6 +76,11 @@ cat > /etc/caddy/Caddyfile <<CADDY
 $DOMAIN {
 	import security
 	encode zstd gzip
+	# Nothing a customer sends is near this; Arena's photos are 12 MB at most.
+	@visitors not path /api/sync/*
+	request_body @visitors {
+		max_size 1MB
+	}
 	reverse_proxy 127.0.0.1:$PORT
 }
 $WWW_BLOCK
