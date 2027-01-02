@@ -7,6 +7,7 @@ import { recordOrder } from '../../../lib/visits.js'
 import { marksOf } from '../../../lib/meta.js'
 import { adOf } from '../../../lib/ads.js'
 import { sendPurchases } from '../../../lib/conversions.js'
+import { bodyOf } from '../../../lib/limits.js'
 
 // A customer places an order. Everything is checked again here: the
 // details, each piece's price now, the stock (less what other orders not
@@ -30,8 +31,10 @@ function tooMany(request) {
 export async function POST(request) {
   try {
     if (!canOrder()) throw new OrderError('Ordering from the website is not open yet', 503)
+    const raw = await bodyOf(request)
+    if (raw === null) throw new OrderError('Too much in one order', 413)
     let body
-    try { body = await request.json() } catch { throw new OrderError('Not valid JSON') }
+    try { body = JSON.parse(raw) } catch { throw new OrderError('Not valid JSON') }
     // A box only robots fill in.
     if (body?.website) throw new OrderError('Not accepted', 400)
     if (tooMany(request)) throw new OrderError('Too many orders from here — please wait a few minutes or message us on WhatsApp', 429)

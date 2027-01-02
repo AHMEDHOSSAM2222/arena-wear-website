@@ -9,6 +9,8 @@ The domain Shopify uses now moves to the new website. The Shopify store keeps ru
 
 Do steps 1 to 8 once. After that, step 10 is all an update needs.
 
+**An empty domain, not the one Shopify uses** (to try the website online first, e.g. a domain at HostGator): do step 2, then [the steps for an empty domain](#an-empty-domain) at the end.
+
 In the steps below, put your own domain in place of `arenawear.com`.
 
 ## 1. Find where the domain's DNS is managed
@@ -27,7 +29,7 @@ Create a small cloud server:
 | Choose | |
 |---|---|
 | Image | **Ubuntu 24.04** |
-| Size | 2 GB of memory or more. Hetzner CX22 (about €4–5 a month) or DigitalOcean's $12 Droplet both work. |
+| Size | 2 GB of memory or more. DigitalOcean's $12 a month Droplet, or Hetzner's CX23 (about €6 a month, when they have one free), both work. |
 | Location | Germany or the Netherlands, the closest to Egypt they offer |
 | Login | A password, or an SSH key if you have one |
 
@@ -47,22 +49,10 @@ The Shopify store isn't affected. It can take from a few minutes to an hour for 
 
 Open the server's **console**. At Hetzner it is the `>_` button; at DigitalOcean it is **Access → Launch Droplet Console**. You are signed in as `root`.
 
-First, paste this. It makes a key that lets the server read the website from GitHub, and prints it:
+Paste this, with your own address at the end:
 
 ```
-apt-get update && apt-get install -y git && ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 && ssh-keyscan github.com >> ~/.ssh/known_hosts && cat ~/.ssh/id_ed25519.pub
-```
-
-Copy the line it prints, which starts with `ssh-ed25519`. On GitHub, add it to the website's repository:
-
-1. Open **arena-wear-website**, then **Settings → Deploy keys → Add deploy key**.
-2. Use "Website server" as the title and paste the line as the key.
-3. Leave **Allow write access** off, then click **Add key**.
-
-Then, in the console:
-
-```
-git clone git@github.com:AHMEDHOSSAM2222/arena-wear-website.git /opt/arena-website && bash /opt/arena-website/deploy/setup-server.sh new.arenawear.com
+apt-get update && apt-get install -y git && git clone https://github.com/AHMEDHOSSAM2222/arena-wear-website.git /opt/arena-website && bash /opt/arena-website/deploy/setup-server.sh new.arenawear.com
 ```
 
 It takes about 5 minutes. It:
@@ -148,6 +138,8 @@ When there is a new version, run this in the server's console:
 arena-website-update
 ```
 
+On the shop PC, `update-arena-wear.cmd` keeps updating Arena. It no longer starts the test copy of the website there, so Arena stays connected to this one.
+
 What Arena sent is kept in `/var/lib/arena-website` and survives updates: the products, texts and photos, and the website's orders.
 
 ## 11. Safe by itself
@@ -157,6 +149,7 @@ The server looks after itself:
 - **Security updates:** Ubuntu's security updates install every day. When one needs a restart, the server restarts at 02:00 server time (4–5 in the morning in Egypt), and the website is back within a minute.
 - **Password guessing:** anyone who gets the SSH password wrong 5 times in 10 minutes is shut out for an hour.
 - **Firewall:** only SSH and the website (`http`, `https`) are open.
+- **The website itself** runs as a user of its own that can't change the server. Arena's key is needed for everything Arena sends or collects, prices and stock are checked again on the server for each order, and the same visitor can only order, track or write reviews so often.
 - **Backups:** every night Arena keeps a copy of the website's orders on the shop PC, with its own backups (Website → Connection lists them). On a new server:
   1. Do steps 2 to 5, or 7 to point the domain at it.
   2. Click **Put the newest back on the website** in Website → Connection.
@@ -173,3 +166,25 @@ The server looks after itself:
 | Arena says "Could not reach the website" | Check the address in Connection (with `https://`) and that the shop PC is online. |
 | An old Shopify link opens the wrong product | Give the product the same web address as on Shopify (step 6). |
 | You want to see the website's log | Run `journalctl -u arena-website -n 100` in the console. |
+
+## An empty domain
+
+For a domain that has no website on it yet, such as one at HostGator. The shop's own domain and the Shopify store aren't touched.
+
+**The domain stays at HostGator; the website doesn't go on HostGator's hosting.** Their shared hosting can't run Node.js, which the website needs, and their VPS runs AlmaLinux, which `setup-server.sh` isn't made for. So the website runs on the server from step 2, and the domain points to it.
+
+1. **Create the server** (step 2) and write down its IPv4 address.
+2. **Point the domain at it.** In HostGator, open the domain's DNS. With a hosting plan that is cPanel → **Zone Editor** → **Manage** beside the domain. Without one, it is in the domain's own settings. Set these two records, changing the ones that are already there:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | A | `@` (or the domain itself) | the server's IPv4 address |
+   | A | `www` | the server's IPv4 address |
+
+   If `www` is a CNAME, delete it first. If `@` or `www` has an AAAA record, delete that too. Leave MX and TXT as they are.
+3. **Wait** until the domain reaches the server, from a few minutes to a few hours.
+4. **Set the website up** with the command in step 4, with the domain at its end in place of `new.arenawear.com`.
+5. **Connect Arena** (step 5) with `https://` and the domain, and the key it printed.
+6. **Check everything** (step 6). Until you open it (step 8), Google is asked to stay away.
+
+To move it to the shop's own domain later, do step 7: the server, the products and the orders stay as they are.

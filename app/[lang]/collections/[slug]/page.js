@@ -1,17 +1,15 @@
 import { redirect } from 'next/navigation'
 import ShopPage from '@/components/ShopPage.js'
-import { getDictionary, pick, LOCALES } from '@/lib/i18n.js'
+import { getDictionary, pick } from '@/lib/i18n.js'
 import { collectionBySlug } from '@/lib/catalog.js'
 import { getCatalog } from '@/lib/source.js'
 import { pageMeta } from '@/lib/seo.js'
 
-// A collection Arena publishes after the website was built has its page made
-// on its first visit; an address that isn't one goes elsewhere (below).
-export const dynamicParams = true
-
-export function generateStaticParams() {
-  return LOCALES.flatMap((lang) => getCatalog().collections.map((c) => ({ lang, slug: c.slug })))
-}
+// Made on each visit, as the shop page is: it reads the filters in the
+// address. Left to be decided while building, a website built before Arena
+// sent its first collection took these pages for fixed ones, and every
+// collection then answered with a server error.
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params

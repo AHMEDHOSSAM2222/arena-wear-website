@@ -49,6 +49,8 @@ say "The website's user and folders"
 id -u arena >/dev/null 2>&1 || useradd --system --home "$DATA_DIR" --shell /usr/sbin/nologin arena
 mkdir -p "$DATA_DIR"
 chown -R arena:arena "$DATA_DIR" "$APP_DIR"
+# Customers' orders are in it: for the website alone.
+chmod 750 "$DATA_DIR"
 git config --global --add safe.directory "$APP_DIR"
 
 if [ ! -f "$ENV_FILE" ]; then
@@ -64,15 +66,17 @@ STORAGE_DIR=$DATA_DIR
 NODE_ENV=production
 NEXT_TELEMETRY_DISABLED=1
 ENV
-  chmod 600 "$ENV_FILE"
 else
   sed -i "s#^SITE_URL=.*#SITE_URL=https://$DOMAIN#" "$ENV_FILE"
 fi
+# The website reads its settings while it is built too.
+chown root:arena "$ENV_FILE"
+chmod 640 "$ENV_FILE"
 
 say "Building the website (a few minutes)"
 cd "$APP_DIR"
 sudo -u arena -H npm ci --no-audit --no-fund
-sudo -u arena -H bash -c "set -a; . $ENV_FILE; set +a; npm run build"
+sudo -u arena -H bash -c "set -ae; . $ENV_FILE; set +a; npm run build"
 
 say "The website as a service"
 cat > /etc/systemd/system/$SERVICE.service <<UNIT
@@ -87,6 +91,11 @@ EnvironmentFile=$ENV_FILE
 ExecStart=/usr/bin/env node $APP_DIR/node_modules/next/dist/bin/next start -p $PORT -H 127.0.0.1
 Restart=always
 RestartSec=3
+# It can write in its own folders only, and never gain more rights.
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target
