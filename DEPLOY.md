@@ -232,7 +232,7 @@ Shared hosting runs PHP, not Node.js, so it gets the website's PHP version (`php
 3. **Upload:** cPanel → **File Manager** → the website's folder → **Upload** → `arena-website.zip`. Then select it there → **Extract**, and delete the zip.
 4. **Open the address.** Before the domain points here, use the host's temporary one (`….temporary.site`, in the hosting's own page). The website shows sample products until Arena is connected.
 5. **The key:** in File Manager, one step above `public_html`, the folder `arena-website-data` was made by the first visit. Its `KEY.txt` → **View** has the key.
-6. **Connect Arena:** if the website ran on Arena's own server before (`website-online.cmd`), take it off first with `website-online.cmd remove`: it makes that server open the domain at itself. Then Arena → **Website** → **Connection**: the address (with `https://`) and the key → **Save** → **Sync now**. The first time takes a few minutes, for the photos.
+6. **Connect Arena:** if the website ran on Arena's own server before (`website-online.cmd`), take it off first with `website-online.cmd remove`: it makes that server open the domain at itself. Then Arena → **Website** → **Connection**: the address (with `https://`) and the key → **Save** → **Send everything now**. The first time takes a few minutes, for the photos.
 7. **Check everything** (step 6 above) at the temporary address, an order included.
 8. **The domain:** in cPanel → **Zone Editor**, the A records `@` and `www` back to the hosting's own address (cPanel shows it as *Shared IP Address*). cPanel → **SSL/TLS Status** → **Run AutoSSL** gets the `https://` certificate. Then change the address in Arena → Website → Connection to the domain.
 
