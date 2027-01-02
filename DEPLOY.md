@@ -183,7 +183,8 @@ Instead of a cloud server (step 2), the website can run on a Windows server you 
 **Steps**
 
 1. **Point the domain at the server.** In the domain's DNS, set the A records `@` and `www` to the server's address on the internet. At HostGator, see step 2 of [An empty domain](#an-empty-domain).
-2. **On the router, forward TCP ports 80 and 443** to the server's address in the shop (e.g. `192.168.1.20`). No other port: not Arena's (4000), not MySQL's (3306), not Remote Desktop (3389). If port 3000 was opened to try the website, close it.
+   A line with several addresses can go out with one and come in with another: use the one that reaches the server from outside. `curl https://api.ipify.org` on the server only shows the one it goes out with.
+2. **On the router, forward TCP ports 80 and 443** of that address to the server's address in the shop (e.g. `192.168.1.20`). No other port: not Arena's (4000), not MySQL's (3306), not Remote Desktop (3389). If port 3000 was opened to try the website, close it.
 3. **Get the website.** With Arena on the server, it is already next to it once `website-test.cmd` ran there; run `update-arena-wear.cmd` to have its newest version. Without Arena, in a Command Prompt:
 
    ```

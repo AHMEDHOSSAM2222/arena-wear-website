@@ -189,7 +189,7 @@ function Install-Website {
   $names = @($name)
   if ($www -and $points -and ($www[0] -eq $points[0])) { $names += "www.$name" }
   Write-Host "Domain: $name, which points at: $(if ($points) { $points -join ', ' } else { 'nothing yet' })"
-  Write-Host "This server's address on the internet: $(if ($public) { $public } else { 'could not be found' })"
+  Write-Host "This server goes out to the internet as: $(if ($public) { $public } else { 'could not be found' })"
 
   foreach ($folder in $data, $base, $logs, $certificates) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
   Get-Caddy
@@ -310,8 +310,12 @@ www.$name {
     Write-Host ''
     Note "The website runs here, but $url doesn't open yet. Check these, in this order:"
     Write-Host "  1. Where the domain was bought, in its DNS, two A records:  @  and  www"
-    Write-Host "     both with: $(if ($public) { $public } else { 'the address of this server on the internet' })   (now: $(if ($points) { $points -join ', ' } else { 'nothing' }))"
-    if ($lan -ne $public) { Write-Host "  2. On the router, forward TCP ports 80 and 443 to this server: $lan" }
+    Write-Host "     both with the address that reaches this server   (now: $(if ($points) { $points -join ', ' } else { 'nothing' }))"
+    if ($public -and ($points -notcontains $public)) {
+      Write-Host "     This server goes out as $public. That is the address to use, unless the line"
+      Write-Host '     has several and the router brings another one in to this server.'
+    }
+    if ($lan -ne $public) { Write-Host "  2. On the router, forward TCP ports 80 and 443 of that address to this server: $lan" }
     else { Write-Host '  2. At the company the server is from, TCP ports 80 and 443 are open.' }
     Write-Host '  3. Then run this again. A change in DNS can take a few hours to arrive.'
     Write-Host "  What https said is in $(Join-Path $logs 'https.log')"
