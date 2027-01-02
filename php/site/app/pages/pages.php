@@ -8,6 +8,7 @@ function page(string $lang, string $path): Answer
         if ($first === 'collections') return collectionPage($lang, $second);
         if ($first === 'products') return productPage($lang, $second);
         if ($first === 'order') return pageAnswer($lang, orderPage($lang, $second));
+        if ($first === 'confirm') return pageAnswer($lang, confirmPage($lang, $second));
     }
     $pages = [
         '' => 'homePage', 'shop' => 'shopPage', 'cart' => 'cartPage', 'checkout' => 'checkoutPage', 'track' => 'trackPage',
@@ -255,6 +256,8 @@ function orderPage(string $lang, string $number): array
     if (metaPixel()) islands('purchase', ['order' => $order]);
     $days = pick($site['delivery'] ?? '', $lang);
     $instapay = $order['payment']['method'] === 'INSTAPAY';
+    // The WhatsApp message with the link to say yes (messages.php).
+    $asked = !empty($found['message']['asks']) && $found['message']['state'] !== 'FAILED' && !isset($found['answer']) && in_array($order['status'], ['RECEIVED', 'PENDING'], true);
     return $page + ['body' => el('div', ['class' => 'container order-page'],
         stepsPart($lang, 2),
         el('div', ['class' => 'sheet order-hero'],
@@ -262,6 +265,7 @@ function orderPage(string $lang, string $number): array
             el('h1', ['class' => 'page-title'], fill($words['title'], ['name' => explode(' ', $order['customer']['name'])[0]])),
             el('p', ['class' => 'lead'], fill($words['placed'], ['number' => $order['number']]), ' ', $days ? fill($words['next'], ['days' => $days]) : ''),
             $instapay ? el('p', ['class' => 'lead'], fill($words['instapayCheck'], ['reference' => $order['payment']['reference']])) : null,
+            $asked ? el('p', ['class' => 'lead'], $words['confirmAsked']) : null,
             el('div', ['class' => 'order-actions'],
                 $chat ? el('a', ['href' => $chat, 'target' => '_blank', 'rel' => 'noopener noreferrer', 'class' => 'btn btn-primary'], icon('chat'), ' ', $words['whatsapp']) : null,
                 button("/$lang/shop", $words['continue'], 'btn btn-outline'))),
@@ -269,6 +273,39 @@ function orderPage(string $lang, string $number): array
             el('section', ['class' => 'sheet order-card'],
                 orderStatus($order, $words),
                 el('p', ['class' => 'hint'], "{$words['deliverTo']}: " . ($ar ? $order['customer']['governorateAr'] : $order['customer']['governorate']) . " · {$order['customer']['area']}")),
+            el('section', ['class' => 'sheet order-card'], el('h2', ['class' => 'order-card-title'], $words['details']), orderLines($order, $dict, $lang))))];
+}
+
+// Opened from the message on the customer's WhatsApp: /ar/confirm/W-10001-<code>.
+// Their yes, or their wish to cancel (client/main.js sends it).
+function confirmPage(string $lang, string $code): array
+{
+    $dict = dictionary($lang);
+    $words = $dict['order'];
+    $found = orderToConfirm($code);
+    $page = ['title' => $words['confirmTitle'], 'robots' => 'noindex, nofollow'];
+    if (!$found) return $page + ['body' => el('div', ['class' => 'container not-found'], el('h1', ['class' => 'page-title'], $words['notFound']), button("/$lang/track", $words['track']))];
+    $order = publicOrder($found);
+    $answer = $found['answer']['is'] ?? null;
+    $open = canAnswer($found);
+    $chat = whatsappLink(getSite(), fill($words['whatsappOrder'], ['number' => $order['number']]));
+    $choice = fn ($value, $text, $class) => el('button', ['type' => 'button', 'class' => $class, 'data-answer' => $value, 'data-code' => $code], $text);
+    $stopped = $order['status'] === 'CANCELLED';
+    return $page + ['body' => el('div', ['class' => 'container order-page'],
+        el('div', ['class' => 'sheet order-hero'],
+            el('div', ['class' => 'receipt-number', 'dir' => 'ltr'], $order['number']),
+            el('h1', ['class' => 'page-title'], !$open ? $words['details'] : ($answer === 'YES' ? $words['confirmYes'] : ($answer === 'CANCEL' ? $words['confirmCancel'] : $words['confirmTitle']))),
+            $open ? el('p', ['class' => 'lead'], $answer === 'YES' ? $words['confirmYesText'] : ($answer === 'CANCEL' ? $words['confirmCancelText'] : fill($words['confirmText'], ['name' => explode(' ', $order['customer']['name'])[0]])))
+                : ($stopped ? null : el('p', ['class' => 'lead'], $words['confirmLate'])),
+            el('div', ['class' => 'order-actions'],
+                $open && $answer !== 'YES' ? $choice('YES', $words['confirmButton'], 'btn btn-primary') : null,
+                $open && $answer !== 'CANCEL' ? $choice('CANCEL', $words['cancelButton'], 'btn btn-outline') : null,
+                $chat ? el('a', ['href' => $chat, 'target' => '_blank', 'rel' => 'noopener noreferrer', 'class' => 'btn btn-outline'], icon('chat'), ' ', $words['confirmChat']) : null),
+            el('p', ['class' => 'field-error', 'role' => 'alert', 'data-problem' => $words['confirmProblem']])),
+        el('div', ['class' => 'order-grid'],
+            el('section', ['class' => 'sheet order-card'],
+                orderStatus($order, $words),
+                el('p', ['class' => 'hint'], "{$words['deliverTo']}: " . ($lang === 'ar' ? $order['customer']['governorateAr'] : $order['customer']['governorate']) . " · {$order['customer']['area']}")),
             el('section', ['class' => 'sheet order-card'], el('h2', ['class' => 'order-card-title'], $words['details']), orderLines($order, $dict, $lang))))];
 }
 

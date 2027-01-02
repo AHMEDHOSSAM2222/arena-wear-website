@@ -146,6 +146,8 @@ function indexEntry(array $order): array
     $ids = [];
     foreach ([...($order['discounts'] ?? []), $order['freeShipping'] ?? null] as $d) if ($d) $ids[] = $d['id'];
     $entry = ['status' => $order['status'], 'createdAt' => $order['createdAt'], 'receivedAt' => $order['arena']['receivedAt'] ?? null, 'phone' => $order['customer']['phone'] ?? null, 'offers' => $ids];
+    if (isset($order['message'])) $entry['message'] = $order['message']['state'];
+    if (isset($order['answer']) && empty($order['answer']['takenAt'])) $entry['answer'] = true;
     if (isset($order['ads'])) $entry['ads'] = array_intersect_key($order['ads'], ['waiting' => 1, 'sentAt' => 1, 'triedAt' => 1, 'tries' => 1, 'problem' => 1]);
     return $entry;
 }
@@ -322,7 +324,9 @@ function ordersForArena(int $limit = 50): array
     checkLists();
     $numbers = array_keys(array_filter(readJson('orders/index.json') ?? [], fn ($e) => !$e['receivedAt']));
     natsort($numbers);
-    return array_values(array_filter(array_map('findOrder', array_slice($numbers, 0, $limit))));
+    // One whose message is going out this moment comes the next time.
+    $orders = handOverMessages(array_values(array_filter(array_map('findOrder', array_slice($numbers, 0, $limit)))));
+    return keep($orders, fn ($o) => !isSending($o));
 }
 
 // Arena has these: { number, orderNumber?, waiting? }.
@@ -339,6 +343,8 @@ function markReceived(array $list): int
                 'orderNumber' => cleanLine($item['orderNumber'] ?? null, 32) ?: ($arena['orderNumber'] ?? null),
                 'waiting' => !empty($item['waiting']),
             ]);
+            // The answer that came with the order.
+            if (isset($order['answer']) && ($item['answerAt'] ?? null) === $order['answer']['at']) $order['answer']['takenAt'] = isoTime();
             saveOrder($order);
             $done++;
         }

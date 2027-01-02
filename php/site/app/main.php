@@ -12,7 +12,7 @@ set_error_handler(function ($level, $message, $file, $line) {
     return true;
 });
 
-foreach (['base', 'web', 'storage', 'i18n', 'format', 'shop', 'catalog', 'offers', 'source', 'orders', 'visitors', 'ads', 'shopify', 'images', 'cutout', 'lineup', 'sync'] as $file) {
+foreach (['base', 'web', 'storage', 'i18n', 'format', 'shop', 'catalog', 'offers', 'source', 'orders', 'visitors', 'ads', 'shopify', 'images', 'cutout', 'lineup', 'messages', 'sync'] as $file) {
     require __DIR__ . "/lib/$file.php";
 }
 

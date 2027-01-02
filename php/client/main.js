@@ -60,6 +60,24 @@ watchCart(() => {
 })
 bag.addEventListener('click', (e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && openCart()) e.preventDefault() })
 
+// The customer's yes to their order, or their wish to cancel it.
+for (const choice of document.querySelectorAll('[data-answer]')) {
+  choice.addEventListener('click', async () => {
+    const all = [...document.querySelectorAll('[data-answer]')]
+    const problem = find('[data-problem]')
+    problem.textContent = ''
+    all.forEach((b) => { b.disabled = true })
+    try {
+      const r = await fetch('/api/orders/answer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: choice.dataset.code, answer: choice.dataset.answer }) })
+      if (!r.ok && r.status !== 409) throw new Error()
+      window.location.reload()
+    } catch {
+      problem.textContent = problem.dataset.problem
+      all.forEach((b) => { b.disabled = false })
+    }
+  })
+}
+
 const islands = islandsOf(document)
 wake(document, islands)
 wakeRest(islands)

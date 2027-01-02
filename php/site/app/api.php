@@ -11,6 +11,7 @@ function api(string $method, string $path): Answer
         case 'POST orders/track': return trackApi();
         case 'POST checkout': return quietly('checkoutApi');
         case 'POST visit': return quietly('visitApi');
+        case 'POST orders/answer': return answerApi();
         case 'POST reviews': return reviewApi();
     }
     return answerJson(['message' => 'Not found'], 404);
@@ -72,7 +73,12 @@ function orderApi(): Answer
         $extra = ['checkoutId' => $checkoutId];
         if ($ad = adOf($_COOKIE)) $extra['fromAd'] = $ad;
         if ($marks) $extra['ads'] = ['waiting' => true] + $marks;
+        if ($message = messageFor(str($body['lang'] ?? null))) $extra['message'] = $message;
         $order = placeOrder($body, $extra);
+        if ($message) {
+            @touch(messagesMark());
+            if (canWorkAfterwards()) afterwards(fn () => sendOrderMessage($order['number']));
+        }
         if ($marks && canWorkAfterwards()) afterwards('sendPurchases');
         // Neither may ever fail an order that is already placed.
         try { finishCheckout($checkoutId); recordOrder($body['visit'] ?? null, $order['number']); } catch (Throwable $e) { error_log("[website] $e"); }
@@ -95,6 +101,19 @@ function trackApi(): Answer
     return $order ? answerJson(['order' => publicOrder($order)]) : answerJson(['message' => 'No order with that number and phone'], 404);
 }
 
+// The customer's yes, or their wish to cancel, from the link in the message.
+function answerApi(): Answer
+{
+    try {
+        if (tooMany('answer', 60)) throw new Refused('Too many tries — please wait a few minutes', 429);
+        $body = jsonBody(2000);
+        $order = answerOrder(str($body['code'] ?? null), $body['answer'] ?? null);
+        return answerJson(['ok' => true, 'answer' => $order['answer']['is']]);
+    } catch (Refused $e) {
+        return refusal($e);
+    }
+}
+
 function checkoutApi(): void
 {
     if (canOrder() && !tooMany('checkout', 300)) saveCheckout(catalog(), getSite(), jsonBody(20000));
@@ -104,6 +123,7 @@ function checkoutApi(): void
 function visitApi(): void
 {
     $body = jsonBody(5000);
+    afterwards('sendOrderMessages');
     if (!tooMany('visit', 2000)) recordVisit($body, $_SERVER['HTTP_USER_AGENT'] ?? '', hostName());
 }
 
@@ -135,15 +155,16 @@ function syncApi(string $method, string $path): Answer
         if (strpos($path, 'media/') === 0 && ($method === 'PUT' || $method === 'POST')) return receivePhoto(substr($path, 6));
         switch ("$method $path") {
             case 'GET orders':
-                $orders = array_map(fn ($o) => array_diff_key($o, ['token' => 1, 'ads' => 1]), ordersForArena(50));
+                $orders = array_map(fn ($o) => array_diff_key($o, ['token' => 1, 'ads' => 1]) + ['confirm' => confirmPath($o)], ordersForArena(50));
                 // It calls every two minutes: what Meta didn't take is tried
                 // again, and photos not yet made small are, a few at a time.
                 afterwards('sendPurchases');
                 afterwards('preparePhotos');
-                return answerJson(['orders' => $orders, 'meta' => purchasesStatus()]);
+                return answerJson(['orders' => $orders, 'answers' => answersForArena(), 'meta' => purchasesStatus()]);
             case 'POST orders/received':
                 $body = jsonBody(1 << 20);
                 $done = markReceived(listOf($body['orders'] ?? null));
+                markAnswersTaken(listOf($body['answers'] ?? null));
                 raiseCounter($body['highest'] ?? null);
                 return answerJson(['ok' => true, 'done' => $done]);
             case 'POST orders/status':
@@ -183,12 +204,11 @@ function receiveCatalog(): Answer
     $missing = keep($media, fn ($name) => !hasMedia($name));
     if ($missing) throw new Refused(count($missing) . ' photo(s) not uploaded yet', 409, ['missing' => $missing]);
     $keys = checkKeys($body['keys'] ?? null);
-    $changed = $keys && ($keys['metaToken'] !== (readJson('keys.json')['metaToken'] ?? null) || $site['metaPixel'] !== (readJson('site.json')['metaPixel'] ?? null));
+    $before = readJson('keys.json');
+    $changed = $keys && ($keys['metaToken'] !== ($before['metaToken'] ?? null) || $site['metaPixel'] !== (readJson('site.json')['metaPixel'] ?? null));
     writeJson('site.json', $site);
-    if ($changed) {
-        writeJson('keys.json', $keys);
-        afterwards(fn () => sendPurchases(true));
-    }
+    if ($keys && $keys != $before) writeJson('keys.json', $keys);
+    if ($changed) afterwards(fn () => sendPurchases(true));
     writeJson('catalog-time.json', ['at' => nowMs()]);
     writeJson('catalog.json', $catalog);
     settleOpenOrders();

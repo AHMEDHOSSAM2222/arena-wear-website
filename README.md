@@ -133,6 +133,7 @@ php -S 127.0.0.1:8090 -t site test/router.php   # to try it here, after the buil
 ```
 
 - `php/site/` — what goes on the hosting. `app/lib/` has the rules, each file the same as the one of its name in `lib/`; `app/pages/` the pages; `app/api.php` the orders, the bag and what Arena calls. `app/` is closed to visitors.
+- `php/site/app/lib/messages.php` is only here: the WhatsApp message a customer gets when they order, sent by the website itself once Arena has the messages switched on, and the page its link opens (`/ar/confirm/…`), where they confirm the order or ask to cancel it. Arena collects the answer on the next sync. `WHATSAPP_API_URL` points it at a stand-in for tests.
 - `php/client/` — what runs in the browser: the components of `components/`, woken up inside the page PHP wrote.
 - `test/php.test.js` puts the same bags, orders, filters and addresses to both versions: **a change to a rule in `lib/` has to be made in `php/site/app/lib/` too**, or it fails. It needs PHP 8 and is skipped without it.
 
