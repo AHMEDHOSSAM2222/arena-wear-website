@@ -11,6 +11,8 @@ Do steps 1 to 8 once. After that, step 10 is all an update needs.
 
 **An empty domain, not the one Shopify uses** (to try the website online first, e.g. a domain at HostGator): do step 2, then [the steps for an empty domain](#an-empty-domain) at the end.
 
+**A Windows server you already have:** see [On a Windows server of your own](#on-a-windows-server-of-your-own) in place of steps 2 to 5.
+
 In the steps below, put your own domain in place of `arenawear.com`.
 
 ## 1. Find where the domain's DNS is managed
@@ -166,6 +168,40 @@ The server looks after itself:
 | Arena says "Could not reach the website" | Check the address in Connection (with `https://`) and that the shop PC is online. |
 | An old Shopify link opens the wrong product | Give the product the same web address as on Shopify (step 6). |
 | You want to see the website's log | Run `journalctl -u arena-website -n 100` in the console. |
+
+## On a Windows server of your own
+
+Instead of a cloud server (step 2), the website can run on a Windows server you already have, the one Arena is on included. `deploy\windows\website-online.cmd` does there what `setup-server.sh` does on Ubuntu.
+
+**What it needs**
+
+- Windows Server 2016 or newer, or Windows 10 or 11, always on. When it or its internet is off, the website is too.
+- An internet line with its own fixed address (a static IP), or the domain stops reaching the server when the address changes.
+- Ports 80 and 443 not used by another program, such as IIS. The file says so if they are.
+- Node.js (LTS) and Git. A server with Arena has both.
+
+**Steps**
+
+1. **Point the domain at the server.** In the domain's DNS, set the A records `@` and `www` to the server's address on the internet. At HostGator, see step 2 of [An empty domain](#an-empty-domain).
+2. **On the router, forward TCP ports 80 and 443** to the server's address in the shop (e.g. `192.168.1.20`). No other port: not Arena's (4000), not MySQL's (3306), not Remote Desktop (3389). If port 3000 was opened to try the website, close it.
+3. **Get the website.** With Arena on the server, it is already next to it once `website-test.cmd` ran there; run `update-arena-wear.cmd` to have its newest version. Without Arena, in a Command Prompt:
+
+   ```
+   git clone https://github.com/AHMEDHOSSAM2222/arena-wear-website.git C:\arena-wear\arena-wear-website
+   ```
+4. **Double-click `arena-wear-website\deploy\windows\website-online.cmd`**, choose **Yes**, and type the domain. It builds the website, runs it in the background, gets the `https://` certificate, opens the Windows firewall for the website alone, and connects Arena when it is on the same server. Otherwise it prints the address and key for Arena → Website → Connection.
+5. **Open the domain on a phone with its Wi-Fi off**, then go on with step 6 above.
+
+If `https://` doesn't open yet, the file says what to check. Run it again after that.
+
+**Afterwards**
+
+- It starts with Windows by itself, with no window to keep open.
+- To update it, run `update-arena-wear.cmd`, or the same file again. The website is closed for a few minutes while it updates.
+- To change the domain: `website-online.cmd arenawear.com`. To take the website off the server: `website-online.cmd remove`.
+- What it says is in `C:\ProgramData\ArenaWebsite\logs`.
+
+**Safety.** The website runs as Windows' "Local Service", which has no rights over the server and can't open Arena's folder. It is still on the same computer as Arena, so a server of its own is the safer place once the website is busy. Keep Windows Update on.
 
 ## An empty domain
 
