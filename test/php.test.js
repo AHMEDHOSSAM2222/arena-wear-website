@@ -6,6 +6,7 @@ import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
+import http from 'node:http'
 import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
@@ -186,7 +187,7 @@ test('what Arena sends is accepted, tidied or refused alike', { skip }, () => {
 
 // ---------- The website itself, on PHP's own small server ----------
 
-let server, base, storage
+let server, base, storage, whatsapp
 const key = () => fs.readFileSync(path.join(storage, 'KEY.txt'), 'utf8').trim()
 const arena = (method, where, body, type = 'application/json') => fetch(`${base}/api/sync/${where}`, { method, headers: { authorization: `Bearer ${key()}`, 'content-type': type }, body: body === undefined || Buffer.isBuffer(body) ? body : JSON.stringify(body) })
 const order = (extra = {}) => fetch(`${base}/api/orders`, {
@@ -197,9 +198,20 @@ const order = (extra = {}) => fetch(`${base}/api/orders`, {
 before(async () => {
   if (skip) return
   storage = fs.mkdtempSync(path.join(os.tmpdir(), 'arena-php-'))
+  // A stand-in for WhatsApp's service.
+  whatsapp = { got: [], refuse: null, server: null }
+  whatsapp.server = http.createServer((req, res) => {
+    const chunks = []
+    req.on('data', (c) => chunks.push(c)).on('end', () => {
+      whatsapp.got.push({ path: req.url, token: req.headers.authorization, ...JSON.parse(Buffer.concat(chunks).toString()) })
+      res.writeHead(whatsapp.refuse ? 400 : 200, { 'content-type': 'application/json' })
+      res.end(JSON.stringify(whatsapp.refuse ? { error: { code: whatsapp.refuse, message: 'refused' } } : { messages: [{ id: `wamid.${whatsapp.got.length}` }] }))
+    })
+  })
+  await new Promise((resolve) => whatsapp.server.listen(0, '127.0.0.1', resolve))
   const port = await new Promise((resolve) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port: p } = s.address(); s.close(() => resolve(p)) }) })
   base = `http://127.0.0.1:${port}`
-  server = spawn('php', ['-d', 'post_max_size=64M', '-S', `127.0.0.1:${port}`, '-t', path.join(root, 'php/site'), path.join(root, 'php/test/router.php')], { env: { ...process.env, STORAGE_DIR: storage, PHP_CLI_SERVER_WORKERS: '4' }, stdio: 'ignore', detached: true })
+  server = spawn('php', ['-d', 'post_max_size=64M', '-S', `127.0.0.1:${port}`, '-t', path.join(root, 'php/site'), path.join(root, 'php/test/router.php')], { env: { ...process.env, STORAGE_DIR: storage, WHATSAPP_API_URL: `http://127.0.0.1:${whatsapp.server.address().port}`, PHP_CLI_SERVER_WORKERS: '4' }, stdio: 'ignore', detached: true })
   for (let i = 0; i < 100; i += 1) {
     if (await fetch(`${base}/robots.txt`).then(() => true, () => false)) return
     await new Promise((resolve) => setTimeout(resolve, 50))
@@ -207,6 +219,7 @@ before(async () => {
   throw new Error('PHP\'s server did not start')
 })
 after(() => {
+  whatsapp?.server?.close()
   if (!server) return
   try { process.kill(-server.pid) } catch { /* gone already */ }
   fs.rmSync(storage, { recursive: true, force: true })
@@ -273,4 +286,97 @@ test('a backup of the orders put back on an empty website', { skip }, async () =
   fs.rmSync(path.join(storage, 'orders'), { recursive: true, force: true })
   assert.equal((await (await arena('POST', 'backup', backup)).json()).added, 5)
   assert.equal((await (await arena('POST', 'backup', backup)).json()).added, 0, 'not twice')
+})
+
+// ---------- WhatsApp: the message, and the customer's yes ----------
+
+const WA = { phoneId: '111111111', token: 't'.repeat(40), shop: 'Arena Wear', contact: '01000000000', templates: { ar: { name: 'received_2', blanks: 6 }, en: { name: 'received_1', blanks: 5 } } }
+const collect = async () => (await arena('GET', 'orders')).json()
+const received = (list, answers = []) => arena('POST', 'orders/received', { orders: list.map((o) => ({ number: o.number, orderNumber: 'AW-2', answerAt: o.answer?.at })), answers })
+const visit = async () => { await fetch(`${base}/api/visit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); await new Promise((resolve) => setTimeout(resolve, 150)) }
+const say = (code, answer) => fetch(`${base}/api/orders/answer`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, answer }) })
+const sells = () => { const body = payload(); body.catalog.products.forEach((p) => p.variants.forEach((v) => { v.stock = 50 })); return body }
+
+test('the website sends the "we have your order" message itself, once, without Arena', { skip }, async () => {
+  assert.equal((await arena('POST', 'catalog', { ...sells(), keys: { metaToken: null } })).status, 200)
+  const before = (await order({ phone: '01000000001' })).body
+  await visit()
+  assert.equal(whatsapp.got.length, 0, 'nothing while the messages are off')
+  await received((await collect()).orders)
+
+  assert.equal((await arena('POST', 'catalog', { ...sells(), keys: { metaToken: null, whatsapp: WA } })).status, 200)
+  assert.equal(fs.statSync(path.join(storage, 'keys.json')).mode & 0o077, 0, 'nobody else on the server reads the token')
+  const mona = (await order({ phone: '01000000002', lang: 'ar', name: 'منى علي' })).body
+  const john = (await order({ phone: '01000000003' })).body
+  await Promise.all([visit(), visit(), visit()])
+  assert.equal(whatsapp.got.length, 2, 'the earlier order gets none, and nobody gets two')
+  const [ar, en] = ['201000000002', '201000000003'].map((to) => whatsapp.got.find((m) => m.to === to))
+  assert.deepEqual([ar.path, ar.token, ar.template.name, ar.template.language.code], ['/v25.0/111111111/messages', `Bearer ${WA.token}`, 'received_2', 'ar'])
+  const texts = ar.template.components[0].parameters.map((p) => p.text)
+  assert.deepEqual([...texts.slice(0, 4), texts[5]], ['منى علي', 'Arena Wear', mona.number, '1,015 جنيه', '01000000000'])
+  assert.match(texts[4], new RegExp(`^${base}/ar/confirm/${mona.number}-[a-f0-9]{20}$`))
+  assert.deepEqual(en.template.components[0].parameters.map((p) => p.text), ['Mona Ali', 'Arena Wear', john.number, '1,015 EGP', `${base}/en/track`], 'an earlier text, until WhatsApp approves the new one')
+
+  // Arena is told, so it doesn't send them again.
+  const { orders } = await collect()
+  assert.deepEqual(orders.map((o) => [o.number, o.message.state, o.message.id]).sort(), [[mona.number, 'SENT', `wamid.${whatsapp.got.indexOf(ar) + 1}`], [john.number, 'SENT', `wamid.${whatsapp.got.indexOf(en) + 1}`]].sort())
+  assert.ok(orders.every((o) => !o.token && texts[4].startsWith(base) && /^\/(ar|en)\/confirm\/W-/.test(o.confirm)))
+  assert.ok(!JSON.stringify(before).includes('confirm') && !JSON.stringify(mona).includes(texts[4].slice(-20)), 'the browser isn\'t told the link')
+  await received(orders)
+})
+
+test('a message that didn\'t go: a wrong number is left, anything else is Arena\'s once it comes', { skip }, async () => {
+  const sent = whatsapp.got.length
+  whatsapp.refuse = 131026
+  const gone = (await order({ phone: '01000000004' })).body
+  await visit()
+  whatsapp.refuse = 190
+  const later = (await order({ phone: '01000000005' })).body
+  await visit()
+  await visit()
+  assert.equal(whatsapp.got.length, sent + 2, 'not tried again at once')
+  whatsapp.refuse = null
+  const { orders } = await collect()
+  const state = (n) => orders.find((o) => o.number === n).message.state
+  assert.deepEqual([state(gone.number), state(later.number)], ['FAILED', 'ARENA'])
+  await visit()
+  assert.equal(whatsapp.got.length, sent + 2, 'the website leaves it now')
+  await received(orders)
+})
+
+test('the customer says yes from the message, or asks to cancel, and Arena hears it once', { skip }, async () => {
+  const { number, token } = (await order({ phone: '01000000006', lang: 'ar' })).body
+  await visit()
+  const link = whatsapp.got.at(-1).template.components[0].parameters[4].text
+  const code = link.split('/').pop()
+  assert.match(await (await fetch(`${base}/ar/order/${number}?t=${token}`)).text(), /هتوصلك رسالة على واتساب/)
+  const page = async () => (await fetch(link)).text()
+  assert.match(await page(), /data-answer="YES"[^]*data-answer="CANCEL"/)
+  assert.ok(!(await page()).includes('01000000006'), 'the page doesn\'t show the number')
+  assert.match(await (await fetch(link.slice(0, -1) + (link.endsWith('0') ? '1' : '0'))).text(), /الأوردر مش موجود/)
+  assert.equal((await say(`${number}-${'0'.repeat(20)}`, 'YES')).status, 404)
+  assert.equal((await say(code, 'MAYBE')).status, 400)
+
+  // Before Arena has the order, the answer comes with it.
+  assert.equal((await say(code, 'YES')).status, 200)
+  let got = await collect()
+  assert.deepEqual([got.orders[0].answer.is, got.answers], ['YES', []])
+  await received(got.orders)
+  assert.deepEqual((await collect()).answers, [])
+
+  // Changed later: on its own, until Arena says it has it.
+  assert.equal((await say(code, 'CANCEL')).status, 200)
+  assert.match(await page(), /طلب الإلغاء وصلنا/)
+  got = await collect()
+  assert.deepEqual(got.answers.map((a) => [a.number, a.answer]), [[number, 'CANCEL']])
+  assert.equal((await say(code, 'YES')).status, 200)
+  await received([], got.answers)
+  got = await collect()
+  assert.deepEqual(got.answers.map((a) => a.answer), ['YES'], 'the newer one still comes')
+  await received([], got.answers)
+  assert.deepEqual((await collect()).answers, [])
+
+  await arena('POST', 'orders/status', { orders: [{ number, status: 'SHIPPED' }] })
+  assert.equal((await say(code, 'CANCEL')).status, 409)
+  assert.doesNotMatch(await page(), /data-answer/)
 })

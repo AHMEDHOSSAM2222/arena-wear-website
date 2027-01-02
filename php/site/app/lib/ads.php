@@ -37,15 +37,15 @@ function adOf(array $cookies): ?array
 }
 
 // ---------- Meta's keys and marks ----------
-// The token is kept apart from the shop's details (keys.json, not site.json),
-// which the pages use: it never reaches a browser.
+// The tokens are kept apart from the shop's details (keys.json, not site.json),
+// which the pages use: they never reach a browser.
 
 // The keys in Arena's message, checked. Null: it sent none (an older Arena).
 function checkKeys($raw): ?array
 {
     if (!is_array($raw)) return null;
     $token = str($raw['metaToken'] ?? null);
-    return ['metaToken' => preg_match('/^[A-Za-z0-9_|.-]{20,600}$/D', $token) ? $token : null];
+    return ['metaToken' => preg_match('/^[A-Za-z0-9_|.-]{20,600}$/D', $token) ? $token : null, 'whatsapp' => checkWhatsapp($raw['whatsapp'] ?? null)];
 }
 
 // The Meta Pixel Arena sent, or null. Not on the host's temporary address:
