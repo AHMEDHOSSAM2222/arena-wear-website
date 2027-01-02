@@ -1,0 +1,13 @@
+{
+  "name": "arena-wear-website-php",
+  "private": true,
+  "description": "Makes the website's PHP version (for shared hosting) from the same design, rules and browser parts",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "preact": "^10.28.0"
+  }
+}

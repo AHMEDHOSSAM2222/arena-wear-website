@@ -13,6 +13,8 @@ Do steps 1 to 8 once. After that, step 10 is all an update needs.
 
 **A Windows server you already have:** see [On a Windows server of your own](#on-a-windows-server-of-your-own) in place of steps 2 to 5.
 
+**Shared hosting such as HostGator's Hatchling plan:** see [On shared hosting](#on-shared-hosting-hostgator-hatchling) in place of steps 2 to 5. The website then stays on whatever happens to the shop's own server.
+
 In the steps below, put your own domain in place of `arenawear.com`.
 
 ## 1. Find where the domain's DNS is managed
@@ -217,11 +219,36 @@ Don't pass the other program's visitors through this website's Caddy. WAMP and X
 
 **Safety.** The website runs as Windows' "Local Service", which has no rights over the server and can't open Arena's folder. It is still on the same computer as Arena, so a server of its own is the safer place once the website is busy. Keep Windows Update on.
 
+## On shared hosting (HostGator Hatchling)
+
+Shared hosting runs PHP, not Node.js, so it gets the website's PHP version (`php/`): the same pages, prices and orders. The website is on the host's servers around the clock. Arena stays on the shop's server and connects out to it, so no port is opened there; while the shop's server is off, orders wait on the website and come into Arena when it is back.
+
+**What it needs:** PHP 8.0 or newer with GD (WebP) and mbstring, and Apache with `.htaccess`. Hatchling has them. The file to upload is `php/arena-website.zip` (`cd php && npm install && npm run build`).
+
+**Steps**
+
+1. **Look first at what is in the website's folder.** cPanel → **Domains** shows the folder of each domain (`public_html`, or one inside it such as `public_html/website_1a2b`). If there are files in it that are needed, move them out first: a file of the same name (`index.php`, `.htaccess`) is replaced.
+2. **PHP 8.3:** cPanel → **MultiPHP Manager** → tick the domain → **PHP 8.3** → **Apply**.
+3. **Upload:** cPanel → **File Manager** → the website's folder → **Upload** → `arena-website.zip`. Then select it there → **Extract**, and delete the zip.
+4. **Open the address.** Before the domain points here, use the host's temporary one (`….temporary.site`, in the hosting's own page). The website shows sample products until Arena is connected.
+5. **The key:** in File Manager, one step above `public_html`, the folder `arena-website-data` was made by the first visit. Its `KEY.txt` → **View** has the key.
+6. **Connect Arena:** if the website ran on Arena's own server before (`website-online.cmd`), take it off first with `website-online.cmd remove`: it makes that server open the domain at itself. Then Arena → **Website** → **Connection**: the address (with `https://`) and the key → **Save** → **Send everything now**. The first time takes a few minutes, for the photos.
+7. **Check everything** (step 6 above) at the temporary address, an order included.
+8. **The domain:** in cPanel → **Zone Editor**, the A records `@` and `www` back to the hosting's own address (cPanel shows it as *Shared IP Address*). cPanel → **SSL/TLS Status** → **Run AutoSSL** gets the `https://` certificate. Then change the address in Arena → Website → Connection to the domain.
+
+**Afterwards**
+
+- **To update it:** upload the new `arena-website.zip` to the same folder and **Extract** again. Orders and products aren't in that folder, so they stay.
+- **`arena-website-data` is the website's memory**: the orders, products, photos and the key. Never delete it. Arena takes a backup of the orders every night, and **Website → Connection** puts it back on an empty website.
+- Small photos are made by the website and kept in `img`, next to `index.php`. That folder may be deleted; they are made again.
+- At the temporary address the website stays hidden from Google and tells Meta nothing.
+- What went wrong, if something did, is in cPanel → **Errors**, or `error_log` in the website's folder.
+
 ## An empty domain
 
 For a domain that has no website on it yet, such as one at HostGator. The shop's own domain and the Shopify store aren't touched.
 
-**The domain stays at HostGator; the website doesn't go on HostGator's hosting.** Their shared hosting can't run Node.js, which the website needs, and their VPS runs AlmaLinux, which `setup-server.sh` isn't made for. So the website runs on the server from step 2, and the domain points to it.
+With a hosting plan at HostGator, the website can go on it: see [On shared hosting](#on-shared-hosting-hostgator-hatchling). The steps here are for the domain at HostGator and the website on the server from step 2 (HostGator's own VPS runs AlmaLinux, which `setup-server.sh` isn't made for).
 
 1. **Create the server** (step 2) and write down its IPv4 address.
 2. **Point the domain at it.** In HostGator, open the domain's DNS. With a hosting plan that is cPanel → **Zone Editor** → **Manage** beside the domain. Without one, it is in the domain's own settings. Set these two records, changing the ones that are already there:

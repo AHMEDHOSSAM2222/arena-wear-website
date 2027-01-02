@@ -1,0 +1,43 @@
+# The website's rules for Apache. Everything that isn't a file goes to
+# index.php; the "app" folder is closed.
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# The key Arena sends reaches PHP.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# For the host (its certificates are renewed through this).
+RewriteRule ^\.well-known/ - [L]
+RewriteRule ^app(/|$) - [F,L]
+RewriteRule (^|/)(\.|error_log$) - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+RewriteRule ^(assets|img)/ - [E=FOR_A_YEAR:1]
+RewriteRule ^[^/]+\.(png|jpg|mp4|svg)$ - [E=FOR_A_DAY:1]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Content-Security-Policy "frame-ancestors 'self'; form-action 'self' https://www.facebook.com; base-uri 'self'; object-src 'none'"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header unset X-Powered-By
+Header always unset X-Powered-By
+# Photos made small and the website's own files change their name with
+# their content; the logo and the intro don't.
+Header set Cache-Control "public, max-age=31536000, immutable" env=FOR_A_YEAR
+Header set Cache-Control "public, max-age=86400" env=FOR_A_DAY
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType video/mp4 .mp4
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
