@@ -123,6 +123,21 @@ npm run build && npm start   # as it runs on the server
 
 Set `SITE_URL` (see `.env.example`) to the website's public address. It is used for links shared on WhatsApp and Facebook, and in the sitemap.
 
+### On shared hosting, without Node
+
+`php/` is the same website for hosting that only runs PHP, such as HostGator's Hatchling plan. The design, words, browser parts and rules are the ones of this project:
+
+```
+cd php && npm install && npm run build   # makes php/arena-website.zip, the one file to upload
+php -S 127.0.0.1:8090 -t site test/router.php   # to try it here, after the build
+```
+
+- `php/site/` — what goes on the hosting. `app/lib/` has the rules, each file the same as the one of its name in `lib/`; `app/pages/` the pages; `app/api.php` the orders, the bag and what Arena calls. `app/` is closed to visitors.
+- `php/client/` — what runs in the browser: the components of `components/`, woken up inside the page PHP wrote.
+- `test/php.test.js` puts the same bags, orders, filters and addresses to both versions: **a change to a rule in `lib/` has to be made in `php/site/app/lib/` too**, or it fails. It needs PHP 8 and is skipped without it.
+
+How to put it on the hosting is in [DEPLOY.md](DEPLOY.md#on-shared-hosting-hostgator-hatchling).
+
 ## Where things are
 
 - `app/[lang]/…` — the pages.
