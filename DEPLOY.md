@@ -177,7 +177,7 @@ Instead of a cloud server (step 2), the website can run on a Windows server you 
 
 - Windows Server 2016 or newer, or Windows 10 or 11, always on. When it or its internet is off, the website is too.
 - An internet line with its own fixed address (a static IP), or the domain stops reaching the server when the address changes.
-- Ports 80 and 443 not used by another program, such as IIS. The file says so if they are.
+- Port 443 not used by another program. Port 80 may be (WAMP, XAMPP, IIS): see [Another website on the server](#another-website-on-the-server).
 - Node.js (LTS) and Git. A server with Arena has both.
 
 **Steps**
@@ -194,6 +194,19 @@ Instead of a cloud server (step 2), the website can run on a Windows server you 
 5. **Open the domain on a phone with its Wi-Fi off**, then go on with step 6 above.
 
 If `https://` doesn't open yet, the file says what to check. Run it again after that.
+
+### Another website on the server
+
+When another program has port 80, it keeps it and isn't touched. This website takes port 8080 for `http://` instead (or 8088, or 8880; the file says which), and port 443 as always. On the router:
+
+| From outside, on the domain's address | To the server |
+|---|---|
+| TCP 443 | port 443 |
+| TCP 80 | port 8080 |
+
+With port 443 alone the website opens at `https://` already; port 80 is for those who type the address without it. If people use the other program through port 80 of the same address, don't take it from them: give the domain another address of the line, if it has several.
+
+Don't pass the other program's visitors through this website's Caddy. WAMP and XAMPP open tools such as phpMyAdmin to anyone who seems to come from the server itself.
 
 **Afterwards**
 
